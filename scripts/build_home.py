@@ -105,33 +105,157 @@ problem = f'''
         </div>
       </section>'''
 
-# ---------------- 3. SOLUTION: MEET THE THREE ----------------
+# ---------------- 3. SOLUTION: MEET THE THREE (character cards in their own scenes) ----------------
+SCENES = {
+    'mkt': '<i class="sc-window"></i><i class="sc-board"><b></b><b></b><b></b><b></b><b></b><b></b></i><i class="sc-plant"></i>',
+    'sales': '<i class="sc-kanban"><b></b><b></b><b></b></i><i class="sc-desk"><b></b></i><i class="sc-lamp"></i>',
+    'ops': '<i class="sc-shelves"></i><i class="sc-frame"><svg viewBox="0 0 60 40"><path d="M6 32 L20 22 L30 27 L52 8" /></svg></i><i class="sc-boxes"><b></b><b></b><b></b></i>',
+}
 EMPS = [
-    ('mkt', '01', 'Marketing AI', 'marketing', 'Your complete marketing department', 'A steady, measurable flow of enquiries',
-     [('Week plan · 5 posts, 1 reel', 'For approval'), ('18 enquiries → Sales AI', 'This week')]),
-    ('sales', '02', 'Sales AI', 'sales', 'Your complete sales department', 'Faster replies and fewer deals forgotten',
-     [('Northwave Electronics · 86', 'Qualified'), ('Quote Q-0142 · 500 units', 'For approval')]),
-    ('ops', '03', 'Business Management AI', 'business-management', 'Your complete business management department',
-     'Orders delivered with clear ownership', [('Order #1042 → 5 tasks', 'On track'), ('Aluminium sheet · reorder', 'PO draft')]),
+    ('mkt', '01', 'Marketing AI', 'marketing', 'Your marketing department',
+     'Plans the month, creates posts, reels, blogs and ads in your brand’s voice, runs your channels and brings in enquiries — then hands every one to Sales AI.'),
+    ('sales', '02', 'Sales AI', 'sales', 'Your sales team',
+     'Replies to enquiries, qualifies and scores leads, follows up within your rules, drafts quotations for your approval and turns opportunities into orders.'),
+    ('ops', '03', 'Business Management AI', 'business-management', 'Your operations manager',
+     'Turns orders into tasks for your team, keeps stock, purchases, invoices and payments in view, answers routine questions and reports back every evening.'),
 ]
 emp_cards = ''.join(f'''
           <article class="ex-card" style="--c: var(--{k})">
-            <div class="ex-top">{mark(k, 92)}<p class="ex-num">AI Employee {n}</p><h3>{e(name)}</h3><p class="ex-role">{e(role)}</p></div>
-            <p class="ex-outcome"><span aria-hidden="true">↗</span>{e(out)}</p>
-            <div class="ex-ui" aria-hidden="true">{''.join(f'<span><i></i>{e(a)}<em>{e(b)}</em></span>' for a, b in rows)}</div>
-            <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#{anchor}">Explore {e(name)} <span aria-hidden="true">→</span></a></div>
-          </article>''' for k, n, name, anchor, role, out, rows in EMPS)
+            <div class="ex-scene sc--{k}" aria-hidden="true">{SCENES[k]}<i class="sc-floor"></i>{mark(k, 190)}</div>
+            <div class="ex-body">
+              <p class="ex-num">AI Employee {n} · {e(role)}</p>
+              <h3>{e(name)}</h3>
+              <p class="ex-desc">{e(desc)}</p>
+              <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#{anchor}">See {e(name)} at work <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>''' for k, n, name, anchor, role, desc in EMPS)
 solution = f'''
       <!-- 3. SOLUTION -->
       <section class="ex section" id="employees" aria-labelledby="employees-title">
         <div class="section-head">
           <p class="eyebrow">The solution</p>
-          <h2 class="h2" id="employees-title">Meet the three AI employees<br /><span>built around your business.</span></h2>
-          <p class="lead">Not 36 separate tools. Three complete, department-level AI employees — each with 12 capabilities built in, all sharing one view of your business.</p>
+          <h2 class="h2" id="employees-title">The right AI employee<br /><span>for every part of your business.</span></h2>
+          <p class="lead">Every business needs marketing, sales and someone keeping it all running. Veltrix gives you one AI employee for each — built for real business roles, with 12 capabilities each, all sharing one view of your business.</p>
         </div>
         <div class="ex-grid">{emp_cards}
         </div>
-        <p class="ex-note">Capabilities are part of each AI employee — never sold one by one. <a href="/ai-employees">See all 36 built-in capabilities →</a></p>
+        <p class="ex-note"><a class="btn btn--dark" href="#join">Get early access</a><a class="btn btn--ghost" href="/ai-employees">See all 36 capabilities</a></p>
+      </section>'''
+
+# ---------------- 3b. WORKSPACE (laptop) ----------------
+ws_emps = ''.join(f'<div class="lt-emp" style="--c: var(--{k})"><b>{e(n)}</b><small>{e(r)}</small>{mark(k, 74)}</div>'
+                  for k, n, r in [('mkt', 'Marketing AI', 'Marketing'), ('sales', 'Sales AI', 'Sales'), ('ops', 'Business Management AI', 'Operations')])
+workspace = f'''
+      <!-- 3b. WORKSPACE -->
+      <section class="dk ws" id="workspace" aria-labelledby="ws-title">
+        <div class="ws-copy">
+          <p class="eyebrow">Your workspace</p>
+          <h2 class="h2" id="ws-title">One workspace.<br /><span>Your whole AI team.</span></h2>
+          <p class="lead">Everything your three AI employees do lives in one place — the plan, the leads, the orders and the approvals. Ask for something in plain words and the right AI employee picks it up.</p>
+          <div class="ws-points">
+            <div><b>Your business profile <span class="status status--live">Live</span></b><p>Tell Veltrix about your business once. Every AI employee starts from the same brief. <a href="/profile">Fill it in now →</a></p></div>
+            <div><b>Bring your team in <span class="status status--soon">Planned</span></b><p>Invite your people and decide who can see, approve and assign what.</p></div>
+          </div>
+        </div>
+        <div class="lt" aria-hidden="true">
+          <div class="lt-screen">
+            <div class="lt-inner">
+              <div class="lt-side"><span class="logo-mark"></span><i></i><i></i><i></i><i></i></div>
+              <div class="lt-main">
+                <p class="lt-title">Veltrix Workspace</p>
+                <div class="lt-ask"><span>What should your team work on today?</span><i>➤</i></div>
+                <div class="lt-chips"><span>3 approvals waiting</span><span>18 new enquiries</span><span>5 tasks due today</span></div>
+                <p class="lt-label">AI Employees</p>
+                <div class="lt-emps">{ws_emps}</div>
+                <p class="lt-label">Recent</p>
+                <ul class="lt-recent"><li><i style="--c: var(--mkt)"></i>Week plan approved</li><li><i style="--c: var(--sales)"></i>Quote Q-0142 drafted</li><li><i style="--c: var(--ops)"></i>Order #1042 → 5 tasks</li></ul>
+              </div>
+            </div>
+          </div>
+          <div class="lt-base"></div>
+          {label('Illustrative interface — sample data.')}
+        </div>
+      </section>'''
+
+# ---------------- 7b. THEY LEARN YOUR BUSINESS ----------------
+IC = {
+    'web': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
+    'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    'sheet': '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    'crm': '<circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    'brand': '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    'chat': '<path d="M5 18.5 6 15a7.5 7.5 0 1 1 3 3z"/><path d="M9 11h6M9 14h3"/>',
+    'book': '<path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M17 7.5h2V20h-2M8 9h6"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    'cal': '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    'social': '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    'store': '<path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v9h14v-9M10 19v-5h4v5"/>',
+    'phone': '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+    'erp': '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    'ledger': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+}
+
+
+def ico(k):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{IC[k]}</svg>'
+
+
+SRC = {
+    'top': [('web', 'Your website', 'Products, about page, contact')],
+    'left': [('doc', 'Product catalogue', 'PDF · specifications'), ('sheet', 'Price list', 'Spreadsheet · your rates'), ('crm', 'Customer list', 'Past buyers and enquiries')],
+    'right': [('brand', 'Brand rules', 'Tone, claims, do’s and don’ts'), ('chat', 'WhatsApp conversations', 'Enquiries and orders'), ('book', 'How you work', 'SOPs, roles and approvals')],
+}
+
+
+def src_card(k, t, m, side):
+    return f'<div class="lr-src lr-src--{side}">{ico(k)}<div><b>{e(t)}</b><small>{e(m)}</small></div></div>'
+
+
+learns = f'''
+      <!-- 7b. THEY LEARN YOUR BUSINESS -->
+      <section class="dk lr" id="learns" aria-labelledby="lr-title">
+        <div class="section-head">
+          <p class="eyebrow">Business context</p>
+          <h2 class="h2" id="lr-title">They learn your business.<br /><span>Just like a real team.</span></h2>
+          <p class="lead">Brief your AI employees once — your products, prices, customers, brand voice and the way you work. Every task adds to what they know, so their work stays on-brand and fits how your business actually runs.</p>
+        </div>
+        <div class="lr-map" role="img" aria-label="Illustration: your website, catalogue, price list, customer list, brand rules, WhatsApp conversations and ways of working all feeding the three AI employees">
+          <div class="lr-top">{''.join(src_card(*s, 'top') for s in SRC['top'])}</div>
+          <div class="lr-col lr-col--left">{''.join(src_card(*s, 'left') for s in SRC['left'])}</div>
+          <div class="lr-core"><span class="lr-glow"></span>{mark('mkt', 92)}{mark('sales', 112)}{mark('ops', 92)}</div>
+          <div class="lr-col lr-col--right">{''.join(src_card(*s, 'right') for s in SRC['right'])}</div>
+        </div>
+        <p class="lr-note"><span class="status status--live">Live</span> Start today with your business profile. <span class="status status--soon">Planned</span> Documents and connected sources at launch.</p>
+        <p class="lr-cta"><a class="btn btn--light" href="/profile">Brief your AI employees</a></p>
+      </section>'''
+
+# ---------------- 7c. INTEGRATIONS (phone) ----------------
+TOOLS = [('mail', 'Email', '#3b6ff0'), ('chat', 'WhatsApp', '#1fa463'), ('cal', 'Calendar', '#f0a020'), ('social', 'Social media', '#d6408f'),
+         ('store', 'Google Business Profile', '#4f8df7'), ('phone', 'Telephony', '#7a5cf0'), ('erp', 'ERP', '#e0703a'), ('ledger', 'Accounting', '#2bb3a3')]
+tool_grid = ''.join(f'<li style="--t: {c}">{ico(k)}<span>{e(n)}</span></li>' for k, n, c in TOOLS)
+PH = [('crm', 'CRM', 'All three AI employees', 'live', 'Built in', '#4f3fc7'), ('chat', 'WhatsApp', 'Marketing AI · Sales AI', 'soon', 'Planned', '#1fa463'),
+      ('mail', 'Email', 'All three AI employees', 'soon', 'Planned', '#3b6ff0'), ('cal', 'Calendar', 'Sales AI · Business Mgmt AI', 'soon', 'Planned', '#f0a020'),
+      ('store', 'Google Business Profile', 'Marketing AI', 'soon', 'Planned', '#4f8df7'), ('ledger', 'Accounting', 'Business Management AI', 'consider', 'Considering', '#2bb3a3')]
+ph_cards = ''.join(f'<div class="ph-card" style="--t: {c}"><div class="ph-top">{ico(k)}<span class="status status--{st}">{e(sl)}</span></div><b>{e(n)}</b><small>{e(who)}</small></div>'
+                   for k, n, who, st, sl, c in PH)
+integ = f'''
+      <!-- 7c. INTEGRATIONS -->
+      <section class="dk ig" id="tools" aria-labelledby="ig-title">
+        <div class="ig-copy">
+          <p class="eyebrow">Integrations</p>
+          <h2 class="h2" id="ig-title">Works with the tools<br /><span>you already use.</span></h2>
+          <p class="lead">Your AI employees won’t live in a silo. Veltrix is designed to work inside the tools your business already relies on — email, WhatsApp, calendars, social accounts and your accounting software — so work keeps moving without manual handoffs.</p>
+          <ul class="ig-tools">{tool_grid}</ul>
+          <p class="ig-status"><span class="status status--live">Built in</span> CRM <span class="status status--soon">Planned</span> 7 integrations <span class="status status--consider">Under consideration</span> 4 more · <a href="/integrations">See every status →</a></p>
+        </div>
+        <div class="ph" aria-hidden="true">
+          <div class="ph-screen">
+            <div class="ph-bar"><span>9:41</span><i></i><span>●●● ▮</span></div>
+            <div class="ph-head"><span class="logo-mark"></span><b>Veltrix</b></div>
+            <p class="ph-title">Integrations</p>
+            <div class="ph-grid">{ph_cards}</div>
+          </div>
+        </div>
       </section>'''
 
 # ---------------- 4. MARKETING AI ----------------
@@ -350,7 +474,7 @@ trust = '''
         </div>
       </section>'''
 
-SECTIONS = hero + problem + solution + marketing + sales + '\n      <!-- LEADS (Sales AI buyer preview) -->\n{LEADS}' + bm + together + demo + compare + trust
+SECTIONS = hero + problem + solution + workspace + marketing + sales + '\n      <!-- LEADS (Sales AI buyer preview) -->\n{LEADS}' + bm + together + learns + integ + demo + compare + trust
 
 # ---------------- splice into index.html ----------------
 p = os.path.join(ROOT, 'index.html')
