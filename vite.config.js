@@ -12,7 +12,7 @@ export default defineConfig({
   server: { port: 5173, strictPort: true },
   build: {
     rollupOptions: {
-      input: { main: 'index.html', workforce: 'ai-workforce.html', ...capabilityPages },
+      input: { main: 'index.html', workforce: 'ai-workforce.html', profile: 'profile.html', ...capabilityPages },
     },
   },
 });

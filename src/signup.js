@@ -2,6 +2,8 @@
  * Waitlist form.
  * With VITE_SUPABASE_URL and VITE_SUPABASE_KEY (publishable key) set, signups are saved in Supabase
  * through the join_waitlist / waitlist_stats / set_waitlist_segment functions
+ * (join_waitlist also returns a private edit token for the business profile at /profile, see
+ * supabase/migrations/20261129_business_profile.sql)
  * (supabase/migrations/20261118_waitlist.sql), and visitors see their real place in line.
  * Without them, the form still works but only remembers the signup in this browser.
  */
@@ -28,7 +30,7 @@ function write(key, val) {
   }
 }
 
-async function rpc(name, args) {
+export async function rpc(name, args) {
   const headers = { 'content-type': 'application/json', apikey: SUPABASE_KEY };
   if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_KEY}`; // legacy anon key
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
@@ -87,6 +89,7 @@ function template() {
         <a class="share-wa" data-wa target="_blank" rel="noopener">${WA_ICON}Invite on WhatsApp</a>
         <button type="button" class="copy">Copy invite link</button>
       </div>
+      <a class="joined-profile" href="/profile">Brief your AI employees <small>2-minute business profile</small><span aria-hidden="true">→</span></a>
       <p class="joined-sub">What do you sell?</p>
       <div class="chips" role="group" aria-label="What do you sell?">${chips}</div>
     </div>`;
@@ -95,7 +98,7 @@ function template() {
 export function mountSignups({ onJoined } = {}) {
   const params = new URLSearchParams(location.search);
   if (params.has('reset')) {
-    ['wf_joined', 'wf_code', 'wf_segment'].forEach((k) => {
+    ['wf_joined', 'wf_code', 'wf_segment', 'wf_token', 'wf_profile', 'wf_profile_draft'].forEach((k) => {
       try {
         localStorage.removeItem(k);
       } catch {
@@ -182,6 +185,7 @@ export function mountSignups({ onJoined } = {}) {
         if (HAS_BACKEND) {
           stats = await rpc('join_waitlist', { p_email: email, p_ref: ref });
           code = stats.code;
+          if (stats.edit_token) write('wf_token', stats.edit_token);
         } else {
           await new Promise((r) => setTimeout(r, 500));
           code = code || Math.random().toString(36).slice(2, 10);

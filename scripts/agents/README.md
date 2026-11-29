@@ -9,3 +9,5 @@ python scripts/ai-workforce/build_workforce.py . scripts/agents
 This rewrites `agents.html` and `agents/*.html`. Do not run `build_agents.py` directly — it only provides the icon set.
 
 > Note: `build_workforce.py` generates the live pages. It loads the icons from `build_agents.py` and the mini-visual renderers from `build_directory.py`, so keep both files. Do not run `build_directory.py` on its own: it writes the old /agents pages.
+
+`scripts/build_profile.py .` writes `profile.html` (the /profile business profile page) from the head, nav and footer of `ai-workforce.html`. Run it after `build_workforce.py`.
