@@ -5,6 +5,7 @@
  */
 import { mountSignups, getStats } from './signup.js';
 import { mountLeads } from './leads.js';
+import { initChrome } from './chrome.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scrollBehavior = () => (reduced ? 'auto' : 'smooth');
@@ -12,31 +13,8 @@ const scrollBehavior = () => (reduced ? 'auto' : 'smooth');
 /* ---------- Waitlist ---------- */
 mountSignups();
 
-/* ---------- Top navigation: solid bar once the page scrolls ---------- */
-const nav = document.querySelector('[data-nav]');
-const syncNav = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
-window.addEventListener('scroll', syncNav, { passive: true });
-syncNav();
-
-/* ---------- Mobile menu ---------- */
-const menuBtn = document.querySelector('[data-menu-toggle]');
-const menu = document.getElementById('mobile-menu');
-function setMenu(open) {
-  menu.hidden = !open;
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  nav.classList.toggle('menu-open', open);
-}
-menuBtn.addEventListener('click', () => setMenu(menu.hidden));
-menu.addEventListener('click', (e) => {
-  if (e.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !menu.hidden) {
-    setMenu(false);
-    menuBtn.focus();
-  }
-});
+/* ---------- Nav, mobile menu, footer (shared with other pages) ---------- */
+const { setMenu } = initChrome();
 
 /* ---------- Hero dashboard preview: the sidebar switches the view ---------- */
 const app = document.querySelector('[data-app]');
