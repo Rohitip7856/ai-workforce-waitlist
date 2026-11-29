@@ -86,11 +86,11 @@ CAPS = {
 }
 # price/limits stay None until confirmed -> shown as "Announced at launch" / "Published with pricing".
 PLANS = [
-    {'key': 'marketing', 'name': 'Marketing AI', 'var': 'mkt', 'for': 'Your complete marketing department',
+    {'key': 'marketing', 'name': 'Marketing AI', 'var': 'mkt', 'mark': 'marketing-ai', 'for': 'Your complete marketing department',
      'caps': CAPS['marketing'], 'price': None, 'limits': None},
-    {'key': 'sales', 'name': 'Sales AI', 'var': 'sales', 'for': 'Your complete sales department',
+    {'key': 'sales', 'name': 'Sales AI', 'var': 'sales', 'mark': 'sales-ai', 'for': 'Your complete sales department',
      'caps': CAPS['sales'], 'price': None, 'limits': None},
-    {'key': 'business-management', 'name': 'Business Management AI', 'var': 'ops', 'for': 'Your complete business management department',
+    {'key': 'business-management', 'name': 'Business Management AI', 'var': 'ops', 'mark': 'business-ai', 'for': 'Your complete business management department',
      'caps': CAPS['business-management'], 'price': None, 'limits': None},
 ]
 PUBLISH_BEFORE_LAUNCH = [
@@ -107,6 +107,7 @@ def plan_card(p):
     caps = ''.join(f'<li>{e(c)}</li>' for c in p['caps'])
     return f'''
           <article class="plan" style="--c: var(--{p['var']})">
+            <img class="mark plan-mark" src="/brand/{p['mark']}.svg" alt="" width="52" height="52" />
             <p class="plan-kicker"><i></i>One AI employee</p>
             <h3>{e(p['name'])}</h3>
             <p class="plan-for">{e(p['for'])}</p>
@@ -124,6 +125,7 @@ def plan_card(p):
 
 all_in_one = f'''
           <article class="plan plan--all">
+            <div class="plan-trio"><img class="mark" src="/brand/marketing-ai.svg" alt="" width="40" height="40" /><img class="mark" src="/brand/sales-ai.svg" alt="" width="40" height="40" /><img class="mark" src="/brand/business-ai.svg" alt="" width="40" height="40" /></div>
             <p class="plan-kicker"><i></i>All three AI employees</p>
             <h3>All-in-One</h3>
             <p class="plan-for">Marketing AI, Sales AI and Business Management AI working as one connected business</p>

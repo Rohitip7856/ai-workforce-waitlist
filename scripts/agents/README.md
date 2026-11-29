@@ -13,3 +13,7 @@ This rewrites `agents.html` and `agents/*.html`. Do not run `build_agents.py` di
 `scripts/build_profile.py .` writes `profile.html` (the /profile business profile page) from the head, nav and footer of `ai-workforce.html`. Run it after `build_workforce.py`.
 
 `scripts/build_platform.py .` writes `pricing.html`, `integrations.html` and `security.html`. Real prices, limits and integration statuses go in its PLANS / INTEGRATIONS / CONTROLS data blocks. Run it after `build_workforce.py`.
+
+`scripts/build_home.py .` builds the homepage story sections between `<!-- HOME:START -->` and `<!-- HOME:END -->` in `index.html` (it copies the sample-workflow demo from `ai-workforce.html`, so run it after `build_workforce.py`). The three AI employee marks live in `public/brand/`.
+
+Full rebuild order: `build_workforce.py` -> `build_home.py` -> `build_profile.py` -> `build_platform.py` -> `npm run build`.

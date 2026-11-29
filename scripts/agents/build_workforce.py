@@ -26,6 +26,7 @@ _vns = {'e': e, 'html': html}
 exec(_src[_src.index('# ---------------- Visual renderers'):_src.index('# ---------------- Shared page parts')], _vns)
 vis = _vns['vis']
 
+MARKS = {'marketing': '/brand/marketing-ai.svg', 'sales': '/brand/sales-ai.svg', 'business-management': '/brand/business-ai.svg'}
 STATUS = {'soon': 'Planned', 'beta': 'Beta', 'live': 'Live'}
 MATURITY = ('<p class="maturity"><span class="maturity-key">Product status</span>'
             '<span><span class="status status--live">Live</span>available now</span>'
@@ -178,7 +179,7 @@ def cap_card(c):
 def hub(d, caps):
     tiles = ''.join(f'<a class="hub-tile" href="/ai-workforce/{c["slug"]}"><span class="agent-icon" aria-hidden="true">{icon(c["icon"])}</span><span>{e(c["name"])}</span></a>' for c in caps)
     return f'''<div class="emp-hub" aria-label="{e(d['name'])} and its 12 built-in capabilities">
-              <div class="emp-core"><span class="emp-avatar" aria-hidden="true"><span class="logo-mark"></span></span><b>{e(d['name'])}</b><small>1 AI employee · 12 capabilities</small></div>
+              <div class="emp-core"><img class="mark emp-mark" src="{MARKS[d['slug']]}" alt="" width="64" height="64" /><b>{e(d['name'])}</b><small>1 AI employee · 12 capabilities</small></div>
               {tiles}
             </div>'''
 
@@ -318,9 +319,9 @@ page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platfo
         <h1>3 AI employees. 36 built-in capabilities.<br /><span>1 unified business platform.</span></h1>
         <p class="lead">Marketing, Sales and Business Management — bring the essential capabilities of your business together with three specialised AI employees. No need to manage dozens of disconnected tools.</p>
         <div class="emp-pills">
-          <a href="#marketing" style="--c: var(--mkt)"><span class="emp-dot"></span><b>Marketing AI</b><small>Your complete marketing department · 12 capabilities</small></a>
-          <a href="#sales" style="--c: var(--sales)"><span class="emp-dot"></span><b>Sales AI</b><small>Your complete sales department · 12 capabilities</small></a>
-          <a href="#business-management" style="--c: var(--ops)"><span class="emp-dot"></span><b>Business Management AI</b><small>Your complete operations department · 12 capabilities</small></a>
+          <a href="#marketing" style="--c: var(--mkt)"><img class="mark" src="/brand/marketing-ai.svg" alt="" width="40" height="40" /><b>Marketing AI</b><small>Your complete marketing department · 12 capabilities</small></a>
+          <a href="#sales" style="--c: var(--sales)"><img class="mark" src="/brand/sales-ai.svg" alt="" width="40" height="40" /><b>Sales AI</b><small>Your complete sales department · 12 capabilities</small></a>
+          <a href="#business-management" style="--c: var(--ops)"><img class="mark" src="/brand/business-ai.svg" alt="" width="40" height="40" /><b>Business Management AI</b><small>Your complete operations department · 12 capabilities</small></a>
         </div>
         <div class="agents-hero-cta"><a class="btn btn--dark" href="/#join">Join the waitlist</a><a class="btn btn--ghost" href="#demo">Try the sample workflow</a></div>
         {MATURITY}

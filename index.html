@@ -8,7 +8,7 @@
       name="description"
       content="Three AI employees that help you find customers, run your marketing, follow up on opportunities and organise everyday business work — with you approving what matters. Join the waitlist."
     />
-    <meta name="theme-color" content="#f4efe8" />
+    <meta name="theme-color" content="#fbf9f6" />
     <link rel="canonical" href="https://ai-workforce-waitlist-seven.vercel.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -44,11 +44,11 @@
       <div class="nav-inner">
         <a class="logo" href="#top" aria-label="AI Workforce home"><span class="logo-mark" aria-hidden="true"></span>AI Workforce</a>
         <nav class="nav-links" aria-label="Main">
-          <a href="#platform">Platform</a>
-          <a href="#marketing" data-module-link="marketing">Marketing</a>
-          <a href="#sales" data-module-link="sales">Sales</a>
-          <a href="#business-management" data-module-link="business-management">Business Management</a>
-          <a href="/ai-workforce">AI Workforce</a>
+          <a href="#marketing">Marketing AI</a>
+          <a href="#sales">Sales AI</a>
+          <a href="#business-management">Business Management AI</a>
+          <a href="#workflow">How it works</a>
+          <a href="/pricing">Pricing</a>
         </nav>
         <button type="button" class="nav-search" data-cmdk-open aria-label="Search the site (Ctrl K)">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.3 3.3" /></svg>
@@ -60,587 +60,171 @@
         </button>
       </div>
       <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#platform">Platform</a>
-        <a href="#marketing" data-module-link="marketing"><b>01</b>Marketing</a>
-        <a href="#sales" data-module-link="sales"><b>02</b>Sales</a>
-        <a href="#business-management" data-module-link="business-management"><b>03</b>Business Management</a>
-        <a href="/ai-workforce">AI Workforce · 3 AI employees</a>
-        <a href="#how">How it works</a>
+        <a href="#employees">Meet the AI employees</a>
+        <a href="#marketing"><b>01</b>Marketing AI</a>
+        <a href="#sales"><b>02</b>Sales AI</a>
+        <a href="#business-management"><b>03</b>Business Management AI</a>
+        <a href="#workflow">How it works</a>
+        <a href="/ai-workforce">All 36 capabilities</a>
+        <a href="/pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a class="btn btn--dark" href="#join">Join the waitlist</a>
       </div>
     </header>
 
     <main id="main">
-      <!-- ============ HERO ============ -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
+      <!-- HOME:START -->
+      <!-- 1. HERO -->
+      <section class="hx" id="top" aria-labelledby="hero-title">
+        <div class="hx-copy">
           <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Early access opening soon</p>
-          <h1 class="hero-title" id="hero-title">Your AI workforce.<br /><span>Working while you work.</span></h1>
-          <p class="hero-sub">
-            Three AI employees that help you find customers, run your marketing, follow up on opportunities and organise everyday business work — with you approving what matters.
-          </p>
+          <h1 class="hx-title" id="hero-title">Your business, powered by <span class="hx-grad">three AI employees.</span></h1>
+          <p class="hx-sub">Bring your Marketing, Sales and Business Management together with three specialised AI employees — without juggling disconnected tools.</p>
           <div class="signup signup--hero" data-signup></div>
           <p class="founder-line">
             <span class="founder-badge">Founding 100</span>
             Lifetime founder pricing and free setup<span data-founder-left> for the first 100 businesses</span>
           </p>
-          <ol class="flow-pills" aria-label="Your three AI employees, in the order they work">
-            <li style="--c: var(--mkt)"><i aria-hidden="true"></i>Marketing AI</li>
-            <li style="--c: var(--sales)"><i aria-hidden="true"></i>Sales AI</li>
-            <li style="--c: var(--ops)"><i aria-hidden="true"></i>Business Management AI</li>
-          </ol>
+          <a class="hx-secondary" href="#workflow">See how the three work together <span aria-hidden="true">↓</span></a>
         </div>
-
-        <!-- Product preview: a lightweight HTML/CSS dashboard (no 3D, no canvas) -->
-        <figure class="hero-visual">
-          <div class="app" data-app>
-            <div class="app-bar">
-              <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div class="app-search" aria-hidden="true">
-                <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" /><path d="m13.2 13.2 3.3 3.3" /></svg>
-                Search leads, orders, tasks…<kbd>⌘K</kbd>
-              </div>
-              <span class="app-bell" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 8a4 4 0 0 1 8 0v3l1.5 2.5h-11L6 11Z" /><path d="M8.5 16a1.6 1.6 0 0 0 3 0" /></svg><i></i></span>
-              <span class="app-avatar" aria-hidden="true">KT</span>
-            </div>
-            <div class="app-body">
-              <nav class="app-side" aria-label="Preview sections">
-                <p class="app-org"><span class="logo-mark" aria-hidden="true"></span>Kaveri Thermal</p>
-                <div role="tablist" aria-label="Dashboard preview">
-                  <button role="tab" aria-selected="true" data-view="overview" id="view-overview"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></svg>Overview</button>
-                  <button role="tab" aria-selected="false" data-view="marketing" id="view-marketing" style="--c: var(--mkt)"><i></i>Marketing</button>
-                  <button role="tab" aria-selected="false" data-view="sales" id="view-sales" style="--c: var(--sales)"><i></i>Sales</button>
-                  <button role="tab" aria-selected="false" data-view="business" id="view-business" style="--c: var(--ops)"><i></i>Business Mgmt</button>
-                </div>
-                <div class="app-side-more" aria-hidden="true">
-                  <span>Approvals <b>2</b></span>
-                  <span>Reports</span>
-                  <span>Settings</span>
-                </div>
-              </nav>
-              <div class="app-main">
-                <!-- Overview -->
-                <section class="app-view" data-panel="overview" role="tabpanel" aria-labelledby="view-overview">
-                  <div class="app-head"><div><small>Tuesday · 8:30 AM</small><b>Good morning, Kaveri</b></div><span class="pill pill--live">3 AI employees working</span></div>
-                  <div class="kpis">
-                    <div><small>Enquiries</small><b>46</b><span class="up">+38% reach</span></div>
-                    <div><small>Pipeline</small><b>₹12.4L</b><span class="up">2 quotes out</span></div>
-                    <div><small>Tasks</small><b>23</b><span>on track</span></div>
-                  </div>
-                  <div class="mini-flow" aria-label="Today's flow">
-                    <span style="--c: var(--mkt)"><i></i>Marketing<b>46</b></span>
-                    <em aria-hidden="true">→</em>
-                    <span style="--c: var(--sales)"><i></i>Sales<b>8</b></span>
-                    <em aria-hidden="true">→</em>
-                    <span style="--c: var(--ops)"><i></i>Business Mgmt<b>4</b></span>
-                  </div>
-                  <ul class="feed-list">
-                    <li style="--c: var(--mkt)"><i></i><span><b>Enquiry captured</b> from your factory reel</span><time>1:15 PM</time></li>
-                    <li style="--c: var(--sales)"><i></i><span><b>Quote approved</b> · Northwave · ₹3,40,000</span><time>3:00 PM</time></li>
-                    <li style="--c: var(--ops)"><i></i><span><b>Production assigned</b> to your in-charge</span><time>6:12 PM</time></li>
-                  </ul>
-                </section>
-                <!-- Marketing -->
-                <section class="app-view" data-panel="marketing" role="tabpanel" aria-labelledby="view-marketing" hidden>
-                  <div class="app-head"><div><small>This week</small><b>Content calendar</b></div><span class="pill">8 pieces ready</span></div>
-                  <div class="cal">
-                    <span>Mon<i class="post">Post</i></span><span>Tue<i class="reel">Reel</i></span><span>Wed<i class="post">Post</i></span><span>Thu<i class="blog">Blog</i></span><span>Fri<i class="post">Post</i></span>
-                  </div>
-                  <div class="chart" aria-label="Reach this week">
-                    <div class="chart-bars"><i style="--h: 34%"></i><i style="--h: 48%"></i><i style="--h: 42%"></i><i style="--h: 70%"></i><i style="--h: 92%"></i></div>
-                    <p><b>+38%</b> reach · your reel is the best post this month</p>
-                  </div>
-                </section>
-                <!-- Sales -->
-                <section class="app-view" data-panel="sales" role="tabpanel" aria-labelledby="view-sales" hidden>
-                  <div class="app-head"><div><small>Today's prospects</small><b>Sales pipeline</b></div><span class="pill">Scored out of 100</span></div>
-                  <ul class="leads-mini">
-                    <li><span class="score">92</span><div><b>Northwave Telecom</b><small>From Marketing AI · Pune</small></div><span class="pill pill--green">Interested</span></li>
-                    <li><span class="score">85</span><div><b>XYZ Electronics</b><small>Own research · Mumbai</small></div><span class="pill pill--blue">Call tomorrow</span></li>
-                    <li><span class="score">74</span><div><b>Global Industrial</b><small>Own research · Nashik</small></div><span class="pill">No response</span></li>
-                  </ul>
-                </section>
-                <!-- Business Management -->
-                <section class="app-view" data-panel="business" role="tabpanel" aria-labelledby="view-business" hidden>
-                  <div class="app-head"><div><small>Order · Northwave · 500 × HS-40</small><b>Assigned to your team</b></div><span class="pill pill--green">4 on track</span></div>
-                  <ul class="tasks-mini">
-                    <li><span>Production in-charge</span><b>Run 500 units from Monday</b><em class="ok">Accepted</em></li>
-                    <li><span>Stores</span><b>Issue aluminium sheet</b><em class="ok">Done</em></li>
-                    <li><span>Accounts</span><b>Raise invoice · ₹3,40,000</b><em>Queued</em></li>
-                    <li><span>Dispatch</span><b>Book a truck for Thursday</b><em class="warn">Reminder sent</em></li>
-                  </ul>
-                </section>
-              </div>
-            </div>
+        <div class="hx-stage" role="img" aria-label="Illustration: Marketing AI, Sales AI and Business Management AI reporting into one AI Workforce control centre">
+          <div class="hx-nodes">
+            <div class="hx-node" style="--c: var(--mkt)"><img class="mark " src="/brand/marketing-ai.svg" alt="" width="84" height="84" decoding="async" /><b>Marketing AI</b><span class="hx-chip">5 posts drafted</span></div>
+            <div class="hx-node hx-node--mid" style="--c: var(--sales)"><img class="mark " src="/brand/sales-ai.svg" alt="" width="96" height="96" decoding="async" /><b>Sales AI</b><span class="hx-chip">Lead scored 86</span></div>
+            <div class="hx-node" style="--c: var(--ops)"><img class="mark " src="/brand/business-ai.svg" alt="" width="84" height="84" decoding="async" /><b>Business Management AI</b><span class="hx-chip">5 tasks assigned</span></div>
           </div>
-          <figcaption>Illustrative preview of your AI workforce dashboard.</figcaption>
-        </figure>
-      </section>
-
-      <!-- ============ CAPABILITY STRIP ============ -->
-      <section class="capstrip" aria-label="At a glance">
-        <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 3 14 3-7h3" /></svg><b>3</b><span>AI employees, working in order</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 4v16M4 10h16" /></svg><b>36</b><span>built-in capabilities, 12 per AI employee</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.5" /></svg><b>100</b><span>point lead score, always explained</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></svg><b>1</b><span>approval inbox for sensitive actions</span></li>
-        </ul>
-      </section>
-
-      <!-- ============ CORE PROMISE ============ -->
-      <section class="promise section" aria-labelledby="promise-title">
-        <div class="promise-copy">
-          <p class="eyebrow">The core promise</p>
-          <h2 class="h2" id="promise-title">Stop holding the whole business together <span>by yourself.</span></h2>
-          <p class="lead">Your AI workforce takes the repetitive work off your plate — so you can spend your time on customers, not admin.</p>
-        </div>
-        <ul class="promise-list">
-          <li><span class="tick" aria-hidden="true"></span><p>No manually searching for hundreds of prospects.</p><em style="--c: var(--sales)">Sales AI</em></li>
-          <li><span class="tick" aria-hidden="true"></span><p>No forgotten follow-ups.</p><em style="--c: var(--sales)">Sales AI</em></li>
-          <li><span class="tick" aria-hidden="true"></span><p>No manually planning every marketing activity.</p><em style="--c: var(--mkt)">Marketing AI</em></li>
-          <li><span class="tick" aria-hidden="true"></span><p>No repetitive operational work.</p><em style="--c: var(--ops)">Business Management AI</em></li>
-          <li><span class="tick" aria-hidden="true"></span><p>No disconnected tools and spreadsheets.</p><em style="--c: var(--accent)">One shared CRM</em></li>
-        </ul>
-      </section>
-
-      <!-- ============ DEPARTMENTS (replaces the 3D worlds) ============ -->
-      <section class="depts section" id="departments" aria-labelledby="depts-title">
-        <div class="section-head">
-          <p class="eyebrow">Your AI employees</p>
-          <h2 class="h2" id="depts-title">Three AI employees.<br /><span>Your complete business departments.</span></h2>
-          <p class="lead">Instead of a separate tool for every job, you get one AI employee per department — each with 12 built-in capabilities. Marketing brings customers in, Sales turns them into orders and Business Management gets your team to deliver.</p>
-        </div>
-        <ol class="dept-cards">
-          <li class="dept dept--mkt">
-            <p class="dept-num">01 · Marketing AI</p>
-            <h3>Where your brand gets seen.</h3>
-            <p>It plans the month, drafts posts, reels and ads, prepares replies for your approval — and passes each enquiry, with its campaign context, to Sales AI.</p>
-            <div class="dept-outcomes"><p>Outcomes it works towards</p><ul><li>More of the right people hearing about you</li><li>A steady, measurable flow of enquiries</li><li>One consistent brand voice on every channel</li></ul></div>
-            <div class="dept-ui" aria-hidden="true">
-              <span class="dept-ui-row"><i class="dot"></i>Reel scheduled · Instagram<em>For approval</em></span>
-              <span class="dept-ui-row"><i class="dot"></i>12 comment replies drafted<em>For review</em></span>
-            </div>
-            <a class="dept-link" href="#marketing" data-module-link="marketing">Explore Marketing AI <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="dept dept--sales">
-            <p class="dept-num">02 · Sales AI</p>
-            <h3>Where leads become revenue.</h3>
-            <p>Picks up each lead from Marketing AI, finds more prospects that fit, then contacts and follows up within the rules you set — until the deal is won or closed.</p>
-            <div class="dept-outcomes"><p>Outcomes it works towards</p><ul><li>Faster replies and consistent follow-ups</li><li>A clear view of which deals are likely to close</li><li>Quotes out sooner, with fewer deals forgotten</li></ul></div>
-            <div class="dept-ui" aria-hidden="true">
-              <span class="dept-ui-row"><i class="dot"></i>Northwave Telecom<em>92</em></span>
-              <span class="dept-ui-row"><i class="dot"></i>Quote drafted · 500 units<em>For approval</em></span>
-            </div>
-            <a class="dept-link" href="#sales" data-module-link="sales">Explore Sales AI <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="dept dept--ops">
-            <p class="dept-num">03 · Business Management AI</p>
-            <h3>Where orders turn into delivered work.</h3>
-            <p>Turns each confirmed order into tasks for the right people in your team, tracks progress to delivery and reports back to you.</p>
-            <div class="dept-outcomes"><p>Outcomes it works towards</p><ul><li>Clear ownership of each task and deadline</li><li>Stock, purchases and payments kept in view</li><li>A daily picture of how the business is doing</li></ul></div>
-            <div class="dept-ui" aria-hidden="true">
-              <span class="dept-ui-row"><i class="dot"></i>Production in-charge<em>Accepted</em></span>
-              <span class="dept-ui-row"><i class="dot"></i>Invoice draft · Accounts<em>Queued</em></span>
-            </div>
-            <a class="dept-link" href="#business-management" data-module-link="business-management">Explore Business Management AI <span aria-hidden="true">→</span></a>
-          </li>
-        </ol>
-        <p class="depts-more"><a class="btn btn--dark" href="/ai-workforce">See all 36 built-in capabilities <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="/ai-workforce#demo">Try the sample workflow</a></p>
-        <p class="maturity"><span class="maturity-key">Product status</span><span><span class="status status--live">Live</span>available now</span><span><span class="status status--beta">Beta</span>early access, may change</span><span><span class="status status--soon">Planned</span>being built for launch</span><b>Today, all three AI employees are Planned — nothing is live yet.</b></p>
-      </section>
-
-      <!-- ============ FEED ============ -->
-      <section class="feed section" id="workflow" aria-labelledby="feed-title">
-        <p class="eyebrow">Follow one order</p>
-        <h2 class="section-title" id="feed-title">A full team,<br /><span class="muted">clocked in around the clock.</span></h2>
-        <p class="feed-sub">
-          Follow one order through your AI workforce. Marketing AI brings the customer in, Sales AI turns the enquiry into an
-          order, and Business Management AI gets your team to deliver it — reporting to you at every step.
-        </p>
-        <ol class="flow-steps" aria-label="The order of work">
-          <li style="--c: var(--mkt)"><b>01</b>Marketing</li>
-          <li style="--c: var(--sales)"><b>02</b>Sales</li>
-          <li style="--c: var(--ops)"><b>03</b>Business Management</li>
-        </ol>
-        <div class="lanes">
-          <div class="lane" data-lane="mkt" style="--c: var(--mkt)">
-            <div class="lane-head">
-              <span class="lane-step">01</span><b>Marketing AI</b><span class="lane-what">content, campaigns and customer acquisition</span>
-              <span class="lane-path">Step 1 · Attract</span>
-            </div>
-            <div class="lane-grid" data-lane-track="mkt"></div>
-          </div>
-          <div class="lane-link" style="--c: var(--mkt)">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" /></svg>Enquiry handed to Sales AI
-          </div>
-          <div class="lane" data-lane="sales" style="--c: var(--sales)">
-            <div class="lane-head">
-              <span class="lane-step">02</span><b>Sales AI</b><span class="lane-what">turns marketing leads — and prospects it finds itself — into orders</span>
-              <span class="lane-path">Step 2 · Convert</span>
-            </div>
-            <div class="lane-grid" data-lane-track="sales"></div>
-          </div>
-          <div class="lane-link" style="--c: var(--sales)">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" /></svg>Won order handed to Business Management AI
-          </div>
-          <div class="lane" data-lane="ops" style="--c: var(--ops)">
-            <div class="lane-head">
-              <span class="lane-step">03</span><b>Business Management AI</b><span class="lane-what">assigns, tracks and delivers the work — with your team</span>
-              <span class="lane-path">Step 3 · Deliver</span>
-            </div>
-            <div class="hub">
-              <div class="hub-head">
-                <span class="manager-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="4" /><path d="M12 7V4M9.5 12h.01M14.5 12h.01" /></svg></span>
-                <div>
-                  <p class="hub-kicker">Your team's manager</p>
-                  <b>Business Management AI</b>
-                  <small>Marketing AI, Sales AI and your staff report here. It assigns the work to the right person in your team and follows up until it's done.</small>
-                </div>
-              </div>
-              <div class="hub-cols">
-                <div class="hub-col">
-                  <p class="hub-label">Reports in</p>
-                  <ul class="hub-list">
-                    <li style="--c: var(--mkt)"><i></i><div><span>Marketing AI</span><b>46 comments answered · 1 enquiry sent to Sales</b></div></li>
-                    <li style="--c: var(--sales)"><i></i><div><span>Sales AI</span><b>Northwave · 500 units won</b></div></li>
-                    <li style="--c: var(--ink)"><i></i><div><span>Your staff · Production in-charge</span><b>Machine 2 free from 2 PM</b></div></li>
-                  </ul>
-                </div>
-                <div class="hub-col">
-                  <p class="hub-label">Assigned to your team</p>
-                  <ul class="hub-list">
-                    <li><div><span>Production in-charge</span><b>Run 500 × HS-40 from Monday</b></div><span class="tag tag--green">Accepted</span></li>
-                    <li><div><span>Stores</span><b>Issue aluminium sheet</b></div><span class="tag tag--green">Done</span></li>
-                    <li><div><span>Accounts</span><b>Raise invoice · ₹3,40,000</b></div><span class="tag">Queued</span></li>
-                    <li><div><span>Dispatch</span><b>Book a truck for Thursday</b></div><span class="tag tag--warn">Reminder sent</span></li>
-                  </ul>
-                </div>
-              </div>
-              <div class="hub-foot"><span>8:00 PM · Report to you</span><b>1 order won · ₹3,40,000 · 4 tasks on track</b></div>
-            </div>
-            <div class="lane-grid" data-lane-track="ops"></div>
-          </div>
-        </div>
-        <p class="small-note">Illustrative examples of the work your AI employees will do. <a href="/ai-workforce#demo">Try the sample workflow →</a></p>
-      </section>
-
-      <!-- ============ PLATFORM ARCHITECTURE ============ -->
-      <section class="platform section" id="platform" aria-labelledby="platform-title">
-        <p class="eyebrow">Platform</p>
-        <h2 class="section-title center" id="platform-title">One business. Three AI employees.<br /><span class="muted">One control centre.</span></h2>
-        <div class="arch">
-          <div class="arch-layer">
-            <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V8l6-4v16M10 20h10V10l-5-3" /><path d="M14 13h2M14 16h2" /></svg></span>
-            <div><b>Business onboarding</b><small>Company details · Products · Services · Target market · Goals</small></div>
-          </div>
-          <span class="arch-arrow" aria-hidden="true"></span>
-          <div class="arch-layer arch-layer--core">
-            <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></svg></span>
-            <div><b>Central AI Orchestrator</b><small>Understands goals, assigns tasks, schedules your AI employees and monitors results.</small></div>
-          </div>
-          <span class="arch-arrow" aria-hidden="true"></span>
-          <ol class="arch-modules">
-            <li style="--c: var(--mkt)">
-              <p class="arch-step">01</p>
-              <b>Marketing</b>
-              <ul><li>Content</li><li>Social media</li><li>Campaigns</li><li>Engagement</li><li>Analytics</li></ul>
-              <a href="#marketing" data-module-link="marketing">Marketing AI in detail</a>
-            </li>
-            <li style="--c: var(--sales)">
-              <p class="arch-step">02</p>
-              <b>Sales</b>
-              <ul><li>Lead discovery</li><li>Qualification</li><li>Telecalling</li><li>Follow-ups</li><li>Closing</li></ul>
-              <a href="#sales" data-module-link="sales">Sales AI in detail</a>
-            </li>
-            <li style="--c: var(--ops)">
-              <p class="arch-step">03</p>
-              <b>Business Management</b>
-              <ul><li>Task management</li><li>Order tracking</li><li>Reports</li><li>Reminders</li><li>Coordination</li></ul>
-              <a href="#business-management" data-module-link="business-management">Business Management AI in detail</a>
-            </li>
-          </ol>
-          <span class="arch-arrow" aria-hidden="true"></span>
-          <div class="arch-layer arch-layer--data">
-            <span class="arch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></svg></span>
-            <div>
-              <b>Shared business database + integrations</b>
-              <small>CRM (built in) · Google Business Profile · Email · Social APIs · Calendar · Telephony · ERP — all planned, <a href="/integrations">see status</a></small>
-            </div>
-          </div>
-          <span class="arch-arrow" aria-hidden="true"></span>
-          <div class="arch-dash">
-            <div class="arch-dash-head"><b>Business owner dashboard</b><span class="tag tag--blue">Illustrative data</span></div>
-            <ul class="dash-tiles">
-              <li><small>Leads</small><b>18</b><span>this week</span></li>
-              <li><small>Revenue pipeline</small><b>₹12.4L</b><span>in open quotes</span></li>
-              <li><small>Tasks</small><b>23</b><span>on track</span></li>
-              <li><small>Approvals</small><b>2</b><span>waiting for you</span></li>
-              <li><small>AI activity</small><b>146</b><span>actions today</span></li>
-              <li><small>Lead → order</small><b>3 of 18</b><span>converted this month</span></li>
+          <svg class="hx-lines" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M100 0 C100 40 250 30 270 70" /><path d="M300 0 V70" /><path d="M500 0 C500 40 350 30 330 70" />
+          </svg>
+          <div class="hx-console win">
+            <div class="win-bar"><i></i><i></i><i></i><span>AI Workforce · Today</span></div>
+            <ul class="hx-feed">
+              <li style="--c: var(--mkt)"><img class="mark " src="/brand/marketing-ai.svg" alt="" width="30" height="30" decoding="async" /><div><b>Marketing AI</b><span>Week plan ready — 5 posts and 1 reel</span></div><em class="tag tag--wait">Approve</em></li>
+              <li style="--c: var(--sales)"><img class="mark " src="/brand/sales-ai.svg" alt="" width="30" height="30" decoding="async" /><div><b>Sales AI</b><span>WhatsApp enquiry → lead scored 86/100</span></div><em class="tag">Follow-up 4 PM</em></li>
+              <li style="--c: var(--ops)"><img class="mark " src="/brand/business-ai.svg" alt="" width="30" height="30" decoding="async" /><div><b>Business Management AI</b><span>Order confirmed → 5 tasks for your team</span></div><em class="tag tag--ok">On track</em></li>
             </ul>
+            <div class="hx-ctx"><span>Shared business context</span><i>Brand</i><i>Customers</i><i>Orders</i><i>Stock</i></div>
           </div>
+          <p class="illus">Illustrative preview — not live product data.</p>
         </div>
+      </section>
 
-        <div class="intel">
-          <h3>One shared intelligence layer</h3>
-          <p>All three AI employees work from the same memory, so nothing is lost between Marketing, Sales and Business Management.</p>
-          <ul>
-            <li>Business knowledge and company profile</li>
-            <li>Customer database and CRM</li>
-            <li>Communication history</li>
-            <li>Scheduling and automation engine</li>
-            <li>Performance analytics</li>
-            <li>Human approval and escalation</li>
+      <section class="hx-strip" aria-label="At a glance">
+        <p><b>3</b><span>AI employees</span></p>
+        <p><b>36</b><span>built-in capabilities</span></p>
+        <p><b>1</b><span>unified business platform</span></p>
+      </section>
+      <!-- 2. PROBLEM -->
+      <section class="px section" id="problem" aria-labelledby="problem-title">
+        <div class="px-board" role="img" aria-label="Illustration: eight separate business apps with tangled connections and missed follow-ups">
+          <svg class="px-tangle" viewBox="0 0 500 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M80 70 C220 10 260 220 420 120" /><path d="M90 300 C200 160 320 380 430 260" /><path d="M250 40 C140 200 380 220 260 380" />
+          </svg>
+          <div class="px-app px-app--1" style="--c: var(--mkt)"><div class="win-bar"><i></i><i></i><i></i><span>Social scheduler</span></div><i></i><i></i><i></i></div><div class="px-app px-app--2" style="--c: var(--mkt)"><div class="win-bar"><i></i><i></i><i></i><span>Email tool</span></div><i></i><i></i><i></i></div><div class="px-app px-app--3" style="--c: var(--sales)"><div class="win-bar"><i></i><i></i><i></i><span>Leads.xlsx</span></div><i></i><i></i><i></i></div><div class="px-app px-app--4" style="--c: var(--sales)"><div class="win-bar"><i></i><i></i><i></i><span>CRM</span></div><i></i><i></i><i></i></div><div class="px-app px-app--5" style="--c: var(--sales)"><div class="win-bar"><i></i><i></i><i></i><span>WhatsApp chats</span></div><i></i><i></i><i></i></div><div class="px-app px-app--6" style="--c: var(--ops)"><div class="win-bar"><i></i><i></i><i></i><span>Invoices</span></div><i></i><i></i><i></i></div><div class="px-app px-app--7" style="--c: var(--ops)"><div class="win-bar"><i></i><i></i><i></i><span>Stock register</span></div><i></i><i></i><i></i></div><div class="px-app px-app--8" style="--c: var(--ops)"><div class="win-bar"><i></i><i></i><i></i><span>Task board</span></div><i></i><i></i><i></i></div>
+          <span class="px-bubble px-bubble--1">Which sheet is latest?</span>
+          <span class="px-bubble px-bubble--2">Follow-up missed</span>
+          <span class="px-bubble px-bubble--3">Typed in by hand, again</span>
+        </div>
+        <div class="px-copy">
+          <p class="eyebrow">The problem</p>
+          <h2 class="h2" id="problem-title">Your business shouldn’t need <span>dozens of disconnected tools.</span></h2>
+          <p class="lead">Marketing in one app, leads in a spreadsheet, orders on WhatsApp, invoices somewhere else. Each tool works alone — so your team becomes the glue.</p>
+          <ul class="px-pains">
+            <li>The same customer typed into three places</li>
+            <li>Separate logins, subscriptions and dashboards</li>
+            <li>Follow-ups that depend on someone remembering</li>
+            <li>No single view of how the business is doing</li>
           </ul>
         </div>
       </section>
-
-      <!-- ============ MODULES IN DETAIL ============ -->
-      <section class="modules section" id="modules" aria-labelledby="modules-title">
-        <p class="eyebrow">Inside each department</p>
-        <h2 class="section-title center" id="modules-title">Inside each department.<br /><span class="muted">Marketing → Sales → Business Management.</span></h2>
-        <div class="mod-tabs" role="tablist" aria-label="Departments">
-          <button role="tab" id="tab-marketing" aria-controls="marketing" aria-selected="true" data-module="marketing" style="--c: var(--mkt)"><b>01</b>Marketing AI</button>
-          <span class="mod-tabs-arrow" aria-hidden="true">→</span>
-          <button role="tab" id="tab-sales" aria-controls="sales" aria-selected="false" data-module="sales" style="--c: var(--sales)"><b>02</b>Sales AI</button>
-          <span class="mod-tabs-arrow" aria-hidden="true">→</span>
-          <button role="tab" id="tab-business-management" aria-controls="business-management" aria-selected="false" data-module="business-management" style="--c: var(--ops)"><b>03</b>Business Management AI</button>
+      <!-- 3. SOLUTION -->
+      <section class="ex section" id="employees" aria-labelledby="employees-title">
+        <div class="section-head">
+          <p class="eyebrow">The solution</p>
+          <h2 class="h2" id="employees-title">Meet the three AI employees<br /><span>built around your business.</span></h2>
+          <p class="lead">Not 36 separate tools. Three complete, department-level AI employees — each with 12 capabilities built in, all sharing one view of your business.</p>
         </div>
-
-        <!-- 01 Marketing -->
-        <div class="mod-panel" id="marketing" role="tabpanel" aria-labelledby="tab-marketing" style="--c: var(--mkt)">
-          <div class="mod-intro">
-            <p class="mod-kicker">01 · Marketing AI</p>
-            <h3>Behaves like a small digital marketing agency.</h3>
-            <p>Content, campaigns and customer acquisition. Every enquiry it brings in goes straight to Sales AI.</p>
-          </div>
-
-          <div class="mod-block">
-            <h4>Complete marketing workflow</h4>
-            <ol class="steps-grid">
-              <li><b>Brand understanding</b><span>Learns brand voice, target audience, products, pricing, differentiators, competitors and brand guidelines.</span></li>
-              <li><b>Marketing research</b><span>Identifies competitors, customer interests, trending topics, industry events and content opportunities.</span></li>
-              <li><b>Content strategy</b><span>Creates a monthly marketing calendar with platform-specific content.</span></li>
-              <li><b>Content production</b><span>Creates captions, images, reel scripts, product descriptions, blogs, advertisements and promotional material.</span></li>
-              <li><b>Approval</b><span>Sends planned content to you for approval, with an option to let pre-authorised content categories publish automatically.</span></li>
-              <li><b>Publishing</b><span>Publishes to your connected social accounts using supported platform APIs.</span></li>
-              <li><b>Engagement management</b><span>Monitors comments, enquiries and messages, prepares replies and escalates complaints or sensitive matters.</span></li>
-              <li><b>Performance analysis</b><span>Measures reach, engagement, leads, conversion, cost per lead and campaign performance.</span></li>
-              <li><b>Optimisation</b><span>Uses performance data to recommend the next content and campaign strategy.</span></li>
-            </ol>
-          </div>
-
-          <div class="mod-cols">
-            <div class="mod-block">
-              <h4>AI-driven marketing capabilities</h4>
-              <dl class="cap-list">
-                <div><dt>Social network manager</dt><dd>Automated content scheduling and post distribution</dd></div>
-                <div><dt>Design generation unit</dt><dd>Visual assets, banners and marketing materials</dd></div>
-                <div><dt>Content writing engine</dt><dd>Post descriptions, articles and advertising copy</dd></div>
-                <div><dt>Market analytics engine</dt><dd>Rival strategy evaluation and market positioning analysis</dd></div>
-                <div><dt>Search optimisation tool</dt><dd>Search engine optimisation and target key phrase analysis</dd></div>
-                <div><dt>Advertising optimiser</dt><dd>Ad strategy design and performance guidance</dd></div>
-                <div><dt>Audience engagement coordinator</dt><dd>User feedback, customer questions and automated replies</dd></div>
-                <div><dt>Performance metrics system</dt><dd>Comprehensive campaign summaries and actionable intelligence</dd></div>
-              </dl>
-            </div>
-            <div class="mod-block">
-              <h4>Standard weekly deliverables</h4>
-              <ul class="deliver">
-                <li><b>5</b><span>social media updates</span></li>
-                <li><b>2</b><span>short-form video concepts</span></li>
-                <li><b>1</b><span>published blog post</span></li>
-                <li><b>1</b><span>competitive intelligence overview</span></li>
-                <li><b>1</b><span>campaign metrics summary</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <button type="button" class="mod-next" data-module-go="sales">Next: enquiries and leads go to Sales AI <span aria-hidden="true">→</span></button>
+        <div class="ex-grid">
+          <article class="ex-card" style="--c: var(--mkt)">
+            <div class="ex-top"><img class="mark " src="/brand/marketing-ai.svg" alt="" width="92" height="92" decoding="async" /><p class="ex-num">AI Employee 01</p><h3>Marketing AI</h3><p class="ex-role">Your complete marketing department</p></div>
+            <p class="ex-outcome"><span aria-hidden="true">↗</span>A steady, measurable flow of enquiries</p>
+            <div class="ex-ui" aria-hidden="true"><span><i></i>Week plan · 5 posts, 1 reel<em>For approval</em></span><span><i></i>18 enquiries → Sales AI<em>This week</em></span></div>
+            <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#marketing">Explore Marketing AI <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="ex-card" style="--c: var(--sales)">
+            <div class="ex-top"><img class="mark " src="/brand/sales-ai.svg" alt="" width="92" height="92" decoding="async" /><p class="ex-num">AI Employee 02</p><h3>Sales AI</h3><p class="ex-role">Your complete sales department</p></div>
+            <p class="ex-outcome"><span aria-hidden="true">↗</span>Faster replies and fewer deals forgotten</p>
+            <div class="ex-ui" aria-hidden="true"><span><i></i>Northwave Electronics · 86<em>Qualified</em></span><span><i></i>Quote Q-0142 · 500 units<em>For approval</em></span></div>
+            <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#sales">Explore Sales AI <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="ex-card" style="--c: var(--ops)">
+            <div class="ex-top"><img class="mark " src="/brand/business-ai.svg" alt="" width="92" height="92" decoding="async" /><p class="ex-num">AI Employee 03</p><h3>Business Management AI</h3><p class="ex-role">Your complete business management department</p></div>
+            <p class="ex-outcome"><span aria-hidden="true">↗</span>Orders delivered with clear ownership</p>
+            <div class="ex-ui" aria-hidden="true"><span><i></i>Order #1042 → 5 tasks<em>On track</em></span><span><i></i>Aluminium sheet · reorder<em>PO draft</em></span></div>
+            <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#business-management">Explore Business Management AI <span aria-hidden="true">→</span></a></div>
+          </article>
         </div>
-
-        <!-- 02 Sales -->
-        <div class="mod-panel" id="sales" role="tabpanel" aria-labelledby="tab-sales" style="--c: var(--sales)" hidden>
-          <div class="mod-intro">
-            <p class="mod-kicker">02 · Sales AI — the flagship department</p>
-            <h3>A daily sales cycle, within your rules.</h3>
-            <p>
-              Takes every enquiry from Marketing AI and finds new prospects of its own — then contacts, qualifies and follows
-              up until the order is won and handed to Business Management AI.
-            </p>
-          </div>
-
-          <div class="mod-block">
-            <h4>Sales AI workflow</h4>
-            <ol class="steps-grid steps-grid--five">
-              <li><b>Understand the business</b><span>Reads your products, services, pricing, ideal customer profile (ICP), location, capacity and sales territory.</span></li>
-              <li><b>Find potential customers</b><span>Searches permitted business directories, licensed lead databases, company websites, trade directories, industry associations and other approved sources.</span></li>
-              <li><b>Identify qualified prospects</b><span>Scores each prospect on industry, location, company size, relevance, buying signals and potential demand.</span></li>
-              <li><b>Research each prospect</b><span>Finds the company website, products, decision-makers, public business contact channels, potential requirements and reasons to approach.</span></li>
-              <li><b>Build a personalised approach</b><span>Creates a pitch, calling script, email draft, objection-handling notes and a recommended offer.</span></li>
-              <li><b>Contact the prospect</b><span>Makes approved calls, emails or social outreach through authorised integrations and compliant channels.</span></li>
-              <li><b>Understand the response</b><span>Classifies it: interested, not interested, call later, quotation requested, meeting requested, wrong contact or do-not-contact.</span></li>
-              <li><b>Schedule the next action</b><span>Automatically schedules the next permitted follow-up based on the response and the agreed time.</span></li>
-              <li><b>Move towards closing</b><span>Prepares quotations, schedules meetings, sends approved product information and escalates negotiation to your salesperson.</span></li>
-              <li><b>Report results</b><span>Shows leads found, leads contacted, conversations, meetings, quotations, deals won and lost.</span></li>
-            </ol>
-          </div>
-
-          <div class="mod-cols">
-            <div class="mod-block">
-              <h4>The daily lead engine</h4>
-              <p class="mod-note">
-                Your daily target is spread across the customers you actually want — not random businesses. Example: a
-                maker of aluminium heat sinks selling to telecom, electronics and industrial buyers.
-              </p>
-              <div class="alloc">
-                <div><span>Telecom equipment manufacturers</span><i style="--w: 40%; --c: var(--sales)"></i><b>40%</b></div>
-                <div><span>Electronics manufacturers</span><i style="--w: 30%; --c: var(--mkt)"></i><b>30%</b></div>
-                <div><span>Industrial equipment companies</span><i style="--w: 20%; --c: var(--ops)"></i><b>20%</b></div>
-                <div><span>Distributors and OEM suppliers</span><i style="--w: 10%; --c: #e0a23b"></i><b>10%</b></div>
-              </div>
-              <p class="mod-foot">The split changes with your business and target market.</p>
-            </div>
-            <div class="mod-block">
-              <h4>Lead scoring engine · every prospect scored out of 100</h4>
-              <table class="mini-table">
-                <thead><tr><th scope="col">Criteria</th><th scope="col">Weight</th></tr></thead>
-                <tbody>
-                  <tr><td>Product / service relevance</td><td>30</td></tr>
-                  <tr><td>Industry match</td><td>20</td></tr>
-                  <tr><td>Location / territory match</td><td>15</td></tr>
-                  <tr><td>Company size / capacity fit</td><td>10</td></tr>
-                  <tr><td>Buying intent / signals</td><td>15</td></tr>
-                  <tr><td>Contact information quality</td><td>10</td></tr>
-                  <tr class="total"><td>Total</td><td>100</td></tr>
-                </tbody>
-              </table>
-              <div class="score-bands">
-                <span class="tag tag--green">80–100 · High priority</span>
-                <span class="tag tag--warn">60–79 · Medium priority</span>
-                <span class="tag">Below 60 · Research further or reject</span>
-              </div>
-              <p class="mod-foot">It explains why it gave every score — and never makes up buying intent or decision-maker details.</p>
-            </div>
-          </div>
-
-          <div class="mod-cols">
-            <div class="mod-block">
-              <div class="block-head"><h4>Example lead dashboard</h4><span class="tag tag--blue">Illustrative data</span></div>
-              <ul class="pipe">
-                <li><b>12</b><span>Leads discovered</span></li>
-                <li><b>8</b><span>Qualified leads</span></li>
-                <li><b>5</b><span>Contacted</span></li>
-                <li><b>2</b><span>Interested</span></li>
-              </ul>
-              <p class="pipe-label">Prospect activity</p>
-              <ul class="prospects">
-                <li><div><b>ABC Telecom Systems</b><small>Lead score 92/100</small></div><span class="tag tag--green">Interested</span></li>
-                <li><div><b>XYZ Electronics</b><small>Lead score 85/100</small></div><span class="tag tag--blue">Call tomorrow</span></li>
-                <li><div><b>Global Industrial</b><small>Lead score 74/100</small></div><span class="tag">No response</span></li>
-              </ul>
-              <p class="mod-foot">Illustration only — not actual prospect data.</p>
-            </div>
-            <div class="mod-block">
-              <h4>Follow-up intelligence · a lead never disappears after the first call</h4>
-              <table class="mini-table">
-                <thead><tr><th scope="col">Prospect response</th><th scope="col">AI's next action</th></tr></thead>
-                <tbody>
-                  <tr><td>Interested</td><td>Schedule a meeting or sales call</td></tr>
-                  <tr><td>Wants quotation</td><td>Collect requirements and prepare a quote</td></tr>
-                  <tr><td>Busy</td><td>Schedule at the requested time</td></tr>
-                  <tr><td>No response</td><td>Follow up at the permitted cadence</td></tr>
-                  <tr><td>Wants catalogue</td><td>Prepare and send the approved catalogue</td></tr>
-                  <tr><td>Negotiating</td><td>Escalate to your salesperson</td></tr>
-                  <tr><td>Not interested</td><td>Close or suppress as appropriate</td></tr>
-                  <tr><td>Opted out</td><td>Permanently suppress marketing outreach</td></tr>
-                </tbody>
-              </table>
-              <p class="mod-foot">It keeps a timeline for every prospect and a complete record of every interaction.</p>
-            </div>
-          </div>
-
-          <div class="mod-block">
-            <div class="block-head"><h4>Daily sales schedule</h4><span class="mod-hint">Example · adjusts to your business hours</span></div>
-            <ol class="schedule">
-              <li><time>8:30 AM</time>Review business targets and the previous day's pipeline</li>
-              <li><time>9:00 AM</time>Discover new prospects</li>
-              <li><time>10:00 AM</time>Research and qualify the day's leads</li>
-              <li><time>11:00 AM</time>Prepare pitches and call lists</li>
-              <li><time>11:30 AM</time>Approved telecalling and outreach</li>
-              <li><time>1:00 PM</time>Process responses</li>
-              <li><time>2:00 PM</time>Prepare quotations and proposals</li>
-              <li><time>3:00 PM</time>Schedule agreed follow-ups</li>
-              <li><time>4:00 PM</time>Follow up with eligible prospects</li>
-              <li><time>5:00 PM</time>Update the CRM and sales report</li>
-            </ol>
-          </div>
-
-          <button type="button" class="mod-next" data-module-go="business-management">Next: won orders go to Business Management AI <span aria-hidden="true">→</span></button>
-        </div>
-
-        <!-- 03 Business Management -->
-        <div class="mod-panel" id="business-management" role="tabpanel" aria-labelledby="tab-business-management" style="--c: var(--ops)" hidden>
-          <div class="mod-intro">
-            <p class="mod-kicker">03 · Business Management AI</p>
-            <h3>Runs the work after the sale — with your team.</h3>
-            <p>
-              Handles repetitive internal work. Marketing AI, Sales AI and your staff report here; it assigns each task to the
-              right person in your team, follows up until it's done and reports back to you.
-            </p>
-          </div>
-
-          <div class="mod-block">
-            <h4>Ten assistants in one</h4>
-            <dl class="cap-list cap-list--grid">
-              <div><dt>Email assistant</dt><dd>Sorts emails, identifies priorities and drafts responses</dd></div>
-              <div><dt>Meeting assistant</dt><dd>Scheduling, preparation and meeting summaries</dd></div>
-              <div><dt>Task manager</dt><dd>Assigns tasks to your team and tracks deadlines</dd></div>
-              <div><dt>Order manager</dt><dd>Tracks customer orders and delivery status</dd></div>
-              <div><dt>Quotation assistant</dt><dd>Creates draft quotations from approved price lists</dd></div>
-              <div><dt>Invoice assistant</dt><dd>Prepares invoice drafts and checks missing information</dd></div>
-              <div><dt>Inventory assistant</dt><dd>Monitors stock and generates reorder alerts</dd></div>
-              <div><dt>Customer support</dt><dd>Handles routine queries and escalates problems</dd></div>
-              <div><dt>Reporting assistant</dt><dd>Daily, weekly and monthly reports</dd></div>
-              <div><dt>Follow-up assistant</dt><dd>Tracks pending internal and external activities</dd></div>
-            </dl>
-          </div>
-
-          <div class="mod-cols">
-            <div class="mod-block">
-              <h4>Cross-department communication · the most valuable feature</h4>
-              <ol class="xflow">
-                <li style="--c: var(--sales)"><span>Sales AI</span>Gets an enquiry from Marketing AI for 500 aluminium heat sinks.</li>
-                <li style="--c: var(--ops)"><span>Business Management AI</span>Checks available inventory and production capacity.</li>
-                <li style="--c: var(--sales)"><span>Sales AI</span>Prepares a draft quotation.</li>
-                <li style="--c: var(--accent)"><span>You</span>Approve the quotation.</li>
-                <li style="--c: var(--ink-2)"><span>Customer</span>Accepts the quotation.</li>
-                <li style="--c: var(--ops)"><span>Business Management AI</span>Creates an order task for your team.</li>
-                <li style="--c: var(--ops)"><span>Inventory assistant</span>Tracks the required material.</li>
-                <li style="--c: var(--ink-2)"><span>Customer</span>Receives approved order updates.</li>
-                <li style="--c: var(--ops)"><span>Accounts</span>Receives an invoice preparation task.</li>
-              </ol>
-            </div>
-            <div class="mod-block">
-              <h4>How it manages your team</h4>
-              <ol class="manage">
-                <li><b>Collects reports</b><span>From Marketing AI, Sales AI and your staff — in one place.</span></li>
-                <li><b>Assigns the work</b><span>Tells the right person in your team what to do, and by when.</span></li>
-                <li><b>Follows up</b><span>Sends reminders and tracks every task until it's done.</span></li>
-                <li><b>Reports to you</b><span>Daily, weekly and monthly — with anything that needs your approval.</span></li>
-              </ol>
-            </div>
-          </div>
-
-          <a class="mod-next" href="#platform">See it all on your owner dashboard <span aria-hidden="true">↑</span></a>
-        </div>
+        <p class="ex-note">Capabilities are part of each AI employee — never sold one by one. <a href="/ai-workforce">See all 36 built-in capabilities →</a></p>
       </section>
-
-      <!-- ============ LEADS TEASER ============ -->
+      <!-- 4. MARKETING AI -->
+      <section class="sx sx--mkt" id="marketing" style="--c: var(--mkt)" aria-labelledby="mkt-title">
+        <div class="sx-head">
+          <img class="mark " src="/brand/marketing-ai.svg" alt="" width="64" height="64" decoding="async" />
+          <p class="eyebrow">AI Employee 01 · Marketing AI</p>
+          <h2 class="h2" id="mkt-title">Your entire marketing team.<br /><span>In one AI employee.</span></h2>
+          <p class="lead">It plans the month, creates the content, gets your approval, publishes and measures — then passes every enquiry to Sales AI.</p>
+        </div>
+        <div class="sx-split">
+          <div class="mk-app win" aria-hidden="true">
+            <div class="win-bar"><i></i><i></i><i></i><span>Marketing AI · Monsoon campaign</span></div>
+            <div class="app-tabs"><span class="is-on">Calendar</span><span>Content</span><span>Results</span></div>
+            <ol class="mk-cal"><li><small>Mon</small><span class=ch-ig>Post</span></li><li><small>Tue</small><span class=ch-ig>Reel</span></li><li class=is-today><small>Wed</small><span class=ch-wa>WhatsApp</span></li><li><small>Thu</small><span class=ch-web>Blog</span></li><li><small>Fri</small><span class=ch-ad>Ad</span></li><li><small>Sat</small><span class=ch-li>Post</span></li><li><small>Sun</small><span class=ch-off>Rest</span></li></ol>
+            <div class="mk-row">
+              <div class="mk-compose">
+                <div class="mk-art"><i></i><i></i><b>500+ units in stock</b></div>
+                <p class="mk-cap">How electronics makers in Pune choose the right heat sink — 3 checks before you order.</p>
+                <p class="mk-checks"><span>✓ Brand voice</span><span>✓ Approved claims</span></p>
+                <div class="mk-btns"><span class="mini-btn mini-btn--dark">Approve</span><span class="mini-btn">Edit</span></div>
+              </div>
+              <div class="mk-results">
+                <p class="mk-k">Enquiries this week</p>
+                <p class="mk-big">18</p>
+                <svg viewBox="0 0 120 40" class="spark"><path d="M0 34 L17 30 L34 31 L51 22 L68 24 L85 14 L102 12 L120 4" /></svg>
+                <p class="mk-hand">→ 18 handed to Sales AI</p>
+              </div>
+            </div>
+            <p class="illus">Illustrative interface — sample data, not a live product screen.</p>
+          </div>
+          <ol class="mk-steps">
+            <li><span class="fs-num">01</span><div><b>Plan</b><p>Strategy, research and brand rules for the month.</p><div class="cap-links"><a href="/ai-workforce/marketing-strategy">Marketing Strategy</a><a href="/ai-workforce/market-competitor-intelligence">Market &amp; Competitor Intelligence</a><a href="/ai-workforce/brand-management">Brand Management</a></div></div></li>
+            <li><span class="fs-num">02</span><div><b>Create</b><p>Posts, reels, designs, blogs and ad copy in your voice.</p><div class="cap-links"><a href="/ai-workforce/content-creation">Content Creation</a><a href="/ai-workforce/creative-design">Creative &amp; Design</a><a href="/ai-workforce/seo">SEO</a></div></div></li>
+            <li><span class="fs-num">03</span><div><b>Approve</b><p>You approve — or set rules for routine posts.</p><p class="fs-you">Nothing goes out without your rules.</p></div></li>
+            <li><span class="fs-num">04</span><div><b>Reach</b><p>Publishes and sends through your channels.</p><div class="cap-links"><a href="/ai-workforce/social-media-management">Social Media Management</a><a href="/ai-workforce/advertising-ppc">Advertising &amp; PPC</a><a href="/ai-workforce/email-marketing">Email Marketing</a><a href="/ai-workforce/whatsapp-marketing">WhatsApp Marketing</a></div></div></li>
+            <li><span class="fs-num">05</span><div><b>Convert &amp; measure</b><p>Captures enquiries, hands them to Sales AI, learns what works.</p><div class="cap-links"><a href="/ai-workforce/lead-generation">Lead Generation</a><a href="/ai-workforce/marketing-analytics">Marketing Analytics</a></div></div></li>
+          </ol>
+        </div>
+        <p class="sx-more"><a class="btn btn--dark" href="/ai-workforce#marketing">All 12 Marketing AI capabilities</a></p>
+      </section>
+      <!-- 5. SALES AI -->
+      <section class="sx sx--sales sx--dark" id="sales" style="--c: var(--sales)" aria-labelledby="sales-title">
+        <div class="sx-head sx-head--center">
+          <img class="mark " src="/brand/sales-ai.svg" alt="" width="64" height="64" decoding="async" />
+          <p class="eyebrow">AI Employee 02 · Sales AI</p>
+          <h2 class="h2" id="sales-title">Turn opportunities<br /><span>into customers.</span></h2>
+          <p class="lead">One Sales AI employee takes each enquiry from the first reply to the repeat order — inside its own built-in CRM, within the rules you set.</p>
+        </div>
+        <ol class="journey"><li><span>1</span><b>Lead</b><div class="cap-links"><a href="/ai-workforce/crm-management">CRM Management</a><a href="/ai-workforce/prospecting">Prospecting</a></div></li><li><span>2</span><b>Qualify</b><div class="cap-links"><a href="/ai-workforce/lead-qualification">Lead Qualification</a></div></li><li><span>3</span><b>Outreach</b><div class="cap-links"><a href="/ai-workforce/sales-outreach">Sales Outreach</a><a href="/ai-workforce/meetings-appointments">Meetings &amp; Appointments</a></div></li><li><span>4</span><b>Follow-up</b><div class="cap-links"><a href="/ai-workforce/follow-ups">Follow-Ups</a><a href="/ai-workforce/sales-assistance">Sales Assistance</a></div></li><li><span>5</span><b>Opportunity</b><div class="cap-links"><a href="/ai-workforce/proposals-quotations">Proposals &amp; Quotations</a><a href="/ai-workforce/sales-forecasting">Sales Forecasting</a></div></li><li><span>6</span><b>Sale</b><div class="cap-links"><a href="/ai-workforce/negotiation-assistance">Negotiation Assistance</a></div></li><li><span>7</span><b>Order</b><div class="cap-links"><a href="/ai-workforce/order-management">Order Management</a></div></li><li><span>8</span><b>Retain</b><div class="cap-links"><a href="/ai-workforce/customer-retention">Customer Retention</a></div></li></ol>
+        <div class="pl win" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><span>Sales AI · Pipeline</span></div>
+          <div class="pl-cols"><div class="pl-col"><p>New</p><div class="pl-card "><b>Sunrise Packaging</b><span>From Instagram post</span></div></div><div class="pl-col"><p>Qualified</p><div class="pl-card hot"><b>Northwave Electronics</b><span>Score 86 · fits product, city, quantity</span></div></div><div class="pl-col"><p>Contacted</p><div class="pl-card "><b>Kiran Industries</b><span>Call booked Thu 11:00</span></div></div><div class="pl-col"><p>Proposal</p><div class="pl-card wait"><b>Voltline Power</b><span>Quote Q-0142 · waiting for your approval</span></div></div><div class="pl-col"><p>Won</p><div class="pl-card ok"><b>Orbit Telecom</b><span>Order confirmed → Business Management AI</span></div></div></div>
+          <p class="illus">Illustrative interface — fictional companies, not real customer data.</p>
+        </div>
+        <p class="sx-more"><a class="btn btn--light" href="#leads">Try the buyer preview</a><a class="btn btn--ghost-light" href="/ai-workforce#sales">All 12 Sales AI capabilities</a></p>
+      </section>
+      <!-- LEADS (Sales AI buyer preview) -->
       <section class="leads section" id="leads" aria-labelledby="leads-title">
         <div class="leads-head">
-          <p class="eyebrow">Try it now</p>
+          <p class="eyebrow">Try Sales AI · sample preview</p>
         <h2 class="section-title" id="leads-title">See who your Sales AI would look for.<br /><span class="muted">A sample preview, from your answers.</span></h2>
           <p>Tell us what you sell and where. We'll preview the kind of buyers your Sales AI would go after on day one.</p>
         </div>
@@ -671,277 +255,147 @@
         </div>
       </section>
 
-      <!-- ============ WHILE YOU SLEEP ============ -->
-      <section class="night section" aria-labelledby="night-title">
-        <div class="night-copy">
-          <p class="eyebrow">Around the clock</p>
-        <h2 class="section-title" id="night-title">While you sleep,<br /><span class="muted">your workforce doesn't.</span></h2>
-          <p>
-            Follow-ups go out on time, quotes get drafted and tomorrow's leads are researched — so you start the day with
-            results, not a to-do list.
-          </p>
+      <!-- 6. BUSINESS MANAGEMENT AI -->
+      <section class="sx sx--ops" id="business-management" style="--c: var(--ops)" aria-labelledby="ops-title">
+        <div class="sx-head">
+          <img class="mark " src="/brand/business-ai.svg" alt="" width="64" height="64" decoding="async" />
+          <p class="eyebrow">AI Employee 03 · Business Management AI</p>
+          <h2 class="h2" id="ops-title">Keep your business moving.<br /><span>Without managing everything manually.</span></h2>
+          <p class="lead">It turns each confirmed order into work for the right people, keeps stock, purchases and money in view, answers routine questions and reports back to you every evening.</p>
         </div>
-        <div class="night-grid">
-          <figure class="photo photo--night">
-            <img src="/img/photo-night.webp" alt="A laptop glowing on a desk late at night" loading="lazy" />
-            <div class="note-stack">
-              <div class="note-card"><time>11:42 PM</time><b>3 follow-ups sent</b><small>Sales AI</small></div>
-              <div class="note-card"><time>1:15 AM</time><b>Quotation drafted · ₹3,40,000</b><small>Sales AI and Business Management AI</small></div>
-              <div class="note-card"><time>5:30 AM</time><b>New buyers found in your city</b><small>Sales AI</small></div>
-            </div>
-          </figure>
-          <figure class="photo photo--owner">
-            <img src="/img/photo-owner.webp" alt="A business owner at his desk with a laptop" loading="lazy" />
-            <div class="morning-card">
-              <small>8:30 AM · Your daily brief</small>
-              <b>Good morning. Two leads are ready to talk.</b>
-              <div class="tags"><span class="tag tag--blue">2 interested</span><span class="tag tag--green">1 quote to approve</span></div>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ============ HOW IT WORKS ============ -->
-      <section class="how section" id="how" aria-labelledby="how-title">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2 class="h2" id="how-title">From a guided setup<br /><span>to a daily report on your business.</span></h2>
-        </div>
-        <div class="how-grid">
-          <aside class="how-rail" aria-hidden="true">
-            <div class="how-rail-inner">
-              <ol class="rail-steps">
-                <li data-rail="0">Learn</li>
-                <li data-rail="1">Market</li>
-                <li data-rail="2">Find leads</li>
-                <li data-rail="3">Reach out</li>
-                <li data-rail="4">Run and report</li>
-              </ol>
-              <!-- The AI robot moves to the step you're reading -->
-              <div class="rail-robot">
-                <svg class="robot" viewBox="0 0 60 74">
-                  <defs>
-                    <linearGradient id="robot-torso" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#d9693d" />
-                      <stop offset="1" stop-color="#8c3a1e" />
-                    </linearGradient>
-                  </defs>
-                  <ellipse class="robot-shadow" cx="30" cy="71" rx="13" ry="2.6" />
-                  <line class="robot-stroke" x1="30" y1="12" x2="30" y2="6" />
-                  <circle class="robot-antenna" cx="30" cy="4.5" r="3.4" />
-                  <rect class="robot-ear" x="9.5" y="20" width="4.5" height="10" rx="2.25" />
-                  <rect class="robot-ear" x="46" y="20" width="4.5" height="10" rx="2.25" />
-                  <rect class="robot-head" x="13" y="12" width="34" height="25" rx="11" />
-                  <rect class="robot-visor" x="18" y="17.5" width="24" height="13.5" rx="6.75" />
-                  <circle class="robot-eye" cx="25" cy="24" r="2.4" />
-                  <circle class="robot-eye" cx="35" cy="24" r="2.4" />
-                  <path class="robot-smile" d="M26.6 28.2q3.4 2 6.8 0" />
-                  <rect class="robot-arm" x="10.5" y="40" width="5" height="12" rx="2.5" />
-                  <rect class="robot-arm" x="44.5" y="40" width="5" height="12" rx="2.5" />
-                  <rect class="robot-torso" x="17.5" y="39" width="25" height="18" rx="7.5" />
-                  <circle class="robot-core" cx="30" cy="48" r="3.3" />
-                </svg>
-              </div>
-              <p class="rail-count"><b data-rail-count>01</b> / 05</p>
-            </div>
-          </aside>
-          <div class="how-steps">
-            <article class="step" data-step="0">
-              <h3>Learns your business<br /><span class="muted">from a guided setup.</span></h3>
-              <p>
-                Tell it what you sell, who buys it and where. It builds your company profile, ideal customer and sales
-                territory — the brief every AI employee works from.
-              </p>
-              <div class="ui-card">
-                <div class="ui-head">
-                  <span class="ui-avatar">K</span>
-                  <div><b>Kaveri Thermal Pvt Ltd</b><small>Aluminium heat sinks · Pune</small></div>
-                  <span class="tag tag--green">Profile ready</span>
-                </div>
-                <div class="ui-label">Ideal customers</div>
-                <div class="tags">
-                  <span class="tag">Telecom equipment</span><span class="tag">Electronics</span
-                  ><span class="tag">Industrial machines</span><span class="tag">OEM distributors</span>
-                </div>
-                <div class="ui-stats">
-                  <div><span class="dot-num">4</span><small>products</small></div>
-                  <div><span class="dot-num">3</span><small>cities</small></div>
-                  <div><span class="dot-num">3</span><small>AI employees briefed</small></div>
-                </div>
-              </div>
-            </article>
-            <article class="step" data-step="1">
-              <h3>Markets your brand<br /><span class="muted">like a small agency.</span></h3>
-              <p>
-                A monthly calendar, posts, reel scripts, a weekly blog and replies to comments — in your brand's voice, sent
-                to you for approval first.
-              </p>
-              <div class="ui-card">
-                <div class="ui-row-head"><b>This week</b><span class="tag tag--violet">8 pieces ready</span></div>
-                <div class="week">
-                  <div><small>Mon</small><span class="post">Post</span></div>
-                  <div><small>Tue</small><span class="post reel">Reel</span></div>
-                  <div><small>Wed</small><span class="post">Post</span></div>
-                  <div><small>Thu</small><span class="post blog">Blog</span></div>
-                  <div><small>Fri</small><span class="post">Post</span></div>
-                  <div><small>Sat</small><span class="post reel">Reel</span></div>
-                  <div><small>Sun</small><span class="post">Post</span></div>
-                </div>
-                <div class="approve-row">
-                  <span>Waiting for your approval</span>
-                  <button type="button" class="mini-btn" tabindex="-1">Approve all</button>
-                </div>
-              </div>
-            </article>
-            <article class="step" data-step="2">
-              <h3>Finds buyers who fit<br /><span class="muted">and explains why.</span></h3>
-              <p>
-                Sales AI takes the leads Marketing AI brings in and searches permitted directories and trade sources for
-                more — scoring every prospect out of 100 and explaining why, with no made-up buying signals.
-              </p>
-              <div class="ui-card">
-                <div class="ui-row-head"><b>Best-fit buyers</b><span class="tag tag--green">Match score</span></div>
-                <div class="bars">
-                  <div class="bar"><span>Telecom manufacturers</span><i style="--w: 92%; --c: var(--sales)"></i><b>92</b></div>
-                  <div class="bar"><span>Electronics makers</span><i style="--w: 88%; --c: var(--mkt)"></i><b>88</b></div>
-                  <div class="bar"><span>Industrial equipment</span><i style="--w: 81%; --c: var(--ops)"></i><b>81</b></div>
-                  <div class="bar"><span>Distributors and OEMs</span><i style="--w: 74%; --c: #e0a23b"></i><b>74</b></div>
-                </div>
-                <div class="lead-row">
-                  <span class="score">92</span>
-                  <div><b>Voltline Power Systems</b><small>Fits product, industry and territory</small></div>
-                  <span class="tag tag--blue">High priority</span>
-                </div>
-              </div>
-            </article>
-            <article class="step" data-step="3">
-              <h3>Reaches out<br /><span class="muted">and keeps follow-ups on schedule.</span></h3>
-              <p>
-                It writes the pitch, makes approved calls and emails, reads the reply and books the next step — so no lead
-                goes cold after the first call.
-              </p>
-              <div class="ui-card">
-                <div class="ui-row-head"><b>Voltline Power Systems</b><span class="tag tag--blue">Interested</span></div>
-                <ol class="timeline">
-                  <li><time>Mon 11:30</time><span>Call — interested, asked for a catalogue</span></li>
-                  <li><time>Mon 11:42</time><span>Catalogue and price list emailed</span></li>
-                  <li><time>Thu 16:00</time><span>Follow-up call scheduled</span></li>
-                  <li class="is-next"><time>Next</time><span>Draft quotation for 500 units</span></li>
-                </ol>
-              </div>
-            </article>
-            <article class="step" data-step="4">
-              <h3>Runs the business<br /><span class="muted">and reports back to you.</span></h3>
-              <p>
-                Business Management AI turns every won order into tasks for your team — orders, invoices, stock and
-                reminders — and you approve what matters on one dashboard.
-              </p>
-              <div class="ui-card">
-                <div class="ui-row-head"><b>Enquiry · 500 aluminium heat sinks</b></div>
-                <ol class="flow">
-                  <li class="done"><span>Business Management AI</span>Stock and capacity checked</li>
-                  <li class="done"><span>Sales AI</span>Quotation drafted · ₹3,40,000</li>
-                  <li class="wait"><span>You</span>Approve quotation</li>
-                  <li><span>Business Management AI</span>Order, material and invoice tasks for your team</li>
-                </ol>
-              </div>
-            </article>
+        <div class="bm-grid" aria-hidden="true">
+          <div class="bm-tile bm-tile--wide win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Order #1042 · 500 heat sinks</span></div>
+            <ul class="bm-tasks">
+              <li><b>Stores</b>Reserve raw material<em class="tag tag--ok">Done</em><i style="--p:100%"></i></li>
+              <li><b>Production</b>Run 500 units<em class="tag tag--ok">Accepted</em><i style="--p:45%"></i></li>
+              <li><b>Quality</b>Inspect batch<em class="tag">Day 8</em><i style="--p:0%"></i></li>
+              <li><b>Dispatch</b>Book transport<em class="tag">Day 9</em><i style="--p:0%"></i></li>
+            </ul>
+            <div class="cap-links"><a href="/ai-workforce/task-workflow-management">Task &amp; Workflow Management</a><a href="/ai-workforce/project-management">Project Management</a><a href="/ai-workforce/hr-workforce-management">HR &amp; Workforce Management</a></div>
+          </div>
+          <div class="bm-tile win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Stock</span></div>
+            <p class="bm-k">Aluminium sheet</p>
+            <div class="bm-meter"><i style="--p:28%"></i></div>
+            <p class="bm-alert">Below reorder point → PO draft for your approval</p>
+            <div class="cap-links"><a href="/ai-workforce/inventory-management">Inventory Management</a><a href="/ai-workforce/procurement-purchasing">Procurement &amp; Purchasing</a><a href="/ai-workforce/supplier-vendor-management">Supplier &amp; Vendor Management</a></div>
+          </div>
+          <div class="bm-tile win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Money</span></div>
+            <div class="bm-bars"><i style="--h:60%"></i><i style="--h:42%"></i><i style="--h:75%"></i><i style="--h:55%"></i><i style="--h:88%"></i></div>
+            <p class="bm-line"><span>INV-1184 draft</span><em class="tag tag--wait">Approve</em></p>
+            <p class="bm-line"><span>2 payments due this week</span><em class="tag">Reminded</em></p>
+            <div class="cap-links"><a href="/ai-workforce/finance-management">Finance Management</a><a href="/ai-workforce/invoice-payment-management">Invoice &amp; Payment Management</a></div>
+          </div>
+          <div class="bm-tile win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Support</span></div>
+            <p class="bm-q">“When will order #1042 be delivered?”</p>
+            <p class="bm-a">Answered from the order record: dispatch on day 9. <small>Source: Orders</small></p>
+            <div class="cap-links"><a href="/ai-workforce/customer-support">Customer Support</a><a href="/ai-workforce/document-knowledge-management">Document &amp; Knowledge Management</a></div>
+          </div>
+          <div class="bm-tile bm-tile--wide bm-tile--dark win">
+            <div class="win-bar"><i></i><i></i><i></i><span>8:00 PM · Your daily report</span></div>
+            <div class="bm-report"><p><b>2</b>new orders</p><p><b>11</b>tasks on track</p><p><b>1</b>running late</p><p><b>3</b>approvals waiting</p></div>
+            <div class="cap-links"><a href="/ai-workforce/business-intelligence">Business Intelligence</a><a href="/ai-workforce/automation-integrations">Automation &amp; Integrations</a></div>
           </div>
         </div>
+        <p class="illus">Illustrative interface — sample data, not a live product screen.</p>
+        <p class="sx-more"><a class="btn btn--dark" href="/ai-workforce#business-management">All 12 Business Management AI capabilities</a></p>
       </section>
-
-      <!-- ============ BENTO ============ -->
-      <section class="bento-wrap section" id="agents" aria-labelledby="agents-title">
-        <p class="eyebrow">Everything included</p>
-        <h2 class="section-title center" id="agents-title">Built to run your business,<br />end to end.</h2>
-        <div class="bento">
-          <article class="tile tile--wide" style="--tint: #efe2d7">
-            <div class="tile-media">
-              <img src="/img/field-marketing.webp" alt="A marketing team planning content around a table of laptops and phones" loading="lazy" />
-              <span class="media-chip">Posts · reels · ads</span>
+      <!-- 7. HOW THE THREE WORK TOGETHER -->
+      <section class="wf section" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-head">
+          <p class="eyebrow">How they work together</p>
+          <h2 class="h2" id="workflow-title">Three AI employees.<br /><span>One connected business.</span></h2>
+          <p class="lead">Each one hands its work to the next with the context attached — so nobody retypes, forgets or loses the thread.</p>
+        </div>
+        <div class="wf-track">
+          <div class="wf-node" style="--c: var(--mkt)"><img class="mark " src="/brand/marketing-ai.svg" alt="" width="72" height="72" decoding="async" /><b>Marketing AI</b><ul><li>Attracts the right audience</li><li>Captures enquiries</li></ul></div>
+          <div class="wf-link" aria-hidden="true"><span class="wf-packet">Lead + campaign context</span></div>
+          <div class="wf-node" style="--c: var(--sales)"><img class="mark " src="/brand/sales-ai.svg" alt="" width="72" height="72" decoding="async" /><b>Sales AI</b><ul><li>Qualifies and follows up</li><li>Wins the order</li></ul></div>
+          <div class="wf-link" aria-hidden="true"><span class="wf-packet">Order + delivery details</span></div>
+          <div class="wf-node" style="--c: var(--ops)"><img class="mark " src="/brand/business-ai.svg" alt="" width="72" height="72" decoding="async" /><b>Business Management AI</b><ul><li>Assigns work to your team</li><li>Tracks stock, money, delivery</li></ul></div>
+          <div class="wf-link" aria-hidden="true"><span class="wf-packet">Daily report + approvals</span></div>
+          <div class="wf-node wf-node--you"><span class="wf-you" aria-hidden="true">You</span><b>Business owner</b><ul><li>Approves what matters</li><li>Sees the whole business</li></ul></div>
+        </div>
+        <div class="wf-layer">
+          <p><span class="logo-mark" aria-hidden="true"></span><b>Shared business context</b> — each AI employee uses only what its role needs</p>
+          <ul><li>Company profile</li><li>Customers &amp; CRM</li><li>Conversations</li><li>Orders &amp; stock</li><li>Approvals</li><li>Performance</li></ul>
+        </div>
+        <p class="wf-note"><span class="status status--soon">Planned</span> This is how the product is designed to work — it is not live yet. <a href="#demo">Run the sample workflow ↓</a></p>
+      </section>
+      <!-- 9. SAMPLE WORKFLOW (interactive) -->
+      <section class="demo section" id="demo" aria-labelledby="demo-title">
+        <div class="section-head">
+          <p class="eyebrow">Sample workflow · interactive</p>
+          <h2 class="h2" id="demo-title">Follow one enquiry<br /><span>from campaign to delivery.</span></h2>
+          <p class="lead">Tell us what you sell. See how Marketing AI, Sales AI and Business Management AI would pass the work — and its context — to each other, with you approving the sensitive steps.</p>
+        </div>
+        <p class="demo-label"><b>Sample demonstration.</b> Generated in your browser from fixed templates — it is not AI output, and the names, numbers and results are not real customer data.</p>
+        <form class="demo-form" data-demo-form>
+          <label><span>What do you sell?</span><input name="product" maxlength="40" value="Aluminium heat sinks" required /></label>
+          <label><span>Who buys it?</span><input name="buyer" maxlength="40" value="Electronics manufacturers" required /></label>
+          <label><span>Which city?</span><input name="city" maxlength="30" value="Pune" required /></label>
+          <button class="btn btn--dark" type="submit">Run the sample workflow</button>
+        </form>
+        <ol class="demo-flow" data-demo-flow hidden>
+          <li class="demo-stage" style="--c: var(--mkt)" data-stage="mkt"><p class="demo-head"><i></i>01 · Marketing AI</p><div data-body></div></li>
+          <li class="demo-hand" data-hand="1" hidden></li>
+          <li class="demo-stage" style="--c: var(--sales)" data-stage="sales"><p class="demo-head"><i></i>02 · Sales AI</p><div data-body><p class="demo-wait">Waiting for a lead from Marketing AI…</p></div></li>
+          <li class="demo-hand" data-hand="2" hidden></li>
+          <li class="demo-stage" style="--c: var(--ops)" data-stage="ops"><p class="demo-head"><i></i>03 · Business Management AI</p><div data-body><p class="demo-wait">Waiting for a confirmed order from Sales AI…</p></div></li>
+        </ol>
+      </section>
+      <!-- 8. ONE PLATFORM VS MANY TOOLS -->
+      <section class="cmp section" id="compare" aria-labelledby="compare-title">
+        <div class="section-head">
+          <p class="eyebrow">One platform vs many tools</p>
+          <h2 class="h2" id="compare-title">Less juggling.<br /><span>More running your business.</span></h2>
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-col cmp-old">
+            <p class="cmp-label">The usual setup</p>
+            <div class="cmp-stack" aria-hidden="true"><span>Social app</span><span>Email tool</span><span>Spreadsheet</span><span>CRM</span><span>Billing app</span><span>Stock register</span><span>Chat groups</span></div>
+            <ul><li>Multiple disconnected tools</li><li>Separate subscriptions and logins</li><li>Information scattered everywhere</li><li>Repetitive manual work between tools</li><li>Complex integrations</li><li>Many dashboards to check</li></ul>
+          </div>
+          <div class="cmp-col cmp-new">
+            <p class="cmp-label">With AI Workforce</p>
+            <div class="cmp-trio" aria-hidden="true">
+              <span style="--c: var(--mkt)"><img src="/brand/marketing-ai.svg" alt="" width="40" height="40" />Marketing AI</span>
+              <span style="--c: var(--sales)"><img src="/brand/sales-ai.svg" alt="" width="40" height="40" />Sales AI</span>
+              <span style="--c: var(--ops)"><img src="/brand/business-ai.svg" alt="" width="40" height="40" />Business Management AI</span>
             </div>
-            <h3>Marketing AI</h3>
-            <p>Content, campaigns and customer acquisition — then every enquiry goes straight to Sales AI.</p>
-          </article>
-          <article class="tile" style="--tint: #efe6d6">
-            <div class="tile-media">
-              <img src="/img/field-sales.webp" alt="Two businessmen shaking hands on a closed deal" loading="lazy" style="object-position: 50% 40%" />
-              <span class="media-chip">Calls · emails · follow-ups</span>
-            </div>
-            <h3>Sales AI</h3>
-            <p>Takes Marketing's leads and finds its own — then contacts, qualifies, follows up and closes.</p>
-          </article>
-          <article class="tile" style="--tint: #e8e6d8">
-            <div class="tile-media">
-              <img src="/img/field-ops.webp" alt="A forklift moving stock through a busy warehouse aisle" loading="lazy" style="object-position: 50% 70%" />
-              <span class="media-chip">Tasks · orders · reports</span>
-            </div>
-            <h3>Business Management AI</h3>
-            <p>Assigns the work to your team and tracks tasks, orders, invoices, stock and reports until it's delivered.</p>
-          </article>
-          <article class="tile" style="--tint: #ebe4da">
-            <div class="tile-media">
-              <img src="/img/field-control.webp" alt="A business owner reviewing a performance dashboard on a laptop" loading="lazy" />
-              <span class="media-chip">Owner dashboard</span>
-            </div>
-            <h3>One control centre</h3>
-            <p>A central AI orchestrator understands your goals, assigns tasks, schedules every AI employee and monitors results.</p>
-          </article>
-          <article class="tile" style="--tint: #f2e6d8">
-            <div class="tile-media tile-media--ui">
-              <div class="approval">
-                <div class="approval-card">
-                  <small>Needs your OK</small>
-                  <b>Quotation · Voltline Power Systems</b>
-                  <span>500 units · ₹3,40,000</span>
-                  <div class="approval-actions"><span class="mini-btn">Approve</span><span class="mini-btn ghost">Edit</span></div>
-                </div>
-                <div class="approval-card behind"></div>
-              </div>
-            </div>
-            <h3>You stay in control</h3>
-            <p>Calls, posts and quotes follow rules you set. Anything sensitive is escalated and waits for your approval.</p>
-          </article>
-          <article class="tile tile--full" style="--tint: #ebe4da">
-            <div class="tile-media tile-media--ui">
-              <div class="integrations">
-                <span class="is-builtin"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3 5 8.6l4.6-5.2" /></svg>CRM built in</span><i class="int-break" aria-hidden="true"></i>
-                <span>Email</span><span>Calendar</span><span>Google Business Profile</span><span>Instagram</span
-                ><span>LinkedIn</span><span>Telephony</span><span>ERP</span><span>Spreadsheets</span>
-              </div>
-            </div>
-            <h3>Your CRM is already inside</h3>
-            <p>Every lead, call, quote and order is saved in its own built-in CRM — nothing extra to buy or connect. It also
-              plugs into your inbox, calendar, phone and social accounts.</p>
-          </article>
+            <ul><li>Three specialised AI employees</li><li>36 built-in capabilities</li><li>One unified platform</li><li>Connected workflows, as designed</li><li>Shared business context, by role</li><li>One place to approve and review</li></ul>
+          </div>
+        </div>
+        <p class="cmp-note">AI Workforce is planned for launch. It works alongside your team and the tools you rely on; we don’t publish savings claims, and pricing is announced at launch. <a href="/pricing">How plans will work</a></p>
+      </section>
+      <!-- 10. TRUST & CONTROL -->
+      <section class="tr section" id="trust" aria-labelledby="trust-title">
+        <div class="tr-visual win" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><span>Approvals · 3 waiting</span></div>
+          <div class="tr-card"><img src="/brand/sales-ai.svg" alt="" width="34" height="34" /><div><b>Quotation Q-0142</b><span>500 units · Voltline Power · from your price list</span></div><p><span class="mini-btn mini-btn--dark">Approve</span><span class="mini-btn">Edit</span></p></div>
+          <div class="tr-card"><img src="/brand/marketing-ai.svg" alt="" width="34" height="34" /><div><b>Instagram reel · Wednesday</b><span>Brand voice ✓ · approved claims ✓</span></div><p><span class="mini-btn mini-btn--dark">Approve</span><span class="mini-btn">Edit</span></p></div>
+          <div class="tr-card"><img src="/brand/business-ai.svg" alt="" width="34" height="34" /><div><b>Purchase order · aluminium sheet</b><span>Supplier: your preferred vendor</span></div><p><span class="mini-btn mini-btn--dark">Approve</span><span class="mini-btn">Edit</span></p></div>
+          <p class="tr-log-title">Activity record</p>
+          <ol class="tr-log"><li><b>You</b> approved the week plan · 10:02</li><li><b>Sales AI</b> scored a new lead 86/100 · 11:40</li><li><b>Business Management AI</b> assigned 5 tasks · 16:15</li></ol>
+          <p class="illus">Illustrative interface — sample data.</p>
+        </div>
+        <div class="tr-copy">
+          <p class="eyebrow">Trust &amp; control</p>
+          <h2 class="h2" id="trust-title">You stay in control.<br /><span>Every step of the way.</span></h2>
+          <ul class="tr-points">
+            <li><b>Human approvals</b>Posts, quotations, prices, invoices and purchase orders wait for a person.</li>
+            <li><b>Permissions by role</b>Each AI employee and team member sees only what their work needs.</li>
+            <li><b>Activity history</b>Who did what, when, and who approved it.</li>
+            <li><b>Human oversight</b>Complaints and negotiations go to people. Pause any AI employee at any time.</li>
+          </ul>
+          <p class="tr-status"><span class="status status--soon">Planned</span> These controls are planned for launch. <span class="status status--live">Live</span> Your waitlist data is protected today.</p>
+          <a class="btn btn--dark" href="/security">How security and control will work</a>
         </div>
       </section>
-
-      <!-- ============ COMPARE ============ -->
-      <section class="compare section" aria-labelledby="compare-title">
-        <p class="eyebrow">How it's different</p>
-        <h2 class="section-title center" id="compare-title">The same work,<br /><span class="muted">organised differently.</span></h2>
-        <div class="table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col"><span class="sr-only">Area</span></th>
-                <th scope="col">How it's often done today</th>
-                <th scope="col" class="us">With AI Workforce <small>(planned)</small></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="text-row"><th scope="row">Marketing</th><td>An agency, a staff member or several apps, briefed over email and chat</td><td class="us">Marketing AI drafts the plan and content; you approve before anything is published</td></tr>
-              <tr class="text-row"><th scope="row">Leads and follow-up</th><td>Tracked in notebooks, spreadsheets or a separate CRM</td><td class="us">Sales AI keeps each lead in the built-in CRM and schedules the next follow-up within your rules</td></tr>
-              <tr class="text-row"><th scope="row">Orders and delivery</th><td>Coordinated over calls and chat groups</td><td class="us">Business Management AI turns a confirmed order into tasks for named roles and tracks their status</td></tr>
-              <tr class="text-row"><th scope="row">Business information</th><td>Spread across tools, files and people</td><td class="us">One shared business context, with each AI employee using only what its role needs</td></tr>
-              <tr class="text-row"><th scope="row">Your control</th><td>Depends on each tool and person</td><td class="us">Approvals for sensitive actions and a record of what was done</td></tr>
-              <tr class="text-row"><th scope="row">Getting started</th><td>Hire, brief or configure each tool separately</td><td class="us">A guided setup of your business profile — timelines confirmed at launch</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="compare-note">AI Workforce is planned for launch. It works alongside your team and the tools you already rely on — it supports people's judgement rather than replacing it, and results depend on your business.</p>
-      </section>
+      <!-- HOME:END -->
 
       <!-- ============ FAQ ============ -->
       <section class="faq section" id="faq" aria-labelledby="faq-title">
@@ -1009,9 +463,9 @@
       <!-- ============ FINAL CTA ============ -->
       <section class="final" id="join" aria-labelledby="final-title">
         <div class="final-inner">
-          <span class="final-mark" aria-hidden="true"><span class="logo-mark"></span></span>
-          <h2 class="final-title" id="final-title">Hire your AI workforce<br /><span>before launch day.</span></h2>
-          <p class="final-sub">Join the waitlist and be first in line when early access opens.</p>
+          <div class="final-trio" aria-hidden="true"><img src="/brand/marketing-ai.svg" alt="" width="56" height="56" /><img src="/brand/sales-ai.svg" alt="" width="68" height="68" /><img src="/brand/business-ai.svg" alt="" width="56" height="56" /></div>
+          <h2 class="final-title" id="final-title">Stop managing disconnected tools.<br /><span>Start building with AI.</span></h2>
+          <p class="final-sub">Three AI employees. 36 business capabilities. One connected platform. Join the waitlist for early access.</p>
           <div class="signup signup--final" data-signup></div>
         </div>
       </section>
@@ -1027,7 +481,7 @@
         <nav class="footer-cols" aria-label="Footer">
         <details class="foot-col" open>
           <summary>Product</summary>
-          <ul><li><a href="/#platform">Platform overview</a></li><li><a href="/pricing">Pricing</a></li><li><a href="mailto:namansatra1016@gmail.com?subject=Demo%20request">Book a demo</a></li><li><span class="foot-soon">Login<em>At launch</em></span></li></ul>
+          <ul><li><a href="/#employees">Platform overview</a></li><li><a href="/pricing">Pricing</a></li><li><a href="mailto:namansatra1016@gmail.com?subject=Demo%20request">Book a demo</a></li><li><span class="foot-soon">Login<em>At launch</em></span></li></ul>
         </details>
         <details class="foot-col" open>
           <summary>AI Employees</summary>
@@ -1035,7 +489,7 @@
         </details>
         <details class="foot-col" open>
           <summary>Features</summary>
-          <ul><li><a href="/#platform">Shared intelligence layer</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/security">Security &amp; control</a></li><li><a href="/#platform">Owner dashboard</a></li><li><a href="/#agents">Human approval</a></li><li><a href="/#leads">Lead preview</a></li></ul>
+          <ul><li><a href="/#workflow">Shared intelligence layer</a></li><li><a href="/integrations">Integrations</a></li><li><a href="/security">Security &amp; control</a></li><li><a href="/#trust">Approvals &amp; control</a></li><li><a href="/#trust">Human approval</a></li><li><a href="/#leads">Lead preview</a></li></ul>
         </details>
         <details class="foot-col" open>
           <summary>Solutions</summary>
@@ -1043,7 +497,7 @@
         </details>
         <details class="foot-col" open>
           <summary>Resources</summary>
-          <ul><li><a href="/#how">How it works</a></li><li><a href="/#faq">FAQ</a></li><li><span class="foot-soon">Blog<em>At launch</em></span></li><li><span class="foot-soon">Help centre<em>At launch</em></span></li></ul>
+          <ul><li><a href="/#workflow">How it works</a></li><li><a href="/#faq">FAQ</a></li><li><span class="foot-soon">Blog<em>At launch</em></span></li><li><span class="foot-soon">Help centre<em>At launch</em></span></li></ul>
         </details>
         <details class="foot-col" open>
           <summary>Company</summary>
@@ -1070,14 +524,17 @@
           <kbd>Esc</kbd>
         </div>
         <ul class="cmdk-list" role="listbox" aria-label="Results" data-cmdk-list>
-          <li role="option" data-href="#marketing" data-module="marketing" data-kw="marketing content campaigns social posts reels ads"><i style="--c: var(--mkt)"></i>Marketing AI<small>Department 01</small></li>
-          <li role="option" data-href="#sales" data-module="sales" data-kw="sales leads score follow up quote calling"><i style="--c: var(--sales)"></i>Sales AI<small>Department 02</small></li>
-          <li role="option" data-href="#business-management" data-module="business-management" data-kw="business management tasks orders invoice inventory team operations"><i style="--c: var(--ops)"></i>Business Management AI<small>Department 03</small></li>
-          <li role="option" data-href="/ai-workforce" data-kw="ai workforce employees capabilities 36 seo crm invoice inventory email whatsapp agents"><i></i>AI Workforce<small>3 AI employees · 36 capabilities</small></li>
-          <li role="option" data-href="#platform" data-kw="platform architecture orchestrator dashboard crm integrations"><i></i>Platform architecture<small>How it fits together</small></li>
-          <li role="option" data-href="#workflow" data-kw="workflow order story feed example"><i></i>Follow one order<small>Marketing → Sales → Business Management</small></li>
-          <li role="option" data-href="#leads" data-kw="leads preview customers buyers try"><i></i>See your future customers<small>Try the leads preview</small></li>
-          <li role="option" data-href="#how" data-kw="how it works steps onboarding"><i></i>How it works<small>Five steps</small></li>
+          <li role="option" data-href="#employees" data-kw="meet ai employees three solution"><i></i>Meet the three AI employees<small>The solution</small></li>
+          <li role="option" data-href="#marketing" data-kw="marketing content campaigns social posts reels ads seo email whatsapp"><i style="--c: var(--mkt)"></i>Marketing AI<small>AI Employee 01</small></li>
+          <li role="option" data-href="#sales" data-kw="sales leads score follow up quote calling crm pipeline"><i style="--c: var(--sales)"></i>Sales AI<small>AI Employee 02</small></li>
+          <li role="option" data-href="#business-management" data-kw="business management tasks orders invoice inventory team operations finance hr support"><i style="--c: var(--ops)"></i>Business Management AI<small>AI Employee 03</small></li>
+          <li role="option" data-href="#workflow" data-kw="workflow handoff together connected context"><i></i>How they work together<small>Marketing → Sales → Business Management</small></li>
+          <li role="option" data-href="#demo" data-kw="demo sample workflow try interactive"><i></i>Run the sample workflow<small>Interactive demo</small></li>
+          <li role="option" data-href="#leads" data-kw="leads preview customers buyers try"><i></i>Buyer preview<small>Try Sales AI</small></li>
+          <li role="option" data-href="/ai-workforce" data-kw="ai workforce employees capabilities 36 seo crm invoice inventory"><i></i>All 36 capabilities<small>AI Workforce page</small></li>
+          <li role="option" data-href="/pricing" data-kw="pricing plans price cost all-in-one"><i></i>Pricing<small>Plans, announced at launch</small></li>
+          <li role="option" data-href="/integrations" data-kw="integrations whatsapp email tally zoho erp connect"><i></i>Integrations<small>Planned and under consideration</small></li>
+          <li role="option" data-href="/security" data-kw="security control approvals permissions audit"><i></i>Security and control<small>Approvals, permissions, audit history</small></li>
           <li role="option" data-href="#faq" data-kw="faq questions help"><i></i>Common questions<small>FAQ</small></li>
           <li role="option" data-href="#join" data-kw="join waitlist signup early access founding"><i></i>Join the waitlist<small>Founding 100</small></li>
           <li role="option" data-href="/privacy" data-kw="privacy data delete policy"><i></i>Privacy policy<small>How we handle your data</small></li>
