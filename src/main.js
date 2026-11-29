@@ -153,7 +153,7 @@ const modSection = document.getElementById('modules');
 const modTabs = [...document.querySelectorAll('[data-module]')];
 const modPanels = MODULES.map((id) => document.getElementById(id));
 
-function openModule(id, { scroll = false, focus = false } = {}) {
+function openModule(id, { scroll = false, focus = false, instant = false } = {}) {
   if (!MODULES.includes(id)) return;
   modTabs.forEach((t) => {
     const on = t.dataset.module === id;
@@ -166,8 +166,8 @@ function openModule(id, { scroll = false, focus = false } = {}) {
   document.querySelectorAll('[data-module-link]').forEach((a) => a.classList.toggle('is-on', a.dataset.moduleLink === id));
   ScrollTrigger.refresh();
   if (scroll) {
-    if (lenis) lenis.scrollTo(modSection, { offset: -90, duration: 1.2 });
-    else modSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    if (lenis) lenis.scrollTo(modSection, { offset: -90, duration: 1.2, immediate: instant });
+    else modSection.scrollIntoView({ behavior: reduced || instant ? 'auto' : 'smooth' });
   }
 }
 
@@ -201,7 +201,12 @@ const openFromHash = () => {
   if (MODULES.includes(id)) openModule(id, { scroll: true });
 };
 window.addEventListener('hashchange', openFromHash);
-if (MODULES.includes(location.hash.slice(1))) window.addEventListener('load', openFromHash, { once: true });
+// Opening the page on a department link (e.g. /#sales) jumps straight there instead of animating.
+if (MODULES.includes(location.hash.slice(1))) {
+  window.addEventListener('load', () => openModule(location.hash.slice(1), { scroll: true, instant: true }), {
+    once: true,
+  });
+}
 
 /* ---------- Founding 100: real spots left, shown once at least 20 businesses have joined ----------
    Until then the line keeps its default text ("for the first 100 businesses"), so an early
