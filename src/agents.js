@@ -1,4 +1,4 @@
-/* AI Agents directory: department tabs, search and deep links (#marketing, #sales, #business-management). */
+/* AI Workforce page: department tabs, search and deep links (#marketing, #sales, #business-management). */
 import { initChrome } from './chrome.js';
 
 initChrome();
@@ -34,7 +34,7 @@ function apply() {
   });
   empty.hidden = shown > 0;
   const label = filter === 'all' ? '' : ` in ${tabs.find((t) => t.dataset.filter === filter).textContent.replace(/\d+/g, '').trim()}`;
-  count.textContent = q ? `${shown} agent${shown === 1 ? '' : 's'} match “${search.value.trim()}”${label}` : `Showing ${shown} agents${label}`;
+  count.textContent = q ? `${shown} capabilit${shown === 1 ? "y" : "ies"} match “${search.value.trim()}”${label}` : `Showing ${shown} capabilities${label}`;
 }
 
 function setFilter(f, { scroll = false } = {}) {

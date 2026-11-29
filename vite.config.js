@@ -1,18 +1,18 @@
 import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
-// Every page is its own entry: home, the agents directory and one page per agent.
-const agentPages = Object.fromEntries(
-  readdirSync('agents')
+// Every page is its own entry: home, the AI Workforce page and one page per built-in capability.
+const capabilityPages = Object.fromEntries(
+  readdirSync('ai-workforce')
     .filter((f) => f.endsWith('.html'))
-    .map((f) => [`agent-${f.replace('.html', '')}`, `agents/${f}`]),
+    .map((f) => [`cap-${f.replace('.html', '')}`, `ai-workforce/${f}`]),
 );
 
 export default defineConfig({
   server: { port: 5173, strictPort: true },
   build: {
     rollupOptions: {
-      input: { main: 'index.html', agents: 'agents.html', ...agentPages },
+      input: { main: 'index.html', workforce: 'ai-workforce.html', ...capabilityPages },
     },
   },
 });
