@@ -2,188 +2,198 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/ai-workforce",
+      "destination": "/ai-employees",
+      "permanent": true
+    },
+    {
+      "source": "/ai-workforce/:slug",
+      "destination": "/ai-employees/:slug",
+      "permanent": true
+    },
+    {
       "source": "/agents",
-      "destination": "/ai-workforce",
+      "destination": "/ai-employees",
       "permanent": true
     },
     {
       "source": "/agents/marketing-strategy-agent",
-      "destination": "/ai-workforce/marketing-strategy",
+      "destination": "/ai-employees/marketing-strategy",
       "permanent": true
     },
     {
       "source": "/agents/social-media-agent",
-      "destination": "/ai-workforce/social-media-management",
+      "destination": "/ai-employees/social-media-management",
       "permanent": true
     },
     {
       "source": "/agents/content-creation-agent",
-      "destination": "/ai-workforce/content-creation",
+      "destination": "/ai-employees/content-creation",
       "permanent": true
     },
     {
       "source": "/agents/creative-design-agent",
-      "destination": "/ai-workforce/creative-design",
+      "destination": "/ai-employees/creative-design",
       "permanent": true
     },
     {
       "source": "/agents/seo-agent",
-      "destination": "/ai-workforce/seo",
+      "destination": "/ai-employees/seo",
       "permanent": true
     },
     {
       "source": "/agents/advertising-ppc-agent",
-      "destination": "/ai-workforce/advertising-ppc",
+      "destination": "/ai-employees/advertising-ppc",
       "permanent": true
     },
     {
       "source": "/agents/lead-generation-agent",
-      "destination": "/ai-workforce/lead-generation",
+      "destination": "/ai-employees/lead-generation",
       "permanent": true
     },
     {
       "source": "/agents/email-marketing-agent",
-      "destination": "/ai-workforce/email-marketing",
+      "destination": "/ai-employees/email-marketing",
       "permanent": true
     },
     {
       "source": "/agents/whatsapp-marketing-agent",
-      "destination": "/ai-workforce/whatsapp-marketing",
+      "destination": "/ai-employees/whatsapp-marketing",
       "permanent": true
     },
     {
       "source": "/agents/market-competitor-intelligence-agent",
-      "destination": "/ai-workforce/market-competitor-intelligence",
+      "destination": "/ai-employees/market-competitor-intelligence",
       "permanent": true
     },
     {
       "source": "/agents/brand-management-agent",
-      "destination": "/ai-workforce/brand-management",
+      "destination": "/ai-employees/brand-management",
       "permanent": true
     },
     {
       "source": "/agents/marketing-analytics-agent",
-      "destination": "/ai-workforce/marketing-analytics",
+      "destination": "/ai-employees/marketing-analytics",
       "permanent": true
     },
     {
       "source": "/agents/crm-agent",
-      "destination": "/ai-workforce/crm-management",
+      "destination": "/ai-employees/crm-management",
       "permanent": true
     },
     {
       "source": "/agents/lead-qualification-agent",
-      "destination": "/ai-workforce/lead-qualification",
+      "destination": "/ai-employees/lead-qualification",
       "permanent": true
     },
     {
       "source": "/agents/prospecting-agent",
-      "destination": "/ai-workforce/prospecting",
+      "destination": "/ai-employees/prospecting",
       "permanent": true
     },
     {
       "source": "/agents/sales-outreach-agent",
-      "destination": "/ai-workforce/sales-outreach",
+      "destination": "/ai-employees/sales-outreach",
       "permanent": true
     },
     {
       "source": "/agents/follow-up-agent",
-      "destination": "/ai-workforce/follow-ups",
+      "destination": "/ai-employees/follow-ups",
       "permanent": true
     },
     {
       "source": "/agents/proposal-quotation-agent",
-      "destination": "/ai-workforce/proposals-quotations",
+      "destination": "/ai-employees/proposals-quotations",
       "permanent": true
     },
     {
       "source": "/agents/negotiation-agent",
-      "destination": "/ai-workforce/negotiation-assistance",
+      "destination": "/ai-employees/negotiation-assistance",
       "permanent": true
     },
     {
       "source": "/agents/meeting-appointment-agent",
-      "destination": "/ai-workforce/meetings-appointments",
+      "destination": "/ai-employees/meetings-appointments",
       "permanent": true
     },
     {
       "source": "/agents/sales-forecasting-agent",
-      "destination": "/ai-workforce/sales-forecasting",
+      "destination": "/ai-employees/sales-forecasting",
       "permanent": true
     },
     {
       "source": "/agents/sales-assistant-agent",
-      "destination": "/ai-workforce/sales-assistance",
+      "destination": "/ai-employees/sales-assistance",
       "permanent": true
     },
     {
       "source": "/agents/order-management-agent",
-      "destination": "/ai-workforce/order-management",
+      "destination": "/ai-employees/order-management",
       "permanent": true
     },
     {
       "source": "/agents/customer-retention-agent",
-      "destination": "/ai-workforce/customer-retention",
+      "destination": "/ai-employees/customer-retention",
       "permanent": true
     },
     {
       "source": "/agents/task-workflow-agent",
-      "destination": "/ai-workforce/task-workflow-management",
+      "destination": "/ai-employees/task-workflow-management",
       "permanent": true
     },
     {
       "source": "/agents/project-management-agent",
-      "destination": "/ai-workforce/project-management",
+      "destination": "/ai-employees/project-management",
       "permanent": true
     },
     {
       "source": "/agents/inventory-management-agent",
-      "destination": "/ai-workforce/inventory-management",
+      "destination": "/ai-employees/inventory-management",
       "permanent": true
     },
     {
       "source": "/agents/procurement-purchasing-agent",
-      "destination": "/ai-workforce/procurement-purchasing",
+      "destination": "/ai-employees/procurement-purchasing",
       "permanent": true
     },
     {
       "source": "/agents/supplier-vendor-management-agent",
-      "destination": "/ai-workforce/supplier-vendor-management",
+      "destination": "/ai-employees/supplier-vendor-management",
       "permanent": true
     },
     {
       "source": "/agents/finance-management-agent",
-      "destination": "/ai-workforce/finance-management",
+      "destination": "/ai-employees/finance-management",
       "permanent": true
     },
     {
       "source": "/agents/invoice-payment-agent",
-      "destination": "/ai-workforce/invoice-payment-management",
+      "destination": "/ai-employees/invoice-payment-management",
       "permanent": true
     },
     {
       "source": "/agents/hr-workforce-agent",
-      "destination": "/ai-workforce/hr-workforce-management",
+      "destination": "/ai-employees/hr-workforce-management",
       "permanent": true
     },
     {
       "source": "/agents/customer-support-agent",
-      "destination": "/ai-workforce/customer-support",
+      "destination": "/ai-employees/customer-support",
       "permanent": true
     },
     {
       "source": "/agents/document-knowledge-agent",
-      "destination": "/ai-workforce/document-knowledge-management",
+      "destination": "/ai-employees/document-knowledge-management",
       "permanent": true
     },
     {
       "source": "/agents/business-intelligence-agent",
-      "destination": "/ai-workforce/business-intelligence",
+      "destination": "/ai-employees/business-intelligence",
       "permanent": true
     },
     {
       "source": "/agents/automation-integration-agent",
-      "destination": "/ai-workforce/automation-integrations",
+      "destination": "/ai-employees/automation-integrations",
       "permanent": true
     }
   ]

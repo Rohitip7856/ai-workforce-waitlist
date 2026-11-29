@@ -1,4 +1,4 @@
-# AI Workforce — waitlist site
+# Veltrix — waitlist site
 
 A coming-soon page with a 3D "orchestrator" scene: one core and three AI agents (Sales, Marketing, Operations). The scene follows the visitor's local time: day light from 6 am to 6 pm, glowing night mode otherwise.
 
@@ -23,7 +23,7 @@ Add `?reset` to the URL to clear your own test signup.
 ## Before launch
 
 - **Save real signups.** Create a Supabase project, run `supabase/migrations/20261118_waitlist.sql`, then set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (the publishable key) in `.env.local` and in Vercel's environment variables. That turns on saved signups, place in line, referral jumps and the live "spots left" count. Without them, signups are only remembered in the visitor's own browser.
-- **Brand name.** "AI Workforce" is a placeholder in `index.html`.
+- **Brand name.** "Veltrix" is a placeholder in `index.html`.
 - **Privacy page.** The "Privacy" links point to `#privacy`.
 
 ## Images

@@ -119,7 +119,7 @@ def col(title, items):
 FOOTER = f'''    <footer class="footer">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>AI Workforce</a>
+          <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>Veltrix</a>
           <p>36 specialized capabilities. 3 AI departments. 1 unified business platform.</p>
           <a class="btn btn--dark btn--sm" href="/#join">Join the waitlist</a>
         </div>
@@ -134,7 +134,7 @@ FOOTER = f'''    <footer class="footer">
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 AI Workforce. All rights reserved.</span>
+        <span>© 2026 Veltrix. All rights reserved.</span>
         <span>Photos from Unsplash · Examples on this site are illustrative</span>
       </div>
     </footer>
@@ -166,9 +166,9 @@ for slug, var, num, name, tagline, intro, agents in DEPTS:
 
 head_src = open(ROOT + '/index.html', encoding='utf-8').read()
 head = head_src[: head_src.index('  <body>')]
-head = re.sub(r'<title>.*?</title>', '<title>AI Agents — 36 capabilities across Marketing, Sales and Business Management | AI Workforce</title>', head, flags=re.S)
+head = re.sub(r'<title>.*?</title>', '<title>AI Agents — 36 capabilities across Marketing, Sales and Business Management | Veltrix</title>', head, flags=re.S)
 head = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")',
-              r'\1Explore all 36 AI agents in AI Workforce: 12 for Marketing, 12 for Sales and 12 for Business Management — one unified business platform.\2', head, flags=re.S)
+              r'\1Explore all 36 AI agents in Veltrix: 12 for Marketing, 12 for Sales and 12 for Business Management — one unified business platform.\2', head, flags=re.S)
 head = head.replace('<link rel="canonical" href="https://ai-workforce-waitlist-seven.vercel.app/" />',
                     '<link rel="canonical" href="https://ai-workforce-waitlist-seven.vercel.app/agents" />')
 head = head.replace('<meta property="og:url" content="https://ai-workforce-waitlist-seven.vercel.app/" />',
@@ -178,7 +178,7 @@ page = head + f'''  <body class="page-agents">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="nav" data-nav>
       <div class="nav-inner">
-        <a class="logo" href="/" aria-label="AI Workforce home"><span class="logo-mark" aria-hidden="true"></span>AI Workforce</a>
+        <a class="logo" href="/" aria-label="Veltrix home"><span class="logo-mark" aria-hidden="true"></span>Veltrix</a>
         <nav class="nav-links" aria-label="Main">
           <a href="/">Home</a>
           <a href="#marketing">Marketing</a>
@@ -204,7 +204,7 @@ page = head + f'''  <body class="page-agents">
         <p class="eyebrow">AI Agents directory</p>
         <h1>36 specialized capabilities.<br /><span>3 AI departments. 1 unified business platform.</span></h1>
         <p class="lead">
-          AI Workforce is one platform made of three AI departments that work in order — Marketing brings customers in, Sales
+          Veltrix is one platform made of three AI departments that work in order — Marketing brings customers in, Sales
           turns them into orders and Business Management gets your team to deliver. Inside each department, specialised
           agents handle one job each, all sharing one intelligence layer.
         </p>

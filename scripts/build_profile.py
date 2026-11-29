@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate profile.html (/profile): the pre-launch business profile that briefs the three AI employees.
 
-Reuses the head, nav and footer of ai-workforce.html so the page matches the site.
+Reuses the head, nav and footer of ai-employees.html so the page matches the site.
 Usage: python scripts/build_profile.py .   (run after scripts/agents/build_workforce.py)
 """
 import html
@@ -11,14 +11,14 @@ import sys
 
 ROOT = sys.argv[1]
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
-src = open(os.path.join(ROOT, 'ai-workforce.html'), encoding='utf-8').read()
+src = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 head = src[: src.index('<main id="main">')]
 footer = src[src.index('    <footer class="footer">'):src.index('    </footer>\n') + len('    </footer>\n')]
 BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
-head = re.sub(r'<title>.*?</title>', '<title>Business profile — brief your AI employees | AI Workforce</title>', head, flags=re.S)
+head = re.sub(r'<title>.*?</title>', '<title>Business profile — brief your AI employees | Veltrix</title>', head, flags=re.S)
 head = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")',
               r'\1Tell us about your business so Marketing AI, Sales AI and Business Management AI can be set up with your context at launch.\2', head, flags=re.S)
-head = head.replace(f'{BASE}/ai-workforce"', f'{BASE}/profile"').replace(' class="is-on" aria-current="page"', '')
+head = head.replace(f'{BASE}/ai-employees"', f'{BASE}/profile"').replace(' class="is-on" aria-current="page"', '')
 head = head.replace('<head>', '<head>\n    <meta name="robots" content="noindex" />', 1)
 
 

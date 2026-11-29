@@ -1,5 +1,5 @@
 /*
- * Sample end-to-end workflow on /ai-workforce#demo.
+ * Sample end-to-end workflow on /ai-employees#demo.
  * Everything here is generated in the browser from fixed templates: it is not AI output and not real data.
  * Marketing AI -> (lead + campaign context) -> Sales AI -> (approved quote, confirmed order) -> Business Management AI.
  */

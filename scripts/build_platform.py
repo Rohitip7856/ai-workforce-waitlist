@@ -15,7 +15,7 @@ import sys
 ROOT = sys.argv[1]
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
-src = open(os.path.join(ROOT, 'ai-workforce.html'), encoding='utf-8').read()
+src = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 HEAD = src[: src.index('<main id="main">')].replace(' class="is-on" aria-current="page"', '')
 FOOTER = src[src.index('    <footer class="footer">'):src.index('    </footer>\n') + len('    </footer>\n')]
 
@@ -25,7 +25,7 @@ STATUS = {'live': 'Live', 'beta': 'Beta', 'soon': 'Planned', 'consider': 'Under 
 def head(title, desc, path):
     h = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', HEAD, flags=re.S)
     h = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")', lambda m: m.group(1) + e(desc) + m.group(2), h, flags=re.S)
-    return h.replace(f'{BASE}/ai-workforce"', f'{BASE}{path}"')
+    return h.replace(f'{BASE}/ai-employees"', f'{BASE}{path}"')
 
 
 def status(k):
@@ -90,8 +90,8 @@ PLANS = [
      'caps': CAPS['marketing'], 'price': None, 'limits': None},
     {'key': 'sales', 'name': 'Sales AI', 'var': 'sales', 'mark': 'sales-ai', 'for': 'Your complete sales department',
      'caps': CAPS['sales'], 'price': None, 'limits': None},
-    {'key': 'business-management', 'name': 'Business Management AI', 'var': 'ops', 'mark': 'business-ai', 'for': 'Your complete business management department',
-     'caps': CAPS['business-management'], 'price': None, 'limits': None},
+    {'key': 'business-management', 'name': 'Business Management AI', 'var': 'ops', 'mark': 'business-ai',
+     'for': 'Your complete business management department', 'caps': CAPS['business-management'], 'price': None, 'limits': None},
 ]
 PUBLISH_BEFORE_LAUNCH = [
     'The price of each AI employee and of All-in-One',
@@ -101,65 +101,106 @@ PUBLISH_BEFORE_LAUNCH = [
     'Billing terms: monthly or yearly, cancellation and refunds',
     'Founder pricing for the first 100 businesses on the waitlist',
 ]
+PRICING_FAQ = [
+    ('Does it cost anything to join the waitlist?', 'No. Joining the waitlist is free, and we don’t ask for any payment details.'),
+    ('Can I buy a single capability, like SEO or invoicing?', 'No. Capabilities are built into the AI employees. You choose an AI employee — with all 12 of its capabilities — or All-in-One with all three.'),
+    ('When will prices be published?', 'Before launch. People on the waitlist hear first, and nobody is asked to pay before plans, limits and terms are published.'),
+    ('What is founder pricing?', 'The first 100 businesses on the waitlist get lifetime founder pricing and free setup. Founder prices will be shown next to the regular prices when they are published.'),
+]
+
+
+def check(text):
+    return f'<li>{e(text)}</li>'
 
 
 def plan_card(p):
     caps = ''.join(f'<li>{e(c)}</li>' for c in p['caps'])
     return f'''
-          <article class="plan" style="--c: var(--{p['var']})">
-            <img class="mark plan-mark" src="/brand/{p['mark']}.svg" alt="" width="52" height="52" />
-            <p class="plan-kicker"><i></i>One AI employee</p>
-            <h3>{e(p['name'])}</h3>
-            <p class="plan-for">{e(p['for'])}</p>
-            <p class="plan-price">{e(p['price']) if p['price'] else 'Price announced at launch'}</p>
-            <dl class="plan-facts">
-              <div><dt>Built-in capabilities</dt><dd>All 12</dd></div>
-              <div><dt>Usage limits</dt><dd>{e(p['limits']) if p['limits'] else 'Published with pricing'}</dd></div>
-              <div><dt>Integrations</dt><dd><a href="/integrations">See integrations</a></dd></div>
-              <div><dt>Status</dt><dd>{status('soon')}</dd></div>
-            </dl>
-            <details class="plan-caps"><summary>The 12 capabilities</summary><ul>{caps}</ul></details>
-            <a class="btn btn--ghost" href="/ai-workforce#{p['key']}">How {e(p['name'])} works</a>
+          <article class="pc" style="--c: var(--{p['var']})">
+            <div class="pc-top">
+              <img class="mark pc-char" src="/brand/{p['mark']}.svg" alt="" width="112" height="112" />
+              <p class="pc-kicker">One AI employee</p>
+              <h3>{e(p['name'])}</h3>
+              <p class="pc-for">{e(p['for'])}</p>
+            </div>
+            <div class="pc-price"><b>{e(p['price']) if p['price'] else 'Price at launch'}</b><span>Founder pricing for the first 100 businesses</span></div>
+            <ul class="pc-list">
+              {check(f"All 12 {p['name']} capabilities")}
+              {check('Shared business context for its department')}
+              {check('Your approval on sensitive actions')}
+              <li class="pc-tbd">Usage limits — {e(p['limits']) if p['limits'] else 'published with pricing'}</li>
+              <li class="pc-tbd">Integrations — published with pricing</li>
+            </ul>
+            <details class="pc-caps"><summary>See the 12 capabilities</summary><ul>{caps}</ul></details>
+            <div class="pc-cta"><a class="btn btn--dark" href="/#join">Join the waitlist</a><a class="pc-link" href="/ai-employees#{p['key']}">How {e(p['name'])} works →</a></div>
           </article>'''
 
 
 all_in_one = f'''
-          <article class="plan plan--all">
-            <div class="plan-trio"><img class="mark" src="/brand/marketing-ai.svg" alt="" width="40" height="40" /><img class="mark" src="/brand/sales-ai.svg" alt="" width="40" height="40" /><img class="mark" src="/brand/business-ai.svg" alt="" width="40" height="40" /></div>
-            <p class="plan-kicker"><i></i>All three AI employees</p>
+        <article class="pc-all">
+          <div class="pc-all-copy">
+            <p class="pc-kicker">All three AI employees</p>
             <h3>All-in-One</h3>
-            <p class="plan-for">Marketing AI, Sales AI and Business Management AI working as one connected business</p>
-            <p class="plan-price">Price announced at launch</p>
-            <dl class="plan-facts">
-              <div><dt>Built-in capabilities</dt><dd>All 36</dd></div>
-              <div><dt>Shared business context</dt><dd>Across all three departments</dd></div>
-              <div><dt>Handoffs</dt><dd>Leads and campaign context → Sales AI → orders and tasks → Business Management AI</dd></div>
-              <div><dt>Usage limits</dt><dd>Published with pricing</dd></div>
-              <div><dt>Status</dt><dd>{status('soon')}</dd></div>
-            </dl>
-            <a class="btn btn--dark" href="/#join">Join the waitlist</a>
-          </article>'''
+            <p class="pc-for">Marketing AI, Sales AI and Business Management AI working as one connected business — leads, orders and tasks move between them with the context attached.</p>
+            <ul class="pc-list pc-list--two">
+              {check('All 36 capabilities')}
+              {check('Handoffs between all three AI employees')}
+              {check('One shared business context, by role')}
+              {check('One place to approve and review')}
+              <li class="pc-tbd">Usage limits — published with pricing</li>
+              <li class="pc-tbd">Integrations — published with pricing</li>
+            </ul>
+          </div>
+          <div class="pc-all-side">
+            <div class="pc-trio" aria-hidden="true"><img class="mark" src="/brand/marketing-ai.svg" alt="" width="84" height="84" /><img class="mark" src="/brand/sales-ai.svg" alt="" width="100" height="100" /><img class="mark" src="/brand/business-ai.svg" alt="" width="84" height="84" /></div>
+            <div class="pc-price pc-price--dark"><b>Price at launch</b><span>Founder pricing for the first 100 businesses</span></div>
+            <a class="btn btn--light" href="/#join">Join the waitlist</a>
+          </div>
+        </article>'''
 
-page('pricing', 'Pricing — AI Workforce', 'How AI Workforce will be packaged: one AI employee with 12 built-in capabilities, or All-in-One with all 36. Prices are announced at launch.',
-     hero('Pricing', 'Choose one AI employee,', 'or all three together.',
-          'Each AI employee comes with all 12 of its capabilities built in — you never buy capabilities one by one. Prices and limits will be published before launch; we won’t show numbers until they’re final.') + f'''
+ROWS = [('Marketing AI — 12 capabilities', 'yes', '', '', 'yes'), ('Sales AI — 12 capabilities', '', 'yes', '', 'yes'),
+        ('Business Management AI — 12 capabilities', '', '', 'yes', 'yes'),
+        ('Handoffs between AI employees', '', '', '', 'yes'), ('Shared context across departments', '', '', '', 'yes'),
+        ('Approvals and activity record', 'yes', 'yes', 'yes', 'yes'),
+        ('Usage limits', 'tbd', 'tbd', 'tbd', 'tbd'), ('Price', 'tbd', 'tbd', 'tbd', 'tbd')]
+cell = {'yes': '<td class="y">✓</td>', '': '<td class="n">—</td>', 'tbd': '<td class="t">At launch</td>'}
+table = ''.join(f'<tr><th scope="row">{e(r[0])}</th>{"".join(cell[c] for c in r[1:])}</tr>' for r in ROWS)
+
+page('pricing', 'Pricing — Veltrix', 'How Veltrix will be packaged: one AI employee with 12 built-in capabilities, or All-in-One with all 36. Prices are announced at launch.',
+     hero('Pricing', 'Hire one AI employee,', 'or the whole team.',
+          'Every AI employee comes with all 12 of its capabilities built in — you never buy capabilities one by one. Prices are announced at launch; joining the waitlist is free.') + f'''
         {legend(note='Today, every plan is Planned — nothing is on sale yet.')}
       </section>
 
       <section class="section plat-section" aria-labelledby="plans-title">
         <h2 class="sr-only" id="plans-title">Plans</h2>
-        <div class="plans">{''.join(plan_card(p) for p in PLANS)}{all_in_one}
-        </div>
-        <p class="plat-note">Capabilities are not sold separately. Each one is part of an AI employee.</p>
+        <div class="pc-grid">{''.join(plan_card(p) for p in PLANS)}
+        </div>{all_in_one}
       </section>
 
-      <section class="section plat-section" aria-labelledby="publish-title">
+      <section class="section plat-section" aria-labelledby="cmp-title">
         <div class="section-head">
+          <p class="eyebrow">Compare plans</p>
+          <h2 class="h2" id="cmp-title">What’s in each plan</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="pc-table">
+            <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Marketing AI</th><th scope="col">Sales AI</th><th scope="col">Business Management AI</th><th scope="col" class="pc-hl">All-in-One</th></tr></thead>
+            <tbody>{table}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section plat-section pc-bottom" aria-labelledby="publish-title">
+        <div>
           <p class="eyebrow">Transparent by default</p>
           <h2 class="h2" id="publish-title">What we’ll publish<br /><span>before anyone pays.</span></h2>
+          <ul class="plat-checklist">{''.join(f'<li>{e(x)}</li>' for x in PUBLISH_BEFORE_LAUNCH)}</ul>
         </div>
-        <ul class="plat-checklist">{''.join(f'<li>{e(x)}</li>' for x in PUBLISH_BEFORE_LAUNCH)}</ul>
-        <p class="plat-note">The first 100 businesses on the waitlist get lifetime founder pricing and free setup. Founder prices will be shown next to the regular prices when they are published.</p>
+        <div class="faq-list">
+          <p class="eyebrow">Pricing questions</p>
+          {''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in PRICING_FAQ)}
+        </div>
       </section>
 ''' + final('Be first to see the prices.', 'Join the waitlist.', 'We’ll email you when plans and prices are published.'))
 
@@ -167,7 +208,7 @@ page('pricing', 'Pricing — AI Workforce', 'How AI Workforce will be packaged: 
 # who: m = Marketing AI, s = Sales AI, o = Business Management AI
 INTEGRATIONS = [
     ('Built in — nothing to connect', [
-        ('CRM', 'mso', 'live-plan', 'Every lead, call, quote and order is kept in AI Workforce’s own CRM, shared by all three AI employees.'),
+        ('CRM', 'mso', 'live-plan', 'Every lead, call, quote and order is kept in Veltrix’s own CRM, shared by all three AI employees.'),
     ]),
     ('Planned for launch', [
         ('WhatsApp', 'ms', 'soon', 'Broadcasts to opted-in contacts, enquiry replies and sales follow-ups.'),
@@ -202,7 +243,7 @@ groups = ''.join(f'''
           </ul>
         </section>''' for g, items in INTEGRATIONS)
 
-page('integrations', 'Integrations — AI Workforce', 'Which tools AI Workforce plans to connect at launch, which are built in, and which are still under consideration.',
+page('integrations', 'Integrations — Veltrix', 'Which tools Veltrix plans to connect at launch, which are built in, and which are still under consideration.',
      hero('Integrations', 'Works with the tools', 'you already use.',
           'Here’s what we plan to connect at launch and what we’re still evaluating. Nothing is connected yet — every integration on this page is Planned or Under consideration.') + f'''
         {legend(('live', 'beta', 'soon', 'consider'))}
@@ -245,9 +286,9 @@ pillars = ''.join(f'''
             <ul>{''.join(f'<li>{e(x)}</li>' for x in items)}</ul>
           </article>''' for t, sub, items in CONTROLS)
 
-page('security', 'Security and control — AI Workforce', 'How AI Workforce is designed to keep you in control: approvals, permissions, audit history and human oversight — and how your waitlist data is protected today.',
+page('security', 'Security and control — Veltrix', 'How Veltrix is designed to keep you in control: approvals, permissions, audit history and human oversight — and how your waitlist data is protected today.',
      hero('Security and control', 'You stay in control', 'of what your AI employees do.',
-          'AI Workforce is being designed so sensitive actions wait for a person, every action is recorded, and each AI employee sees only what its work needs. These controls are planned for launch — here is how they are meant to work.') + f'''
+          'Veltrix is being designed so sensitive actions wait for a person, every action is recorded, and each AI employee sees only what its work needs. These controls are planned for launch — here is how they are meant to work.') + f'''
         {legend(note='Controls for the product are Planned. Protection of your waitlist data is Live today.')}
       </section>
 
@@ -258,7 +299,7 @@ page('security', 'Security and control — AI Workforce', 'How AI Workforce is d
         </div>
         <div class="ctrl-grid">{pillars}
         </div>
-        <p class="plat-note">See approvals and the activity record in action in the <a href="/ai-workforce#demo">sample workflow</a> — a template-based demonstration, not the live product.</p>
+        <p class="plat-note">See approvals and the activity record in action in the <a href="/ai-employees#demo">sample workflow</a> — a template-based demonstration, not the live product.</p>
       </section>
 
       <section class="section plat-section" aria-labelledby="live-title">

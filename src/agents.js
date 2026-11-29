@@ -1,4 +1,4 @@
-/* AI Workforce page: department tabs, search and deep links (#marketing, #sales, #business-management). */
+/* AI Employees page: department tabs, search and deep links (#marketing, #sales, #business-management). */
 import { initChrome } from './chrome.js';
 import './demo.js';
 

@@ -3,7 +3,7 @@
 
 The sections live between <!-- HOME:START --> and <!-- HOME:END -->. Everything outside the markers
 (head, nav, FAQ, final CTA, footer, search menu) is edited in index.html directly.
-The sample-workflow demo markup is copied from ai-workforce.html, so run build_workforce.py first.
+The sample-workflow demo markup is copied from ai-employees.html, so run build_workforce.py first.
 
 Usage: python scripts/build_home.py .
 """
@@ -23,7 +23,7 @@ def mark(k, size, cls=''):
 
 
 def caps(names):
-    return ''.join(f'<a href="/ai-workforce/{slug(n)}">{e(n)}</a>' for n in names)
+    return ''.join(f'<a href="/ai-employees/{slug(n)}">{e(n)}</a>' for n in names)
 
 
 def label(text='Illustrative interface — sample data, not a live product screen.'):
@@ -47,7 +47,7 @@ hero = f'''
           </p>
           <a class="hx-secondary" href="#workflow">See how the three work together <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hx-stage" role="img" aria-label="Illustration: Marketing AI, Sales AI and Business Management AI reporting into one AI Workforce control centre">
+        <div class="hx-stage" role="img" aria-label="Illustration: Marketing AI, Sales AI and Business Management AI reporting into one Veltrix control centre">
           <div class="hx-nodes">
             <div class="hx-node" style="--c: var(--mkt)">{mark('mkt', 84)}<b>Marketing AI</b><span class="hx-chip">5 posts drafted</span></div>
             <div class="hx-node hx-node--mid" style="--c: var(--sales)">{mark('sales', 96)}<b>Sales AI</b><span class="hx-chip">Lead scored 86</span></div>
@@ -57,7 +57,7 @@ hero = f'''
             <path d="M100 0 C100 40 250 30 270 70" /><path d="M300 0 V70" /><path d="M500 0 C500 40 350 30 330 70" />
           </svg>
           <div class="hx-console win">
-            {WIN.format('AI Workforce · Today')}
+            {WIN.format('Veltrix · Today')}
             <ul class="hx-feed">
               <li style="--c: var(--mkt)">{mark('mkt', 30)}<div><b>Marketing AI</b><span>Week plan ready — 5 posts and 1 reel</span></div><em class="tag tag--wait">Approve</em></li>
               <li style="--c: var(--sales)">{mark('sales', 30)}<div><b>Sales AI</b><span>WhatsApp enquiry → lead scored 86/100</span></div><em class="tag">Follow-up 4 PM</em></li>
@@ -131,7 +131,7 @@ solution = f'''
         </div>
         <div class="ex-grid">{emp_cards}
         </div>
-        <p class="ex-note">Capabilities are part of each AI employee — never sold one by one. <a href="/ai-workforce">See all 36 built-in capabilities →</a></p>
+        <p class="ex-note">Capabilities are part of each AI employee — never sold one by one. <a href="/ai-employees">See all 36 built-in capabilities →</a></p>
       </section>'''
 
 # ---------------- 4. MARKETING AI ----------------
@@ -180,7 +180,7 @@ marketing = f'''
           <ol class="mk-steps">{mk_steps}
           </ol>
         </div>
-        <p class="sx-more"><a class="btn btn--dark" href="/ai-workforce#marketing">All 12 Marketing AI capabilities</a></p>
+        <p class="sx-more"><a class="btn btn--dark" href="/ai-employees#marketing">All 12 Marketing AI capabilities</a></p>
       </section>'''
 
 # ---------------- 5. SALES AI ----------------
@@ -212,7 +212,7 @@ sales = f'''
           <div class="pl-cols">{pipe}</div>
           {label('Illustrative interface — fictional companies, not real customer data.')}
         </div>
-        <p class="sx-more"><a class="btn btn--light" href="#leads">Try the buyer preview</a><a class="btn btn--ghost-light" href="/ai-workforce#sales">All 12 Sales AI capabilities</a></p>
+        <p class="sx-more"><a class="btn btn--light" href="#leads">Try the buyer preview</a><a class="btn btn--ghost-light" href="/ai-employees#sales">All 12 Sales AI capabilities</a></p>
       </section>'''
 
 # ---------------- 6. BUSINESS MANAGEMENT AI ----------------
@@ -263,7 +263,7 @@ bm = f'''
           </div>
         </div>
         {label()}
-        <p class="sx-more"><a class="btn btn--dark" href="/ai-workforce#business-management">All 12 Business Management AI capabilities</a></p>
+        <p class="sx-more"><a class="btn btn--dark" href="/ai-employees#business-management">All 12 Business Management AI capabilities</a></p>
       </section>'''
 
 # ---------------- 7. WORKING TOGETHER ----------------
@@ -291,8 +291,8 @@ together = f'''
         <p class="wf-note"><span class="status status--soon">Planned</span> This is how the product is designed to work — it is not live yet. <a href="#demo">Run the sample workflow ↓</a></p>
       </section>'''
 
-# ---------------- 9. DEMO (copied from the AI Workforce page) ----------------
-aw = open(os.path.join(ROOT, 'ai-workforce.html'), encoding='utf-8').read()
+# ---------------- 9. DEMO (copied from the AI Employees page) ----------------
+aw = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 i = aw.index('<section class="demo section" id="demo"')
 demo = '\n      <!-- 9. SAMPLE WORKFLOW (interactive) -->\n      ' + aw[i:aw.index('</section>', i) + len('</section>')]
 
@@ -311,7 +311,7 @@ compare = '''
             <ul><li>Multiple disconnected tools</li><li>Separate subscriptions and logins</li><li>Information scattered everywhere</li><li>Repetitive manual work between tools</li><li>Complex integrations</li><li>Many dashboards to check</li></ul>
           </div>
           <div class="cmp-col cmp-new">
-            <p class="cmp-label">With AI Workforce</p>
+            <p class="cmp-label">With Veltrix</p>
             <div class="cmp-trio" aria-hidden="true">
               <span style="--c: var(--mkt)"><img src="/brand/marketing-ai.svg" alt="" width="40" height="40" />Marketing AI</span>
               <span style="--c: var(--sales)"><img src="/brand/sales-ai.svg" alt="" width="40" height="40" />Sales AI</span>
@@ -320,7 +320,7 @@ compare = '''
             <ul><li>Three specialised AI employees</li><li>36 built-in capabilities</li><li>One unified platform</li><li>Connected workflows, as designed</li><li>Shared business context, by role</li><li>One place to approve and review</li></ul>
           </div>
         </div>
-        <p class="cmp-note">AI Workforce is planned for launch. It works alongside your team and the tools you rely on; we don’t publish savings claims, and pricing is announced at launch. <a href="/pricing">How plans will work</a></p>
+        <p class="cmp-note">Veltrix is planned for launch. It works alongside your team and the tools you rely on; we don’t publish savings claims, and pricing is announced at launch. <a href="/pricing">How plans will work</a></p>
       </section>'''
 
 # ---------------- 10. TRUST & CONTROL ----------------

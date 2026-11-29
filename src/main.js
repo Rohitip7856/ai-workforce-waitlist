@@ -1,5 +1,5 @@
 /*
- * AI Workforce homepage — page behaviour.
+ * Veltrix homepage — page behaviour.
  * Performance first: no 3D/WebGL, no animation libraries, no scroll hijacking.
  * Everything is event-driven (clicks, IntersectionObserver), so nothing runs while the page is idle.
  * Visual motion (hero, handoffs) is pure CSS and switches off with prefers-reduced-motion.

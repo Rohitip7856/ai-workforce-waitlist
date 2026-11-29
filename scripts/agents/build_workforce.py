@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generate the AI Workforce page (/ai-workforce) and 36 capability pages (/ai-workforce/<slug>).
+"""Generate the AI Employees page (/ai-employees) and 36 capability pages (/ai-employees/<slug>).
 
 Product model: THREE AI employees (Marketing AI, Sales AI, Business Management AI), each with 12 built-in
 capabilities. Capabilities are not sold separately. Usage: python scripts/agents/build_workforce.py . scripts/agents
@@ -136,23 +136,23 @@ def nav(current=''):
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="nav" data-nav>
       <div class="nav-inner">
-        <a class="logo" href="/" aria-label="AI Workforce home"><span class="logo-mark" aria-hidden="true"></span>AI Workforce</a>
+        <a class="logo" href="/" aria-label="Veltrix home"><span class="logo-mark" aria-hidden="true"></span>Veltrix</a>
         <nav class="nav-links" aria-label="Main">
           {a('/', 'Home', 'home')}
-          {a('/ai-workforce#marketing', 'Marketing AI', 'marketing')}
-          {a('/ai-workforce#sales', 'Sales AI', 'sales')}
-          {a('/ai-workforce#business-management', 'Business Management AI', 'business-management')}
-          {a('/ai-workforce', 'AI Workforce', 'workforce')}
+          {a('/ai-employees#marketing', 'Marketing AI', 'marketing')}
+          {a('/ai-employees#sales', 'Sales AI', 'sales')}
+          {a('/ai-employees#business-management', 'Business Management AI', 'business-management')}
+          {a('/ai-employees', 'AI Employees', 'workforce')}
         </nav>
         <a class="btn btn--dark btn--sm nav-cta" href="/#join">Join waitlist</a>
         <button type="button" class="nav-burger" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
       </div>
       <div class="mobile-menu" id="mobile-menu" hidden>
         <a href="/">Home</a>
-        <a href="/ai-workforce#marketing"><b>01</b>Marketing AI</a>
-        <a href="/ai-workforce#sales"><b>02</b>Sales AI</a>
-        <a href="/ai-workforce#business-management"><b>03</b>Business Management AI</a>
-        <a href="/ai-workforce#compare">Why 3 AI employees</a>
+        <a href="/ai-employees#marketing"><b>01</b>Marketing AI</a>
+        <a href="/ai-employees#sales"><b>02</b>Sales AI</a>
+        <a href="/ai-employees#business-management"><b>03</b>Business Management AI</a>
+        <a href="/ai-employees#compare">Why 3 AI employees</a>
         <a class="btn btn--dark" href="/#join">Join the waitlist</a>
       </div>
     </header>
@@ -163,7 +163,7 @@ def cap_card(c):
     d = DEPT[c['dept']]
     return f'''
             <li class="agent-card" style="--c: var(--{d['var']})">
-              <a class="agent-card-link" href="/ai-workforce/{c['slug']}" aria-label="How {e(c['name'])} works in {e(d['name'])}"></a>
+              <a class="agent-card-link" href="/ai-employees/{c['slug']}" aria-label="How {e(c['name'])} works in {e(d['name'])}"></a>
               <div class="agent-vis">{vis(c['vis'])}</div>
               <div class="agent-card-body">
                 <div class="agent-card-top"><span class="agent-icon" aria-hidden="true">{icon(c['icon'])}</span><span class="cap-of">Built into {e(d['name'])}</span></div>
@@ -177,14 +177,14 @@ def cap_card(c):
 
 
 def hub(d, caps):
-    tiles = ''.join(f'<a class="hub-tile" href="/ai-workforce/{c["slug"]}"><span class="agent-icon" aria-hidden="true">{icon(c["icon"])}</span><span>{e(c["name"])}</span></a>' for c in caps)
+    tiles = ''.join(f'<a class="hub-tile" href="/ai-employees/{c["slug"]}"><span class="agent-icon" aria-hidden="true">{icon(c["icon"])}</span><span>{e(c["name"])}</span></a>' for c in caps)
     return f'''<div class="emp-hub" aria-label="{e(d['name'])} and its 12 built-in capabilities">
               <div class="emp-core"><img class="mark emp-mark" src="{MARKS[d['slug']]}" alt="" width="64" height="64" /><b>{e(d['name'])}</b><small>1 AI employee · 12 capabilities</small></div>
               {tiles}
             </div>'''
 
 
-# ---------- AI Workforce page ----------
+# ---------- AI Employees page ----------
 sections = []
 for d in DEPTS:
     caps = [c for c in CAPS if c['dept'] == d['slug']]
@@ -235,7 +235,7 @@ compare = f'''
           </div>
           <span class="consol-arrow" aria-hidden="true">→</span>
           <div class="consol-col consol-new">
-            <p class="consol-label">With AI Workforce</p>
+            <p class="consol-label">With Veltrix</p>
             <div class="emp-stack" aria-hidden="true">
               <span style="--c: var(--mkt)"><i></i>Marketing AI<b>12 capabilities</b></span>
               <span style="--c: var(--sales)"><i></i>Sales AI<b>12 capabilities</b></span>
@@ -308,12 +308,12 @@ demo = '''
         </ol>
       </section>'''
 
-page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platform',
+page = head('AI Employees — Marketing AI, Sales AI and Business Management AI | Veltrix',
             'Marketing AI, Sales AI and Business Management AI — three AI employees with 36 built-in capabilities in one unified business platform.',
-            '/ai-workforce') + nav('workforce') + f'''
+            '/ai-employees') + nav('workforce') + f'''
     <main id="main">
       <section class="agents-hero">
-        <p class="eyebrow">The AI Workforce</p>
+        <p class="eyebrow">Meet your AI employees</p>
         <h1>3 AI employees. 36 built-in capabilities.<br /><span>1 unified business platform.</span></h1>
         <p class="lead">Marketing, Sales and Business Management — bring the essential capabilities of your business together with three specialised AI employees. No need to manage dozens of disconnected tools.</p>
         <div class="emp-pills">
@@ -362,26 +362,26 @@ page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platfo
   </body>
 </html>
 '''
-open(os.path.join(ROOT, 'ai-workforce.html'), 'w', encoding='utf-8').write(page)
+open(os.path.join(ROOT, 'ai-employees.html'), 'w', encoding='utf-8').write(page)
 
 # ---------- Capability pages ----------
-os.makedirs(os.path.join(ROOT, 'ai-workforce'), exist_ok=True)
+os.makedirs(os.path.join(ROOT, 'ai-employees'), exist_ok=True)
 for c in CAPS:
     d = DEPT[c['dept']]
     i = [x['slug'] for x in CAPS if x['dept'] == c['dept']].index(c['slug']) + 1
     biz, inp, outs = c['case']
     rel = ''.join(f'''
-          <a class="rel-card" href="/ai-workforce/{r}" style="--c: var(--{DEPT[BY[r]['dept']]['var']})">
+          <a class="rel-card" href="/ai-employees/{r}" style="--c: var(--{DEPT[BY[r]['dept']]['var']})">
             <div class="rel-vis">{vis(BY[r]['vis'])}</div>
             <span class="rel-dept">Built into {e(DEPT[BY[r]['dept']]['name'])}</span>
             <b>{e(BY[r]['name'])}</b>
             <small>{e(BY[r]['what'])}</small>
           </a>''' for r in c['related'])
-    others = ''.join(f'<a href="/ai-workforce/{x["slug"]}"{" aria-current=\"page\"" if x["slug"] == c["slug"] else ""}>{e(x["name"])}</a>'
+    others = ''.join(f'<a href="/ai-employees/{x["slug"]}"{" aria-current=\"page\"" if x["slug"] == c["slug"] else ""}>{e(x["name"])}</a>'
                      for x in CAPS if x['dept'] == c['dept'])
-    out = head(f"{c['name']} — built into {d['name']} | AI Workforce", c['headline'], f"/ai-workforce/{c['slug']}") + nav(c['dept']) + f'''
+    out = head(f"{c['name']} — built into {d['name']} | Veltrix", c['headline'], f"/ai-employees/{c['slug']}") + nav(c['dept']) + f'''
     <main id="main" class="agent-page" style="--c: var(--{d['var']})">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/ai-workforce">AI Workforce</a><span aria-hidden="true">/</span><a href="/ai-workforce#{d['slug']}">{e(d['name'])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(c['name'])}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/ai-employees">AI Employees</a><span aria-hidden="true">/</span><a href="/ai-employees#{d['slug']}">{e(d['name'])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(c['name'])}</span></nav>
 
       <section class="ag-hero">
         <div class="ag-hero-copy">
@@ -390,7 +390,7 @@ for c in CAPS:
           <p class="ag-headline">{e(c['headline'])}</p>
           <p class="ag-what">{e(c['what'])} <span>{e(c['role'])}</span></p>
           <p class="cap-included"><b>Included in {e(d['name'])}</b> — one of its 12 built-in capabilities, not a separate product.</p>
-          <div class="ag-cta"><a class="btn btn--dark" href="/#join">Get early access to {e(d['name'])}</a><a class="btn btn--ghost" href="/ai-workforce#{d['slug']}">All 12 {e(d['name'])} capabilities</a></div>
+          <div class="ag-cta"><a class="btn btn--dark" href="/#join">Get early access to {e(d['name'])}</a><a class="btn btn--ghost" href="/ai-employees#{d['slug']}">All 12 {e(d['name'])} capabilities</a></div>
         </div>
         <figure class="ag-hero-vis">{vis(c['vis'], 'vis--lg')}<figcaption>Illustrative preview — not a live product screenshot.</figcaption></figure>
       </section>
@@ -457,12 +457,15 @@ for c in CAPS:
   </body>
 </html>
 '''
-    open(os.path.join(ROOT, 'ai-workforce', c['slug'] + '.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, 'ai-employees', c['slug'] + '.html'), 'w', encoding='utf-8').write(out)
 
 # ---------- Redirects from the old /agents URLs ----------
 vj = os.path.join(ROOT, 'vercel.json')
 cfg = json.load(open(vj, encoding='utf-8'))
-cfg['redirects'] = [{'source': '/agents', 'destination': '/ai-workforce', 'permanent': True}] + [
-    {'source': f'/agents/{c["old"]}', 'destination': f'/ai-workforce/{c["slug"]}', 'permanent': True} for c in CAPS]
+cfg['redirects'] = [
+    {'source': '/ai-workforce', 'destination': '/ai-employees', 'permanent': True},
+    {'source': '/ai-workforce/:slug', 'destination': '/ai-employees/:slug', 'permanent': True},
+    {'source': '/agents', 'destination': '/ai-employees', 'permanent': True}] + [
+    {'source': f'/agents/{c["old"]}', 'destination': f'/ai-employees/{c["slug"]}', 'permanent': True} for c in CAPS]
 json.dump(cfg, open(vj, 'w', encoding='utf-8'), indent=2)
-print('ai-workforce page + capability pages:', len(CAPS), '| redirects:', len(cfg['redirects']))
+print('ai-employees page + capability pages:', len(CAPS), '| redirects:', len(cfg['redirects']))

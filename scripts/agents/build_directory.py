@@ -164,7 +164,7 @@ def r_files(d):
 
 def r_nodes(d):
     n = d['nodes']
-    return ('<div class="vn"><span class="hub">AI Workforce</span>' + ''.join(f'<span class="node n{i}">{e(x)}</span>' for i, x in enumerate(n))
+    return ('<div class="vn"><span class="hub">Veltrix</span>' + ''.join(f'<span class="node n{i}">{e(x)}</span>' for i, x in enumerate(n))
             + '<svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M100 60 30 20M100 60 170 20M100 60 30 100M100 60 170 100M100 60 100 110"/></svg></div>')
 
 
@@ -193,7 +193,7 @@ def nav(current=''):
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="nav" data-nav>
       <div class="nav-inner">
-        <a class="logo" href="/" aria-label="AI Workforce home"><span class="logo-mark" aria-hidden="true"></span>AI Workforce</a>
+        <a class="logo" href="/" aria-label="Veltrix home"><span class="logo-mark" aria-hidden="true"></span>Veltrix</a>
         <nav class="nav-links" aria-label="Main">
           {a('/', 'Home', 'home')}
           {a('/agents#marketing', 'Marketing', 'marketing')}
@@ -297,8 +297,8 @@ connect = '''
         <div class="eco-loop"><b>The loop closes:</b> the Customer Retention Agent sends repeat-order chances back to Sales, and Marketing Analytics feeds results back into strategy.</div>
       </section>'''
 
-directory = head('AI Agents — 36 capabilities across Marketing, Sales and Business Management | AI Workforce',
-                 'Explore all 36 AI agents in AI Workforce — Marketing, Sales and Business Management working together as one unified business platform.',
+directory = head('AI Agents — 36 capabilities across Marketing, Sales and Business Management | Veltrix',
+                 'Explore all 36 AI agents in Veltrix — Marketing, Sales and Business Management working together as one unified business platform.',
                  '/agents') + nav('agents') + f'''
     <main id="main">
       <section class="agents-hero">
@@ -364,7 +364,7 @@ for a in A:
             <b>{e(BY_SLUG[r]['name'])}</b>
             <small>{e(BY_SLUG[r]['what'])}</small>
           </a>''' for r in a['related'])
-    page = head(f"{a['name']} — {d['name']} | AI Workforce", a['headline'], f"/agents/{a['slug']}") + nav(a['dept']) + f'''
+    page = head(f"{a['name']} — {d['name']} | Veltrix", a['headline'], f"/agents/{a['slug']}") + nav(a['dept']) + f'''
     <main id="main" class="agent-page" style="--c: var(--{d['var']})">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/agents">AI Agents</a><span aria-hidden="true">/</span><a href="/agents#{d['slug']}">{e(d['name'])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(a['name'])}</span></nav>
 
