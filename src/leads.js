@@ -297,6 +297,11 @@ export function mountLeads() {
   };
   document.addEventListener('waitlist:joined', refreshCta);
 
+  const empty = document.querySelector('[data-leads-empty]');
+  const btn = form.querySelector('button[type="submit"]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skeleton = Array.from({ length: 5 }, () => '<div class="lead-card lead-card--skeleton" aria-hidden="true"><i></i><i></i><i></i></div>').join('');
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const product = tidy(form.product.value);
@@ -304,13 +309,28 @@ export function mountLeads() {
     if (product.length < 3 || city.length < 2) {
       err.textContent = 'Tell us what you sell and the city or region you sell in.';
       err.hidden = false;
+      (product.length < 3 ? form.product : form.city).focus();
       return;
     }
     err.hidden = true;
-    grid.innerHTML = buildLeads(product, city).map(card).join('');
-    lockedText.textContent = '7 more leads are waiting.';
+    if (empty) empty.hidden = true;
+    // Loading state: a short skeleton while the preview is "researched".
     out.hidden = false;
-    refreshCta();
-    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    out.setAttribute('aria-busy', 'true');
+    grid.innerHTML = skeleton;
+    btn.disabled = true;
+    btn.textContent = 'Finding buyers…';
+    setTimeout(
+      () => {
+        grid.innerHTML = buildLeads(product, city).map(card).join('');
+        lockedText.textContent = '7 more leads are waiting.';
+        out.removeAttribute('aria-busy');
+        btn.disabled = false;
+        btn.textContent = 'Show my leads';
+        refreshCta();
+        out.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      },
+      reduced ? 0 : 550,
+    );
   });
 }
