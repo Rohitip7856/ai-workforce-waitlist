@@ -20,7 +20,7 @@ function apply() {
     const inGroup = filter === 'all' || g.dataset.group === filter;
     let visibleInGroup = 0;
     g.querySelectorAll('.agent-card').forEach((card) => {
-      const match = inGroup && (!q || card.textContent.toLowerCase().includes(q));
+      const match = inGroup && (!q || (card.querySelector('.agent-card-body') || card).textContent.toLowerCase().includes(q));
       card.hidden = !match;
       if (match) visibleInGroup++;
     });
