@@ -11,3 +11,5 @@ This rewrites `agents.html` and `agents/*.html`. Do not run `build_agents.py` di
 > Note: `build_workforce.py` generates the live pages. It loads the icons from `build_agents.py` and the mini-visual renderers from `build_directory.py`, so keep both files. Do not run `build_directory.py` on its own: it writes the old /agents pages.
 
 `scripts/build_profile.py .` writes `profile.html` (the /profile business profile page) from the head, nav and footer of `ai-workforce.html`. Run it after `build_workforce.py`.
+
+`scripts/build_platform.py .` writes `pricing.html`, `integrations.html` and `security.html`. Real prices, limits and integration statuses go in its PLANS / INTEGRATIONS / CONTROLS data blocks. Run it after `build_workforce.py`.
