@@ -52,7 +52,7 @@ if (!reduced) {
 }
 
 /* ---------- Feed: one working day of finished tasks, by agent ---------- */
-const AGENTS = { mkt: 'Marketing AI', sales: 'Sales AI', ops: 'Operations AI' };
+const AGENTS = { mkt: 'Marketing AI', sales: 'Sales AI', ops: 'Business Management AI' };
 const head = (agent, time) =>
   `<div class="work-head"><span class="agent-badge"><i></i>${AGENTS[agent]}</span><time>${time}</time></div>`;
 const done = (label) =>
@@ -65,8 +65,8 @@ const photo = (agent, time, label, src, title, sub) =>
     time,
   )}<b>${title}</b><small>${sub}</small></div>${done(label)}</div>`;
 
-// Two independent paths to an order — Marketing AI (inbound) and Sales AI (outbound). Both report to the
-// Business AI Manager, which assigns work to the company's team; Operations AI helps that team finish it.
+// One order told in the order the business works: Marketing AI brings the customer in → Sales AI wins the
+// order → Business Management AI gets the company's team to deliver it (the brief's cross-department example).
 const LANES = {
   mkt: [
     task(
@@ -84,56 +84,55 @@ const LANES = {
       'Comments answered',
       `<div class="mock-card"><small>Comments and DMs today</small><b class="big-time">46</b>
        <small>All answered · average reply in 4 min</small></div>
-       <div class="mock-card"><small>New enquiry · Northwave Telecom</small><b>“Do you make custom heat sinks?”</b>
-       <div class="mock-top" style="margin-top:6px"><small>Marketing AI replied</small><span class="tag tag--green">Handling it</span></div></div>`,
+       <div class="mock-card"><div class="mock-top"><b>Reach today</b><span class="tag tag--green">+38%</span></div></div>`,
     ),
-    photo('mkt', '1:15 PM', 'Enquiry closed', '/img/lane-insta.webp', 'Northwave confirmed 200 units', '₹1,36,000 · reported to Business AI Manager'),
+    photo('mkt', '1:15 PM', 'Enquiry captured', '/img/lane-insta.webp', '“Do you make custom heat sinks?”', 'Northwave Telecom · sent to Sales AI'),
   ],
   sales: [
     task(
       'sales',
-      '9:30 AM',
-      'Leads found',
-      `<div class="mock-card"><div class="mock-top"><div><small>Found by its own research</small><b>Voltline Power Systems</b></div><span class="ring" style="--v:92">92</span></div></div>
-       <div class="mock-card"><small>Why it fits</small><b>Makes inverters that need heat sinks</b><small>Pune · 200–500 staff</small></div>`,
+      '1:20 PM',
+      'Lead scored',
+      `<div class="mock-card"><div class="mock-top"><div><small>From Marketing AI</small><b>Northwave Telecom</b></div><span class="ring" style="--v:92">92</span></div></div>
+       <div class="mock-card"><small>Why it fits</small><b>Buys heat sinks for 4G and 5G radios</b><small>Pune · 200–500 staff</small></div>`,
     ),
-    photo('sales', '11:40 AM', 'Call made', '/img/photo-call.webp', 'Interested — wants 500 units', 'Cold call · summary saved in your CRM'),
+    photo('sales', '2:10 PM', 'Call made', '/img/photo-call.webp', 'Interested — wants 500 units', 'Call summary saved in your CRM'),
     task(
       'sales',
       '3:00 PM',
-      'Email and quote sent',
-      `<div class="mock-card"><small>Follow-up email · Quotation Q-0418</small><b>Voltline Power Systems</b>
+      'Quote sent',
+      `<div class="mock-card"><small>Quotation Q-0418</small><b>Northwave Telecom</b>
        <div class="lines"><span style="width:90%"></span><span style="width:70%"></span></div>
        <div class="mock-top"><small>500 × HS-40</small><b>₹3,40,000</b></div></div>
        <div class="mock-card"><div class="mock-top"><b>You approved it</b><span class="tag tag--green">Sent</span></div></div>`,
     ),
-    photo('sales', '6:05 PM', 'Order won', '/img/lane-signing.webp', 'Purchase order signed', '₹3,40,000 · reported to Business AI Manager'),
+    photo('sales', '6:05 PM', 'Order won', '/img/lane-signing.webp', 'Purchase order signed', '₹3,40,000 · sent to Business Management AI'),
   ],
   ops: [
     task(
       'ops',
       '6:10 PM',
-      'Tasks prepared',
-      `<div class="mock-card"><small>From Business AI Manager</small><b>2 orders · 700 × HS-40</b></div>
-       <div class="mock-card"><small>Ready for your team</small><b>Job card for production · material list for stores</b></div>`,
+      'Order created',
+      `<div class="mock-card"><small>From Sales AI</small><b>Northwave · 500 × HS-40</b></div>
+       <div class="mock-card"><small>Tasks for your team</small><b>Material · Production · Dispatch · Invoice</b></div>`,
     ),
     task(
       'ops',
       '6:12 PM',
       'Stock checked',
-      `<div class="mock-card"><small>Aluminium 6063 sheet</small><b>Enough for both orders</b>
-       <div class="meter meter--ops"><i style="--w:40%"></i></div><small>40% left after these orders</small></div>
-       <div class="mock-card"><div class="mock-top"><b>Reorder drafted</b><span class="tag">Next week</span></div></div>`,
+      `<div class="mock-card"><small>Aluminium 6063 sheet</small><b>Enough for this order</b>
+       <div class="meter meter--ops"><i style="--w:64%"></i></div><small>64% left after this order</small></div>
+       <div class="mock-card"><div class="mock-top"><b>Reorder drafted</b><span class="tag">Next month</span></div></div>`,
     ),
-    photo('ops', 'Mon 9:00 AM', 'In production', '/img/photo-cnc.webp', '700 heat sinks on the line', 'Production team · ready by Thursday'),
-    photo('ops', 'Thu 4:00 PM', 'Delivered', '/img/lane-van.webp', 'Both orders dispatched', 'Dispatch team · 2 invoices sent by Operations AI'),
+    photo('ops', 'Mon 9:00 AM', 'In production', '/img/photo-cnc.webp', '500 heat sinks on the line', 'Production team · ready by Thursday'),
+    photo('ops', 'Thu 4:00 PM', 'Delivered', '/img/lane-van.webp', 'Order dispatched to Northwave', 'Dispatch team · invoice ₹3,40,000 sent'),
   ],
 };
 document.querySelectorAll('[data-lane-track]').forEach((grid) => {
   grid.innerHTML = LANES[grid.dataset.laneTrack].join('');
 });
 
-// Suspense: the last two Operations steps stay locked until the visitor joins.
+// Suspense: the last two Business Management steps stay locked until the visitor joins.
 const LOCK_SVG =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg>';
 [...document.querySelectorAll('[data-lane-track="ops"] .work')].slice(2).forEach((card) => {
@@ -146,6 +145,63 @@ const LOCK_SVG =
 
 /* ---------- Leads teaser ---------- */
 mountLeads();
+
+/* ---------- Departments in detail: Marketing → Sales → Business Management tabs ----------
+   Menu links (#marketing, #sales, #business-management) open the matching tab and scroll to it. */
+const MODULES = ['marketing', 'sales', 'business-management'];
+const modSection = document.getElementById('modules');
+const modTabs = [...document.querySelectorAll('[data-module]')];
+const modPanels = MODULES.map((id) => document.getElementById(id));
+
+function openModule(id, { scroll = false, focus = false } = {}) {
+  if (!MODULES.includes(id)) return;
+  modTabs.forEach((t) => {
+    const on = t.dataset.module === id;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  });
+  modPanels.forEach((panel) => (panel.hidden = panel.id !== id));
+  if (location.hash && location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
+  document.querySelectorAll('[data-module-link]').forEach((a) => a.classList.toggle('is-on', a.dataset.moduleLink === id));
+  ScrollTrigger.refresh();
+  if (scroll) {
+    if (lenis) lenis.scrollTo(modSection, { offset: -90, duration: 1.2 });
+    else modSection.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+}
+
+modTabs.forEach((t, i) => {
+  t.addEventListener('click', () => openModule(t.dataset.module));
+  t.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    openModule(MODULES[(i + step + MODULES.length) % MODULES.length], { focus: true });
+  });
+});
+document.querySelectorAll('[data-module-go]').forEach((b) =>
+  b.addEventListener('click', () => openModule(b.dataset.moduleGo, { scroll: true })),
+);
+// Capture phase so Lenis' anchor handling doesn't try to scroll to a hidden panel.
+document.addEventListener(
+  'click',
+  (e) => {
+    const a = e.target.closest('a[data-module-link]');
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    history.replaceState(null, '', `#${a.dataset.moduleLink}`);
+    openModule(a.dataset.moduleLink, { scroll: true });
+  },
+  true,
+);
+const openFromHash = () => {
+  const id = location.hash.slice(1);
+  if (MODULES.includes(id)) openModule(id, { scroll: true });
+};
+window.addEventListener('hashchange', openFromHash);
+if (MODULES.includes(location.hash.slice(1))) window.addEventListener('load', openFromHash, { once: true });
 
 /* ---------- Founding 100: real spots left, shown once at least 20 businesses have joined ----------
    Until then the line keeps its default text ("for the first 100 businesses"), so an early
@@ -191,7 +247,7 @@ if (track) {
   let moveTimer = null;
   const count = document.querySelector('[data-loop-count]');
   const pillsBox = document.querySelector('.loop-pills');
-  const NAMES = ['Learn', 'Find leads', 'Reach out', 'Market', 'Run and report'];
+  const NAMES = ['Learn', 'Market', 'Find leads', 'Reach out', 'Run and report'];
   const pills = NAMES.map((name, i) => {
     const pt = track.getPointAtLength((i / NAMES.length) * L);
     const el = document.createElement('span');
@@ -251,11 +307,11 @@ const tabs = [...document.querySelectorAll('[data-formation]')];
 const titleEl = document.querySelector('[data-stage-title]');
 const descEl = document.querySelector('[data-stage-desc]');
 const FORMATIONS = [
-  ['Your team', 'Three agents, one Business AI Manager'],
-  ['Marketing AI', 'Ads, reels and comments — and the enquiries they bring'],
-  ['Sales AI', 'Finds its own customers by call and email'],
-  ['Operations AI', 'Helps your team deliver every order'],
-  ['Business AI Manager', 'Your AI agents and your staff report here'],
+  ['Your team', 'One business. Three autonomous agents. One control centre.'],
+  ['Marketing AI', 'Content, campaigns and customer acquisition'],
+  ['Sales AI', 'Find, contact, qualify and close leads'],
+  ['Business Management AI', 'Tasks, orders, reporting and business workflows'],
+  ['Control centre', 'The central AI orchestrator assigns, schedules and monitors every agent'],
 ];
 let current = 0;
 let autoTimer = null;
@@ -309,7 +365,7 @@ import('./scene.js')
     body.classList.add('no-webgl');
   });
 
-/* ---------- Department worlds: Marketing → Sales → Operations ---------- */
+/* ---------- Department worlds: Marketing → Sales → Business Management ---------- */
 const worldsSection = document.querySelector('.worlds');
 const worldsFrame = document.querySelector('.worlds-frame');
 const worldsCanvas = document.getElementById('worlds-scene');

@@ -118,7 +118,7 @@ export function mountSignups({ onJoined } = {}) {
   function renderRank(stats) {
     hosts.forEach((h) => {
       const wa = h.querySelector('[data-wa]');
-      const text = `I just joined the AI Workforce waitlist — an AI team that runs sales, marketing and operations for your business. Get early access: ${inviteLink()}`;
+      const text = `I just joined the AI Workforce waitlist — an AI team that runs marketing, sales and business management for your business. Get early access: ${inviteLink()}`;
       wa.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
       const rank = h.querySelector('.rank');
       const bar = h.querySelector('.rank-bar');
