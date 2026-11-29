@@ -26,7 +26,20 @@ _vns = {'e': e, 'html': html}
 exec(_src[_src.index('# ---------------- Visual renderers'):_src.index('# ---------------- Shared page parts')], _vns)
 vis = _vns['vis']
 
-STATUS = {'soon': 'Planned for launch', 'dev': 'In development', 'live': 'Available'}
+STATUS = {'soon': 'Planned', 'beta': 'Beta', 'live': 'Live'}
+MATURITY = ('<p class="maturity"><span class="maturity-key">Product status</span>'
+            '<span><span class="status status--live">Live</span>available now</span>'
+            '<span><span class="status status--beta">Beta</span>early access, may change</span>'
+            '<span><span class="status status--soon">Planned</span>being built for launch</span>'
+            '<b>Today, all three AI employees and all 36 capabilities are Planned — nothing is live yet.</b></p>')
+OUTCOMES = {
+    'marketing': ['More of the right people hearing about your business', 'A steady, measurable flow of enquiries for Sales AI',
+                  'One consistent brand voice on every channel'],
+    'sales': ['Faster replies and consistent follow-ups on each enquiry', 'A clear view of which deals are likely to close',
+              'Quotes out sooner, with fewer deals forgotten'],
+    'business-management': ['Clear ownership of each task and deadline', 'Stock, purchases and payments kept in view',
+                            'A daily picture of how the business is doing'],
+}
 EMPLOYEE = {
     'marketing': ('One AI employee. Your complete marketing department.', 'Instead of separate tools for social media, SEO, content, ads, email and analytics, Marketing AI brings all 12 marketing capabilities together.'),
     'sales': ('One AI employee. Your complete sales department.', 'Instead of separate tools for CRM, prospecting, calling, quotations and forecasting, Sales AI handles the complete sales journey with 12 built-in capabilities.'),
@@ -183,8 +196,11 @@ for d in DEPTS:
               <h2 id="{d['slug']}-title">{e(d['name'])}</h2>
               <p class="emp-pos">{e(pos)}</p>
               <p>{e(sub)}</p>
+              <div class="emp-outcomes"><p>Outcomes it works towards</p><ul>{''.join(f'<li>{e(x)}</li>' for x in OUTCOMES[d['slug']])}</ul></div>
+              <p class="emp-does-label">What it does</p>
               <ul class="dept-does">{''.join(f'<li>{e(x)}</li>' for x in d['does'])}</ul>
-              <div class="emp-cta"><a class="btn btn--dark" href="/#join">Get early access to {e(d['name'])}</a><span class="status status--soon">Planned for launch</span></div>
+              <p class="emp-outcome-note">Outcomes we design for — actual results depend on your business, market and team.</p>
+              <div class="emp-cta"><a class="btn btn--dark" href="/#join">Get early access to {e(d['name'])}</a><span class="status status--soon">Planned</span></div>
             </div>
             {hub(d, caps)}
           </div>
@@ -247,19 +263,19 @@ connect = '''
           <div class="eco-col" style="--c: var(--mkt)">
             <p class="eco-num">01</p><h3>Marketing AI</h3><p class="eco-motto">Attract. Engage. Grow.</p>
             <ul><li>Identifies opportunities</li><li>Creates campaigns</li><li>Attracts potential customers</li><li>Generates leads</li></ul>
-            <p class="eco-hand"><b>Hands to Sales AI</b>Lead Generation → Lead Qualification</p>
+            <div class="eco-hand"><b>Passes to Sales AI</b><ul><li>The lead and how to reach them</li><li>Which campaign and post they came from</li><li>What they asked about or opened</li><li>Their contact consent</li></ul></div>
           </div>
           <span class="eco-arrow" aria-hidden="true"><i></i></span>
           <div class="eco-col" style="--c: var(--sales)">
             <p class="eco-num">02</p><h3>Sales AI</h3><p class="eco-motto">Discover. Convert. Retain.</p>
             <ul><li>Receives marketing-generated leads</li><li>Qualifies prospects</li><li>Manages customer communication</li><li>Converts opportunities into customers</li><li>Coordinates sales orders</li></ul>
-            <p class="eco-hand"><b>Hands to Business Management AI</b>Order Management → Task &amp; Workflow Management</p>
+            <div class="eco-hand"><b>Passes to Business Management AI</b><ul><li>The confirmed order and approved quote</li><li>Delivery date, place and instructions</li><li>Payment terms</li><li>The customer history from the CRM</li></ul></div>
           </div>
           <span class="eco-arrow" aria-hidden="true"><i></i></span>
           <div class="eco-col" style="--c: var(--ops)">
             <p class="eco-num">03</p><h3>Business Management AI</h3><p class="eco-motto">Organize. Execute. Optimize.</p>
             <ul><li>Coordinates business execution</li><li>Manages tasks and workflows</li><li>Handles inventory and suppliers</li><li>Supports finance and internal processes</li><li>Monitors business performance</li></ul>
-            <p class="eco-hand"><b>Reports back to you</b>Business Intelligence → your daily brief</p>
+            <div class="eco-hand"><b>Reports back to you</b><ul><li>Tasks and who owns them</li><li>What is on track or late</li><li>Approvals waiting for you</li><li>A daily brief on the business</li></ul></div>
           </div>
         </div>
         <div class="eco-layer">
@@ -268,6 +284,29 @@ connect = '''
           <ul><li>Business knowledge and company profile</li><li>Customer database and CRM</li><li>Communication history</li><li>Scheduling and automation engine</li><li>Performance analytics</li><li>Human approval and escalation</li></ul>
         </div>
         <div class="eco-loop"><b>The loop closes:</b> Customer Retention sends repeat-order chances back to Sales AI, and Marketing Analytics feeds results back into Marketing Strategy.</div>
+      </section>'''
+
+demo = '''
+      <section class="demo section" id="demo" aria-labelledby="demo-title">
+        <div class="section-head">
+          <p class="eyebrow">Sample workflow · interactive</p>
+          <h2 class="h2" id="demo-title">Follow one enquiry<br /><span>from campaign to delivery.</span></h2>
+          <p class="lead">Tell us what you sell. See how Marketing AI, Sales AI and Business Management AI would pass the work — and its context — to each other, with you approving the sensitive steps.</p>
+        </div>
+        <p class="demo-label"><b>Sample demonstration.</b> Generated in your browser from fixed templates — it is not AI output, and the names, numbers and results are not real customer data.</p>
+        <form class="demo-form" data-demo-form>
+          <label><span>What do you sell?</span><input name="product" maxlength="40" value="Aluminium heat sinks" required /></label>
+          <label><span>Who buys it?</span><input name="buyer" maxlength="40" value="Electronics manufacturers" required /></label>
+          <label><span>Which city?</span><input name="city" maxlength="30" value="Pune" required /></label>
+          <button class="btn btn--dark" type="submit">Run the sample workflow</button>
+        </form>
+        <ol class="demo-flow" data-demo-flow hidden>
+          <li class="demo-stage" style="--c: var(--mkt)" data-stage="mkt"><p class="demo-head"><i></i>01 · Marketing AI</p><div data-body></div></li>
+          <li class="demo-hand" data-hand="1" hidden></li>
+          <li class="demo-stage" style="--c: var(--sales)" data-stage="sales"><p class="demo-head"><i></i>02 · Sales AI</p><div data-body><p class="demo-wait">Waiting for a lead from Marketing AI…</p></div></li>
+          <li class="demo-hand" data-hand="2" hidden></li>
+          <li class="demo-stage" style="--c: var(--ops)" data-stage="ops"><p class="demo-head"><i></i>03 · Business Management AI</p><div data-body><p class="demo-wait">Waiting for a confirmed order from Sales AI…</p></div></li>
+        </ol>
       </section>'''
 
 page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platform',
@@ -283,8 +322,8 @@ page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platfo
           <a href="#sales" style="--c: var(--sales)"><span class="emp-dot"></span><b>Sales AI</b><small>Your complete sales department · 12 capabilities</small></a>
           <a href="#business-management" style="--c: var(--ops)"><span class="emp-dot"></span><b>Business Management AI</b><small>Your complete operations department · 12 capabilities</small></a>
         </div>
-        <div class="agents-hero-cta"><a class="btn btn--dark" href="/#join">Join the waitlist</a><a class="btn btn--ghost" href="#compare">Why three, not thirty</a></div>
-        <p class="agents-note"><span class="status status--soon">Planned for launch</span> All three AI employees and their capabilities are being built for launch. Previews are illustrative designs, not live product screenshots.</p>
+        <div class="agents-hero-cta"><a class="btn btn--dark" href="/#join">Join the waitlist</a><a class="btn btn--ghost" href="#demo">Try the sample workflow</a></div>
+        {MATURITY}
       </section>
 {compare}
 
@@ -307,6 +346,7 @@ page = head('AI Workforce — 3 AI employees, 36 built-in capabilities, 1 platfo
       <div class="agent-groups">{''.join(sections)}
       </div>
 {connect}
+{demo}
 
       <section class="final" aria-labelledby="final-title">
         <div class="final-inner">
@@ -395,6 +435,8 @@ for c in CAPS:
         <div class="rel-grid">{rel}
         </div>
       </section>
+
+      {MATURITY}
 
       <section class="ag-section" aria-labelledby="all-title">
         <h2 id="all-title" class="ag-h2">All 12 capabilities in {e(d['name'])}</h2>
