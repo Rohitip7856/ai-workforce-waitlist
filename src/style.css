@@ -8900,3 +8900,99 @@ em.s-r {
   display: flex;
   gap: 6px;
 }
+
+/* ---------- AI employee characters: shown large, like team members ---------- */
+.mark {
+  filter: none;
+  height: auto;
+}
+.hx-nodes .mark {
+  width: clamp(100px, 11vw, 150px);
+}
+.hx-node--mid .mark {
+  width: clamp(116px, 13vw, 178px);
+}
+.hx-feed .mark {
+  width: 40px;
+}
+.ex-top .mark {
+  width: 170px;
+  margin: -10px 0 var(--s2);
+}
+.sx-head:not(.sx-head--center) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s6);
+  align-items: center;
+  max-width: 900px;
+}
+.sx-head:not(.sx-head--center) .mark {
+  grid-row: span 4;
+  width: 180px;
+  margin: 0;
+}
+.sx-head--center .mark {
+  width: 160px;
+}
+.wf-node .mark {
+  width: 112px;
+}
+.cmp-trio img {
+  width: 54px;
+  height: auto;
+}
+.tr-card img {
+  width: 48px;
+  height: auto;
+}
+.final-trio img {
+  width: 104px;
+  height: auto;
+}
+.final-trio img:nth-child(2) {
+  width: 128px;
+}
+.emp-pills .mark {
+  width: 64px;
+}
+.emp-core .mark {
+  width: 116px;
+}
+.plan-mark {
+  width: 96px;
+}
+.plan-trio .mark {
+  width: 64px;
+}
+@media (max-width: 640px) {
+  .hx-nodes .mark {
+    width: 92px;
+  }
+  .hx-node--mid .mark {
+    width: 106px;
+  }
+  .sx-head:not(.sx-head--center) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sx-head:not(.sx-head--center) .mark {
+    grid-row: auto;
+    width: 140px;
+    margin-bottom: var(--s3);
+  }
+  .ex-top .mark {
+    width: 150px;
+  }
+}
+.emp-hint {
+  margin: var(--s3) 0 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--soft);
+}
+.hub-tile.is-dim {
+  opacity: 0.25;
+}
+.hub-tile.is-hit {
+  border-color: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+}

@@ -19,14 +19,16 @@ function apply() {
   let shown = 0;
   groups.forEach((g) => {
     const inGroup = filter === 'all' || g.dataset.group === filter;
-    let visibleInGroup = 0;
-    g.querySelectorAll('.agent-card').forEach((card) => {
-      const match = inGroup && (!q || (card.querySelector('.agent-card-body') || card).textContent.toLowerCase().includes(q));
-      card.hidden = !match;
-      if (match) visibleInGroup++;
+    const tiles = [...g.querySelectorAll('.hub-tile')];
+    let hits = 0;
+    tiles.forEach((t) => {
+      const hit = !q || t.textContent.toLowerCase().includes(q);
+      t.classList.toggle('is-dim', Boolean(q) && !hit);
+      t.classList.toggle('is-hit', Boolean(q) && hit);
+      if (hit) hits++;
     });
-    g.hidden = visibleInGroup === 0;
-    shown += visibleInGroup;
+    g.hidden = !inGroup || hits === 0;
+    if (!g.hidden) shown += hits;
   });
   tabs.forEach((t) => {
     const on = t.dataset.filter === filter;
@@ -35,7 +37,7 @@ function apply() {
   });
   empty.hidden = shown > 0;
   const label = filter === 'all' ? '' : ` in ${tabs.find((t) => t.dataset.filter === filter).textContent.replace(/\d+/g, '').trim()}`;
-  count.textContent = q ? `${shown} capabilit${shown === 1 ? "y" : "ies"} match “${search.value.trim()}”${label}` : `Showing ${shown} capabilities${label}`;
+  count.textContent = q ? `${shown} capabilit${shown === 1 ? 'y' : 'ies'} match “${search.value.trim()}”${label}` : `Showing ${shown} capabilities${label}`;
 }
 
 function setFilter(f, { scroll = false } = {}) {

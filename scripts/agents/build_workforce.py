@@ -205,9 +205,7 @@ for d in DEPTS:
             </div>
             {hub(d, caps)}
           </div>
-          <h3 class="emp-caps-title">12 capabilities built into {e(d['name'])} <span>— not sold separately</span></h3>
-          <ul class="agent-grid">{''.join(cap_card(c) for c in caps)}
-          </ul>
+          <p class="emp-hint">Tap any capability to see how {e(d['name'])} handles it — all 12 are built in, never sold separately.</p>
         </section>''')
     if d['slug'] == 'sales':
         sections.append('''
