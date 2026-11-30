@@ -21,3 +21,8 @@ Full rebuild order: `build_workforce.py` -> `build_home.py` -> `build_profile.py
 `scripts/build_pages.py .` writes the company pages: about, blog, help, terms, refund-policy (run after `build_workforce.py`).
 
 Full rebuild order: `build_workforce.py` -> `build_home.py` -> `build_profile.py` -> `build_platform.py` -> `build_pages.py` -> `npm run build`.
+
+## Maintenance
+
+- `python scripts/purge_css.py .` lists CSS rules whose classes are used nowhere (HTML, src/*.js, generators); add `--write` to remove them. Check the pages afterwards.
+- Spam protection lives in `supabase/migrations/20261130_spam_protection.sql` (database rules) and `src/signup.js` (honeypot, timing, disposable domains, attempt limit). Keep the two disposable-domain lists in sync.

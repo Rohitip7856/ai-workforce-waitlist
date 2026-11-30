@@ -3,6 +3,8 @@
  * With VITE_SUPABASE_URL and VITE_SUPABASE_KEY (publishable key) set, signups are saved in Supabase
  * through the join_waitlist / waitlist_stats / set_waitlist_segment functions
  * (join_waitlist also returns a private edit token for the business profile at /profile, see
+ * Spam protection: a hidden honeypot field, time-on-form, a disposable-domain list and a per-browser attempt
+ * limit here; the database enforces the real limits (supabase/migrations/20261130_spam_protection.sql).
  * supabase/migrations/20261129_business_profile.sql)
  * (supabase/migrations/20261118_waitlist.sql), and visitors see their real place in line.
  * Without them, the form still works but only remembers the signup in this browser.
@@ -11,7 +13,42 @@ const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/\
 const SUPABASE_KEY = (import.meta.env.VITE_SUPABASE_KEY || '').trim();
 export const HAS_BACKEND = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/i;
+// Temporary-inbox and example domains (the database keeps the same list).
+const BLOCKED_DOMAINS = new Set(
+  ('mailinator.com guerrillamail.com guerrillamail.net guerrillamail.org sharklasers.com grr.la 10minutemail.com ' +
+    '10minutemail.net temp-mail.org temp-mail.io tempmail.com tempmail.net tempmailo.com yopmail.com yopmail.net yopmail.fr ' +
+    'trashmail.com trashmail.de getnada.com nada.email dispostable.com maildrop.cc mailnesia.com mintemail.com mohmal.com ' +
+    'fakeinbox.com throwawaymail.com emailondeck.com mailcatch.com spamgourmet.com spambox.us mytemp.email tempinbox.com ' +
+    'moakt.com tempail.com burnermail.io inboxkitten.com mail.tm mailpoof.com discard.email discardmail.com mailsac.com ' +
+    'tmail.ws tmpmail.org tmpmail.net emailfake.com fakemail.net getairmail.com spam4.me mailtemp.net linshiyouxiang.net ' +
+    'example.com example.net example.org test.com test.in').split(' '),
+);
+const MIN_FORM_MS = 1200; // faster than this is a script, not a person
+const MAX_TRIES = 5; // per browser, per 10 minutes
+const ERRORS = {
+  invalid_email: 'Enter an email like name@company.com.',
+  disposable_email: 'Please use your work or personal email — temporary inboxes aren’t accepted.',
+  rate_limited: 'Too many sign-ups from this network. Please try again a little later.',
+  busy: 'A lot of businesses are joining right now. Please try again in a few minutes.',
+  blocked: 'Something went wrong. Please wait a moment and try again.',
+  too_many: 'Too many attempts from this browser. Please wait a few minutes and try again.',
+  network: 'Couldn’t join right now. Check your connection and try again.',
+};
+const shownAt = performance.now();
+
+function tooManyTries() {
+  const now = Date.now();
+  let tries = [];
+  try {
+    tries = JSON.parse(localStorage.getItem('wf_tries') || '[]').filter((t) => now - t < 10 * 60 * 1000);
+    tries.push(now);
+    localStorage.setItem('wf_tries', JSON.stringify(tries));
+  } catch {
+    /* storage blocked */
+  }
+  return tries.length > MAX_TRIES;
+}
 const SEGMENTS = ['Manufacturing', 'Services', 'Retail', 'Other'];
 const JUMP = 25; // places gained per referral (matches the database function)
 
@@ -75,6 +112,7 @@ function template() {
         <input id="${id}" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
         <button type="submit">${BTN_LABEL}</button>
       </div>
+      <div class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
       <p class="error" role="alert" hidden></p>
       <p class="fine">Free to join · No card needed · Launch news only. <a href="/privacy">Privacy</a></p>
     </form>
@@ -169,8 +207,20 @@ export function mountSignups({ onJoined } = {}) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = input.value.trim();
+      const honeypot = form.querySelector('[name="website"]').value;
+      const elapsed = Math.round(performance.now() - shownAt);
+      const fail = (key) => {
+        err.textContent = ERRORS[key] || ERRORS.network;
+        err.hidden = false;
+      };
+      if (tooManyTries()) return fail('too_many');
+      if (honeypot) return fail('blocked');
+      if (EMAIL_RE.test(email) && BLOCKED_DOMAINS.has(email.split('@')[1].toLowerCase())) {
+        input.setAttribute('aria-invalid', 'true');
+        return fail('disposable_email');
+      }
       if (!EMAIL_RE.test(email)) {
-        err.textContent = 'Enter an email like name@company.com.';
+        err.textContent = ERRORS.invalid_email;
         err.hidden = false;
         input.setAttribute('aria-invalid', 'true');
         input.focus();
@@ -183,10 +233,12 @@ export function mountSignups({ onJoined } = {}) {
       try {
         let stats = null;
         if (HAS_BACKEND) {
-          stats = await rpc('join_waitlist', { p_email: email, p_ref: ref });
+          stats = await rpc('join_waitlist', { p_email: email, p_ref: ref, p_hp: honeypot, p_t: elapsed });
+          if (stats && stats.error) throw new Error(stats.error);
           code = stats.code;
           if (stats.edit_token) write('wf_token', stats.edit_token);
         } else {
+          if (elapsed < MIN_FORM_MS) throw new Error('blocked');
           await new Promise((r) => setTimeout(r, 500));
           code = code || Math.random().toString(36).slice(2, 10);
         }
@@ -196,11 +248,7 @@ export function mountSignups({ onJoined } = {}) {
         h.querySelector('.joined-title').focus({ preventScroll: true });
         onJoined?.({ instant: false });
       } catch (ex) {
-        err.textContent =
-          ex.message === 'invalid_email'
-            ? 'Enter an email like name@company.com.'
-            : "Couldn't join right now. Check your connection and try again.";
-        err.hidden = false;
+        fail(ERRORS[ex.message] ? ex.message : 'network');
       } finally {
         btn.disabled = false;
         btn.innerHTML = BTN_LABEL;
@@ -211,7 +259,8 @@ export function mountSignups({ onJoined } = {}) {
       c.addEventListener('click', () => {
         syncChips(c.dataset.value);
         write('wf_segment', c.dataset.value);
-        if (HAS_BACKEND && code) rpc('set_waitlist_segment', { p_code: code, p_segment: c.dataset.value }).catch(() => {});
+        const token = read('wf_token');
+        if (HAS_BACKEND && token) rpc('set_waitlist_segment', { p_token: token, p_segment: c.dataset.value }).catch(() => {});
       }),
     );
 
