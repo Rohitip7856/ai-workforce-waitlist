@@ -48,14 +48,12 @@ hero = f'''
           <a class="hx-secondary" href="#workflow">See how the three work together <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hx-stage" role="img" aria-label="Illustration: Marketing AI, Sales AI and Business Management AI reporting into one Veltrix control centre">
-          <div class="hx-nodes">
-            <div class="hx-node" style="--c: var(--mkt)">{mark('mkt', 84)}<b>Marketing AI</b><span class="hx-chip">5 posts drafted</span></div>
-            <div class="hx-node hx-node--mid" style="--c: var(--sales)">{mark('sales', 96)}<b>Sales AI</b><span class="hx-chip">Lead scored 86</span></div>
-            <div class="hx-node" style="--c: var(--ops)">{mark('ops', 84)}<b>Business Management AI</b><span class="hx-chip">5 tasks assigned</span></div>
+          <div class="hx-photo">
+            <img class="hx-team" src="/img/ai/team.webp" alt="Marketing AI, Sales AI and Business Management AI standing together" width="1600" height="1195" decoding="async" fetchpriority="high" />
+            <span class="hx-chip hx-chip--mkt" style="--c: var(--mkt)">Marketing AI · 5 posts drafted</span>
+            <span class="hx-chip hx-chip--sales" style="--c: var(--sales)">Sales AI · lead scored 86</span>
+            <span class="hx-chip hx-chip--ops" style="--c: var(--ops)">Business Management AI · 5 tasks assigned</span>
           </div>
-          <svg class="hx-lines" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M100 0 C100 40 250 30 270 70" /><path d="M300 0 V70" /><path d="M500 0 C500 40 350 30 330 70" />
-          </svg>
           <div class="hx-console win">
             {WIN.format('Veltrix · Today')}
             <ul class="hx-feed">
@@ -111,6 +109,8 @@ SCENES = {
     'sales': '<i class="sc-kanban"><b></b><b></b><b></b></i><i class="sc-desk"><b></b></i><i class="sc-lamp"></i>',
     'ops': '<i class="sc-shelves"></i><i class="sc-frame"><svg viewBox="0 0 60 40"><path d="M6 32 L20 22 L30 27 L52 8" /></svg></i><i class="sc-boxes"><b></b><b></b><b></b></i>',
 }
+PHOTO = {'mkt': 'marketing-ai-scene', 'sales': 'sales-ai-scene', 'ops': 'business-ai-scene'}
+PLACE = {'mkt': 'marketing studio', 'sales': 'sales office', 'ops': 'operations office'}
 EMPS = [
     ('mkt', '01', 'Marketing AI', 'marketing', 'Your marketing department',
      'Plans the month, creates posts, reels, blogs and ads in your brand’s voice, runs your channels and brings in enquiries — then hands every one to Sales AI.'),
@@ -121,7 +121,7 @@ EMPS = [
 ]
 emp_cards = ''.join(f'''
           <article class="ex-card" style="--c: var(--{k})">
-            <div class="ex-scene sc--{k}" aria-hidden="true">{SCENES[k]}<i class="sc-floor"></i>{mark(k, 190)}</div>
+            <div class="ex-photo"><img src="/img/ai/{PHOTO[k]}.webp" alt="{e(name)} — 3D character in its {e(PLACE[k])}" width="840" height="1125" loading="lazy" decoding="async" /></div>
             <div class="ex-body">
               <p class="ex-num">AI Employee {n} · {e(role)}</p>
               <h3>{e(name)}</h3>
@@ -131,7 +131,7 @@ emp_cards = ''.join(f'''
           </article>''' for k, n, name, anchor, role, desc in EMPS)
 solution = f'''
       <!-- 3. SOLUTION -->
-      <section class="ex section" id="employees" aria-labelledby="employees-title">
+      <section class="dk ex ex--dark" id="employees" aria-labelledby="employees-title">
         <div class="section-head">
           <p class="eyebrow">The solution</p>
           <h2 class="h2" id="employees-title">The right AI employee<br /><span>for every part of your business.</span></h2>
@@ -157,24 +157,10 @@ workspace = f'''
             <div><b>Bring your team in <span class="status status--soon">Planned</span></b><p>Invite your people and decide who can see, approve and assign what.</p></div>
           </div>
         </div>
-        <div class="lt" aria-hidden="true">
-          <div class="lt-screen">
-            <div class="lt-inner">
-              <div class="lt-side"><span class="logo-mark"></span><i></i><i></i><i></i><i></i></div>
-              <div class="lt-main">
-                <p class="lt-title">Veltrix Workspace</p>
-                <div class="lt-ask"><span>What should your team work on today?</span><i>➤</i></div>
-                <div class="lt-chips"><span>3 approvals waiting</span><span>18 new enquiries</span><span>5 tasks due today</span></div>
-                <p class="lt-label">AI Employees</p>
-                <div class="lt-emps">{ws_emps}</div>
-                <p class="lt-label">Recent</p>
-                <ul class="lt-recent"><li><i style="--c: var(--mkt)"></i>Week plan approved</li><li><i style="--c: var(--sales)"></i>Quote Q-0142 drafted</li><li><i style="--c: var(--ops)"></i>Order #1042 → 5 tasks</li></ul>
-              </div>
-            </div>
-          </div>
-          <div class="lt-base"></div>
-          {label('Illustrative interface — sample data.')}
-        </div>
+        <figure class="ws-photo">
+          <img class="ws-img" src="/img/ai/workspace-laptop.webp" alt="A laptop showing the Veltrix Workspace with Marketing AI, Sales AI and Business Management AI" width="1600" height="893" decoding="async" loading="lazy" />
+          <figcaption class="illus">Illustrative interface — sample data.</figcaption>
+        </figure>
       </section>'''
 
 # ---------------- 7b. THEY LEARN YOUR BUSINESS ----------------
@@ -222,7 +208,7 @@ learns = f'''
         <div class="lr-map" role="img" aria-label="Illustration: your website, catalogue, price list, customer list, brand rules, WhatsApp conversations and ways of working all feeding the three AI employees">
           <div class="lr-top">{''.join(src_card(*s, 'top') for s in SRC['top'])}</div>
           <div class="lr-col lr-col--left">{''.join(src_card(*s, 'left') for s in SRC['left'])}</div>
-          <div class="lr-core"><span class="lr-glow"></span>{mark('mkt', 92)}{mark('sales', 112)}{mark('ops', 92)}</div>
+          <div class="lr-core"><img class="lr-team" src="/img/ai/team-dark.webp" alt="" width="900" height="900" decoding="async" loading="lazy" /></div>
           <div class="lr-col lr-col--right">{''.join(src_card(*s, 'right') for s in SRC['right'])}</div>
         </div>
         <p class="lr-note"><span class="status status--live">Live</span> Start today with your business profile. <span class="status status--soon">Planned</span> Documents and connected sources at launch.</p>
@@ -248,14 +234,9 @@ integ = f'''
           <ul class="ig-tools">{tool_grid}</ul>
           <p class="ig-status"><span class="status status--live">Built in</span> CRM <span class="status status--soon">Planned</span> 7 integrations <span class="status status--consider">Under consideration</span> 4 more · <a href="/integrations">See every status →</a></p>
         </div>
-        <div class="ph" aria-hidden="true">
-          <div class="ph-screen">
-            <div class="ph-bar"><span>9:41</span><i></i><span>●●● ▮</span></div>
-            <div class="ph-head"><span class="logo-mark"></span><b>Veltrix</b></div>
-            <p class="ph-title">Integrations</p>
-            <div class="ph-grid">{ph_cards}</div>
-          </div>
-        </div>
+        <figure class="ig-photo">
+          <img class="ig-img" src="/img/ai/integrations-phone.webp" alt="A phone showing Veltrix integrations: CRM built in; WhatsApp, Email, Calendar and Google Business Profile planned; Accounting under consideration" width="780" height="1045" decoding="async" loading="lazy" />
+        </figure>
       </section>'''
 
 # ---------------- 4. MARKETING AI ----------------

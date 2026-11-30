@@ -10429,3 +10429,205 @@ body {
     margin: 0 -2%;
   }
 }
+
+/* =====================================================================
+   HOMEPAGE v5 — real 3D images (generated for Veltrix, public/img/ai)
+   ===================================================================== */
+.dk {
+  background-color: #050507;
+}
+/* hero: team photo with floating status chips */
+.hx-photo {
+  position: relative;
+}
+.hx-team {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%);
+}
+.hx-photo .hx-chip {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+  box-shadow: var(--sh-2);
+  animation: hxFloat 6s ease-in-out infinite paused;
+}
+.hx-stage.is-live .hx-photo .hx-chip {
+  animation-play-state: running;
+}
+.hx-chip--mkt { left: 2%; top: 18%; }
+.hx-chip--sales { left: 36%; top: 4%; animation-delay: -2s !important; }
+.hx-chip--ops { right: 0; top: 24%; animation-delay: -4s !important; }
+.hx-photo + .hx-console {
+  position: relative;
+  z-index: 1;
+  margin: -64px 6% 0;
+}
+
+/* AI employees: dark band with 3D scene cards (like a team carousel) */
+.ex--dark {
+  background:
+    radial-gradient(700px 360px at 50% 0%, rgba(124, 108, 255, 0.18), transparent 70%),
+    #050507;
+}
+.ex--dark .ex-card {
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.ex--dark .ex-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+.ex-photo {
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  aspect-ratio: 3 / 4;
+  background: #111;
+}
+.ex-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.ex--dark .ex-card:hover .ex-photo img {
+  transform: scale(1.04);
+}
+.ex--dark .ex-body {
+  padding: var(--s4) 2px 0;
+}
+.ex--dark .ex-body h3 {
+  color: #fff;
+}
+.ex--dark .ex-num {
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+.ex--dark .ex-desc {
+  color: #9aa1b4;
+}
+.ex--dark .ex-foot {
+  margin: auto 0 0 !important;
+  padding: var(--s3) 0 0;
+  color: #8f97ab;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ex--dark .ex-foot b,
+.ex--dark .ex-foot a {
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+.ex--dark .ex-note {
+  margin-top: var(--s6);
+}
+.ex--dark .btn--ghost {
+  color: #fff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.ex--dark .btn--dark {
+  color: var(--ink);
+  background: #fff;
+}
+
+/* workspace laptop photo */
+.ws {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  background:
+    radial-gradient(600px 400px at 72% 45%, rgba(124, 108, 255, 0.16), transparent 70%),
+    #050507;
+}
+.ws-copy {
+  order: 2;
+}
+.ws-photo {
+  order: 1;
+  margin: 0;
+}
+.ws-img,
+.ig-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ws-img {
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, #000 60%, transparent 100%);
+}
+
+/* learns your business: dark team in the centre */
+.lr-core {
+  min-height: 0;
+}
+.lr-team {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  -webkit-mask-image: radial-gradient(circle at 50% 55%, #000 55%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 55%, #000 55%, transparent 74%);
+}
+
+/* integrations phone photo */
+.ig {
+  background-color: #000;
+}
+.ig-photo {
+  justify-self: center;
+  width: min(100%, 460px);
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .ws-copy,
+  .ws-photo {
+    order: 0;
+  }
+  .hx-photo + .hx-console {
+    margin: -40px 3% 0;
+  }
+}
+@media (max-width: 640px) {
+  .hx-photo .hx-chip {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+  .hx-chip--mkt { left: 0; top: 6%; }
+  .hx-chip--sales { left: 30%; top: -2%; }
+  .hx-chip--ops { right: 0; top: 14%; }
+  .ig-photo {
+    width: min(100%, 340px);
+  }
+}
+.ws {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  align-items: end;
+}
+.ws-copy {
+  order: 1;
+  padding-bottom: var(--s5);
+}
+.ws-photo {
+  order: 2;
+  margin-right: calc(-1 * var(--s6));
+}
+@media (max-width: 1000px) {
+  .ws-photo {
+    margin-right: 0;
+  }
+}
+.ws .ws-points {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+@media (max-width: 1000px) {
+  .ws {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-photo {
+    order: 0;
+  }
+}
