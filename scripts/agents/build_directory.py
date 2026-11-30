@@ -174,7 +174,7 @@ R = {k[2:]: v for k, v in globals().items() if k.startswith('r_')}
 index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 FOOTER = index[index.index('    <footer class="footer">'):index.index('    </footer>\n') + len('    </footer>\n')]
 HEAD = index[: index.index('  <body>')]
-BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
+BASE = 'https://joinveltrix.vercel.app'
 
 
 def head(title, desc, path):

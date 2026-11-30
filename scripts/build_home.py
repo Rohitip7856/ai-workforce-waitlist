@@ -38,9 +38,9 @@ hero = f'''
       <!-- 1. HERO -->
       <section class="hx" id="top" aria-labelledby="hero-title">
         <div class="hx-copy">
-          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Early access opening soon</p>
-          <h1 class="hx-title" id="hero-title">Your business, powered by <span class="hx-grad">three AI employees.</span></h1>
-          <p class="hx-sub">Bring your Marketing, Sales and Business Management together with three specialised AI employees — without juggling disconnected tools.</p>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Early access for founding members: spring 2027</p>
+          <h1 class="hx-title" id="hero-title">Stop doing everything yourself. <span class="hx-grad">Meet your AI team.</span></h1>
+          <p class="hx-sub">Three AI employees — Marketing, Sales and Business Management — working together on one platform. Built for growing businesses of every kind, because every business needs customers, sales and smooth operations.</p>
           <div class="signup signup--hero" data-signup></div>
           <p class="founder-line">
             <span class="founder-badge">Founding 100</span>
@@ -104,6 +104,51 @@ problem = f'''
         </div>
       </section>'''
 
+
+# ---------------- 2b. EVERY KIND OF BUSINESS ----------------
+INDUSTRIES = [
+    ('manufacturing', 'Manufacturing', 'Posts product catalogues and spec sheets where your buyers look.',
+     'Answers bulk enquiries and drafts quotations for your approval.', 'Turns each order into production, stock and dispatch tasks.'),
+    ('retail', 'Retail & stores', 'Announces new stock and offers on Instagram and WhatsApp.',
+     'Replies to product questions and follows up on enquiries.', 'Watches stock levels and drafts reorders before you run out.'),
+    ('trading', 'Trading & distribution', 'Keeps dealers and retailers updated on new products and schemes.',
+     'Tracks dealer orders, payments due and reorder dates.', 'Coordinates suppliers, purchase orders and dispatch.'),
+    ('clinics', 'Clinics & healthcare', 'Shares health tips and appointment availability with your community.',
+     'Answers enquiries and books appointments into your calendar.', 'Sends reminders and keeps staff schedules and supplies in order.'),
+    ('education', 'Education & coaching', 'Promotes new batches and shares student success stories.',
+     'Follows up on admission enquiries and schedules demo classes.', 'Tracks fees, timetables and teacher schedules.'),
+    ('realestate', 'Real estate', 'Publishes listings and site-visit offers across your channels.',
+     'Qualifies buyers by budget and location and books site visits.', 'Tracks documents, payments and handover tasks.'),
+    ('food', 'Restaurants & food', 'Posts daily specials and offers, and replies to reviews.',
+     'Handles catering and bulk-order enquiries with quotes.', 'Keeps ingredients stocked and staff shifts planned.'),
+    ('services', 'Agencies & services', 'Shares case studies and expertise to attract new clients.',
+     'Qualifies leads, sends proposals and follows up.', 'Turns signed work into projects, tasks and invoices.'),
+]
+ind_tabs = ''.join(f'<button type="button" role="tab" id="ind-tab-{k}" aria-controls="ind-panel" aria-selected="{str(i == 0).lower()}" data-ind="{k}">{e(n)}</button>'
+                   for i, (k, n, *_) in enumerate(INDUSTRIES))
+ind_data = ''.join(f'<template data-ind-panel="{k}"><li style="--c: var(--mkt)"><img src="/brand/marketing-ai.svg" alt="" width="40" height="40" /><div><b>Marketing AI</b><span>{e(m)}</span></div></li>'
+                   f'<li style="--c: var(--sales)"><img src="/brand/sales-ai.svg" alt="" width="40" height="40" /><div><b>Sales AI</b><span>{e(sl)}</span></div></li>'
+                   f'<li style="--c: var(--ops)"><img src="/brand/business-ai.svg" alt="" width="40" height="40" /><div><b>Business Management AI</b><span>{e(o)}</span></div></li></template>'
+                   for k, n, m, sl, o in INDUSTRIES)
+first = INDUSTRIES[0]
+industries = f'''
+      <!-- 2b. EVERY KIND OF BUSINESS -->
+      <section class="in section" id="industries" aria-labelledby="in-title">
+        <div class="section-head">
+          <p class="eyebrow">Built for every kind of business</p>
+          <h2 class="h2" id="in-title">Whatever you sell,<br /><span>you need these three.</span></h2>
+          <p class="lead">Every business — a factory, a clinic, a shop or an agency — needs to find customers, win sales and run smoothly. That is why Veltrix gives you one AI employee for each.</p>
+        </div>
+        <div class="in-tabs" role="tablist" aria-label="Choose your industry">{ind_tabs}</div>
+        <ul class="in-panel" id="ind-panel" role="tabpanel" aria-labelledby="ind-tab-{first[0]}" data-ind-out>
+          <li style="--c: var(--mkt)"><img src="/brand/marketing-ai.svg" alt="" width="40" height="40" /><div><b>Marketing AI</b><span>{e(first[2])}</span></div></li>
+          <li style="--c: var(--sales)"><img src="/brand/sales-ai.svg" alt="" width="40" height="40" /><div><b>Sales AI</b><span>{e(first[3])}</span></div></li>
+          <li style="--c: var(--ops)"><img src="/brand/business-ai.svg" alt="" width="40" height="40" /><div><b>Business Management AI</b><span>{e(first[4])}</span></div></li>
+        </ul>
+        {ind_data}
+        <p class="in-note">Examples of how your AI employees could work in each industry — not customer stories.</p>
+      </section>'''
+
 # ---------------- 3. SOLUTION: MEET THE THREE (character cards in their own scenes) ----------------
 SCENES = {
     'mkt': '<i class="sc-window"></i><i class="sc-board"><b></b><b></b><b></b><b></b><b></b><b></b></i><i class="sc-plant"></i>',
@@ -111,6 +156,7 @@ SCENES = {
     'ops': '<i class="sc-shelves"></i><i class="sc-frame"><svg viewBox="0 0 60 40"><path d="M6 32 L20 22 L30 27 L52 8" /></svg></i><i class="sc-boxes"><b></b><b></b><b></b></i>',
 }
 PHOTO = {'mkt': 'marketing-ai-scene', 'sales': 'sales-ai-scene', 'ops': 'business-ai-scene'}
+PUNCH = {'mkt': 'Never wonder what to post again.', 'sales': 'Every enquiry answered. Every follow-up on time.', 'ops': 'Orders in. Work assigned. You informed.'}
 PLACE = {'mkt': 'marketing studio', 'sales': 'sales office', 'ops': 'operations office'}
 EMPS = [
     ('mkt', '01', 'Marketing AI', 'marketing', 'Your marketing department',
@@ -126,6 +172,7 @@ emp_cards = ''.join(f'''
             <div class="ex-body">
               <p class="ex-num">AI Employee {n} · {e(role)}</p>
               <h3>{e(name)}</h3>
+              <p class="ex-punch">{e(PUNCH[k])}</p>
               <p class="ex-desc">{e(desc)}</p>
               <div class="ex-foot"><span><b>12</b> capabilities built in</span><a href="#{anchor}">See {e(name)} at work <span aria-hidden="true">→</span></a></div>
             </div>
@@ -429,6 +476,45 @@ together = f'''
         <p class="wf-note"><span class="status status--soon">Planned</span> This is how the product is designed to work — it is not live yet. <a href="#demo">Run the sample workflow ↓</a></p>
       </section>'''
 
+
+# ---------------- 10b. FOUNDER STORY + FOUNDING MEMBERS ----------------
+founder = '''
+      <!-- 10b. FOUNDER STORY -->
+      <section class="fd section" id="story" aria-labelledby="fd-title">
+        <div class="fd-card">
+          <p class="eyebrow">Why we’re building Veltrix</p>
+          <h2 class="fd-title" id="fd-title">Every business deserves<br /><span>a complete team.</span></h2>
+          <div class="fd-text">
+            <p>Walk into almost any growing business and you will find the same thing: a few capable people doing the work of entire departments. The owner writes the posts, answers the enquiries, chases the payments — and still has to plan tomorrow.</p>
+            <p>Large companies solve this with marketing, sales and operations teams. Most businesses can’t. Not because they lack ambition, but because they lack time, people and tools that work together. So they stitch together apps, spreadsheets and WhatsApp groups, and hope nothing falls through the cracks.</p>
+            <p>Veltrix exists to close that gap. We are building three AI employees — for marketing, sales and business management — that learn your business, work together and keep you in control of every decision that matters. Not another tool to manage, but a team that works for you.</p>
+            <p>We are building it in the open, with the businesses who join us first. If that sounds like the team you have been missing, we would love to have you as a founding member.</p>
+          </div>
+          <p class="fd-sign"><span class="logo-mark" aria-hidden="true"></span><b>Founder, Veltrix</b></p>
+        </div>
+      </section>
+
+      <!-- 10c. FOUNDING MEMBERS -->
+      <section class="fm section" id="founding" aria-labelledby="fm-title">
+        <div class="fm-copy">
+          <p class="eyebrow">Founding members</p>
+          <h2 class="h2" id="fm-title">Be one of the first<br /><span>100 businesses.</span></h2>
+          <p class="lead">Join the waitlist today and help shape Veltrix before anyone else.</p>
+          <ul class="fm-perks">
+            <li><b>Lifetime founder pricing</b>For the first 100 businesses on the waitlist.</li>
+            <li><b>Free setup</b>We help you brief your AI employees for your business.</li>
+            <li><b>Early access</b>Use Veltrix before the public launch.</li>
+            <li><b>A say in what we build</b>Your business profile and feedback shape our first features.</li>
+          </ul>
+          <a class="btn btn--dark" href="#join">Become a founding member</a>
+        </div>
+        <ol class="fm-time">
+          <li class="is-now"><span>Now</span><b>Waitlist open</b><p>Join free, invite other businesses and fill in your business profile.</p></li>
+          <li><span>Spring 2027</span><b>Early access for founding members</b><p>The first businesses start working with their three AI employees.</p></li>
+          <li><span>After early access</span><b>Public launch</b><p>Plans and prices are published before anyone is asked to pay.</p></li>
+        </ol>
+      </section>'''
+
 # ---------------- 9. DEMO (copied from the AI Employees page) ----------------
 aw = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 i = aw.index('<section class="demo section" id="demo"')
@@ -488,7 +574,7 @@ trust = '''
         </div>
       </section>'''
 
-SECTIONS = hero + problem + solution + workspace + marketing + sales + '\n      <!-- LEADS (Sales AI buyer preview) -->\n{LEADS}' + bm + together + learns + integ + demo + compare + trust
+SECTIONS = hero + industries + problem + solution + workspace + marketing + sales + '\n      <!-- LEADS (Sales AI buyer preview) -->\n{LEADS}' + bm + together + learns + integ + demo + compare + trust + founder
 
 # ---------------- splice into index.html ----------------
 p = os.path.join(ROOT, 'index.html')

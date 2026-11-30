@@ -14,7 +14,7 @@ e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 src = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 head = src[: src.index('<main id="main">')]
 footer = src[src.index('    <footer class="footer">'):src.index('    </footer>\n') + len('    </footer>\n')]
-BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
+BASE = 'https://joinveltrix.vercel.app'
 head = re.sub(r'<title>.*?</title>', '<title>Business profile — brief your AI employees | Veltrix</title>', head, flags=re.S)
 head = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")',
               r'\1Tell us about your business so Marketing AI, Sales AI and Business Management AI can be set up with your context at launch.\2', head, flags=re.S)

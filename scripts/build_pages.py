@@ -12,7 +12,7 @@ import sys
 
 ROOT = sys.argv[1]
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
-BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
+BASE = 'https://joinveltrix.vercel.app'
 CONTACT = 'namansatra1016@gmail.com'
 UPDATED = '29 November 2026'
 src = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
@@ -89,7 +89,7 @@ PRINCIPLES = [
     ('Built with real businesses', 'Manufacturers, traders, service firms and retailers on the waitlist shape what we build first — through their business profiles and feedback.'),
 ]
 TIMELINE = [('Now', 'live', 'Waitlist open', 'We are building the product, and businesses are joining the waitlist and sharing their business profiles.'),
-            ('Next', 'soon', 'Early access', 'Founding businesses from the waitlist get early access and help us shape each AI employee.'),
+            ('Spring 2027', 'soon', 'Early access for founding members', 'Founding businesses from the waitlist get early access and help us shape each AI employee.'),
             ('Launch', 'soon', 'Plans published', 'Prices, limits and full terms are published before anyone is asked to pay.')]
 STATUS = {'live': 'Live', 'soon': 'Planned'}
 team = ''.join(f'''

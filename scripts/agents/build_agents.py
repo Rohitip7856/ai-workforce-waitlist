@@ -169,10 +169,10 @@ head = head_src[: head_src.index('  <body>')]
 head = re.sub(r'<title>.*?</title>', '<title>AI Agents — 36 capabilities across Marketing, Sales and Business Management | Veltrix</title>', head, flags=re.S)
 head = re.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")',
               r'\1Explore all 36 AI agents in Veltrix: 12 for Marketing, 12 for Sales and 12 for Business Management — one unified business platform.\2', head, flags=re.S)
-head = head.replace('<link rel="canonical" href="https://ai-workforce-waitlist-seven.vercel.app/" />',
-                    '<link rel="canonical" href="https://ai-workforce-waitlist-seven.vercel.app/agents" />')
-head = head.replace('<meta property="og:url" content="https://ai-workforce-waitlist-seven.vercel.app/" />',
-                    '<meta property="og:url" content="https://ai-workforce-waitlist-seven.vercel.app/agents" />')
+head = head.replace('<link rel="canonical" href="https://joinveltrix.vercel.app/" />',
+                    '<link rel="canonical" href="https://joinveltrix.vercel.app/agents" />')
+head = head.replace('<meta property="og:url" content="https://joinveltrix.vercel.app/" />',
+                    '<meta property="og:url" content="https://joinveltrix.vercel.app/agents" />')
 
 page = head + f'''  <body class="page-agents">
     <a class="skip-link" href="#main">Skip to content</a>

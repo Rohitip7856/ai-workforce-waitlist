@@ -14,7 +14,7 @@ import sys
 
 ROOT = sys.argv[1]
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
-BASE = 'https://ai-workforce-waitlist-seven.vercel.app'
+BASE = 'https://joinveltrix.vercel.app'
 src = open(os.path.join(ROOT, 'ai-employees.html'), encoding='utf-8').read()
 HEAD = src[: src.index('<main id="main">')].replace(' class="is-on" aria-current="page"', '')
 FOOTER = src[src.index('    <footer class="footer">'):src.index('    </footer>\n') + len('    </footer>\n')]

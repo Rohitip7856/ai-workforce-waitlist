@@ -122,3 +122,30 @@ if ('IntersectionObserver' in window) {
   const live = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('is-live', en.isIntersecting)));
   document.querySelectorAll('.hx-stage, .wf-track, .px-board').forEach((el) => live.observe(el));
 }
+
+/* ---------- Industry examples: switch the three example lines ---------- */
+const indTabs = [...document.querySelectorAll('[data-ind]')];
+const indOut = document.querySelector('[data-ind-out]');
+function showIndustry(btn, focus = false) {
+  indTabs.forEach((b) => {
+    const on = b === btn;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  const tpl = document.querySelector(`[data-ind-panel="${btn.dataset.ind}"]`);
+  if (tpl && indOut) {
+    indOut.replaceChildren(tpl.content.cloneNode(true));
+    indOut.setAttribute('aria-labelledby', btn.id);
+  }
+  if (focus) btn.focus();
+}
+indTabs.forEach((b, i) => {
+  b.tabIndex = i === 0 ? 0 : -1;
+  b.addEventListener('click', () => showIndustry(b));
+  b.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    showIndustry(indTabs[(i + step + indTabs.length) % indTabs.length], true);
+  });
+});
