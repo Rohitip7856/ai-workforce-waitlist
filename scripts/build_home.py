@@ -13,6 +13,7 @@ import re
 import sys
 
 ROOT = sys.argv[1]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('&', ' ')).strip('-')  # noqa: E731
 MARK = {'mkt': '/brand/marketing-ai.svg', 'sales': '/brand/sales-ai.svg', 'ops': '/brand/business-ai.svg'}
@@ -215,29 +216,61 @@ learns = f'''
         <p class="lr-cta"><a class="btn btn--light" href="/profile">Brief your AI employees</a></p>
       </section>'''
 
-# ---------------- 7c. INTEGRATIONS (phone) ----------------
-TOOLS = [('mail', 'Email', '#3b6ff0'), ('chat', 'WhatsApp', '#1fa463'), ('cal', 'Calendar', '#f0a020'), ('social', 'Social media', '#d6408f'),
-         ('store', 'Google Business Profile', '#4f8df7'), ('phone', 'Telephony', '#7a5cf0'), ('erp', 'ERP', '#e0703a'), ('ledger', 'Accounting', '#2bb3a3')]
-tool_grid = ''.join(f'<li style="--t: {c}">{ico(k)}<span>{e(n)}</span></li>' for k, n, c in TOOLS)
-PH = [('crm', 'CRM', 'All three AI employees', 'live', 'Built in', '#4f3fc7'), ('chat', 'WhatsApp', 'Marketing AI · Sales AI', 'soon', 'Planned', '#1fa463'),
-      ('mail', 'Email', 'All three AI employees', 'soon', 'Planned', '#3b6ff0'), ('cal', 'Calendar', 'Sales AI · Business Mgmt AI', 'soon', 'Planned', '#f0a020'),
-      ('store', 'Google Business Profile', 'Marketing AI', 'soon', 'Planned', '#4f8df7'), ('ledger', 'Accounting', 'Business Management AI', 'consider', 'Considering', '#2bb3a3')]
-ph_cards = ''.join(f'<div class="ph-card" style="--t: {c}"><div class="ph-top">{ico(k)}<span class="status status--{st}">{e(sl)}</span></div><b>{e(n)}</b><small>{e(who)}</small></div>'
-                   for k, n, who, st, sl, c in PH)
+# ---------------- 7c. INTEGRATIONS (app logos + phone, like the reference layout) ----------------
+from brand_icons import PATHS  # noqa: E402
+
+# (key, name, tile background, glyph colour)
+APPS = [
+    ('whatsapp', 'WhatsApp', '#25D366', '#fff'),
+    ('gmail', 'Gmail', '#fff', '#EA4335'),
+    ('googlecalendar', 'Google Calendar', '#fff', '#4285F4'),
+    ('instagram', 'Instagram', 'linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 80%, #4f5bd5)', '#fff'),
+    ('facebook', 'Facebook', '#fff', '#0866FF'),
+    ('linkedin', 'LinkedIn', '#fff', '#0A66C2'),
+    ('googlesheets', 'Google Sheets', '#fff', '#34A853'),
+    ('zoho', 'Zoho', '#fff', '#E42527'),
+]
+APP = {k: (n, bg, fg) for k, n, bg, fg in APPS}
+
+
+def logo(k, cls='app'):
+    n, bg, fg = APP[k]
+    return (f'<span class="{cls}" style="--bg: {bg}; --fg: {fg}" title="{e(n)}">'
+            f'<svg viewBox="0 0 24 24" role="img" aria-label="{e(n)}"><path d="{PATHS[k]}" /></svg></span>')
+
+
+PHONE_CARDS = [('whatsapp', 'WhatsApp', 'Business number', True), ('instagram', 'Instagram', '', False),
+               ('gmail', 'Gmail', 'hello@yourbrand.com', True), ('googlecalendar', 'Google Calendar', 'Team calendar', True),
+               ('facebook', 'Facebook', 'Your business page', True), ('googlesheets', 'Google Sheets', '', False)]
+cards = ''.join(f'''
+                <div class="igp-card">
+                  <div class="igp-top">{logo(k, 'app app--sm')}{'<span class="igp-added">Connected</span>' if on else ''}</div>
+                  <b>{e(n)}</b>
+                  {f'<small>{e(sub)}<i>›</i></small>' if on else '<span class="igp-add">Connect</span>'}
+                </div>''' for k, n, sub, on in PHONE_CARDS)
+
 integ = f'''
       <!-- 7c. INTEGRATIONS -->
-      <section class="dk ig" id="tools" aria-labelledby="ig-title">
-        <div class="ig-copy">
-          <p class="eyebrow">Integrations</p>
-          <h2 class="h2" id="ig-title">Works with the tools<br /><span>you already use.</span></h2>
-          <p class="lead">Your AI employees won’t live in a silo. Veltrix is designed to work inside the tools your business already relies on — email, WhatsApp, calendars, social accounts and your accounting software — so work keeps moving without manual handoffs.</p>
-          <ul class="ig-tools">{tool_grid}</ul>
-          <p class="ig-status"><span class="status status--live">Built in</span> CRM <span class="status status--soon">Planned</span> 7 integrations <span class="status status--consider">Under consideration</span> 4 more · <a href="/integrations">See every status →</a></p>
+      <section class="dk ig2" id="tools" aria-labelledby="ig-title">
+        <div class="ig2-copy">
+          <h2 class="ig2-title" id="ig-title">Works with the tools<br />you already use.</h2>
+          <p class="ig2-lead">Your AI employees don’t live in a silo. Veltrix is designed to work inside the tools your business already relies on — WhatsApp, email and calendars, your social accounts and your spreadsheets and accounting software. By connecting your existing stack, your AI employees get the context they need to follow your workflows and keep work moving without manual handoffs.</p>
+          <div class="ig2-apps">{''.join(logo(k) for k, *_ in APPS)}</div>
+          <p class="ig2-note">Integrations are planned for launch. <a href="/integrations">See each one’s status →</a></p>
         </div>
-        <figure class="ig-photo">
-          <img class="ig-img" src="/img/ai/integrations-phone.webp" alt="A phone showing Veltrix integrations: CRM built in; WhatsApp, Email, Calendar and Google Business Profile planned; Accounting under consideration" width="780" height="1045" decoding="async" loading="lazy" />
-        </figure>
+        <div class="igp-wrap" aria-hidden="true">
+          <div class="igp">
+            <div class="igp-screen">
+              <div class="igp-bar"><b>9:41</b><i class="igp-island"></i><span class="igp-icons"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.6 6.6 0 0 1 9.2 0l-1.2 1.2a4.9 4.9 0 0 0-6.8 0zM1.2 4.6a9.7 9.7 0 0 1 13.6 0l-1.2 1.2a8 8 0 0 0-11.2 0z"/></svg><u></u></span></div>
+              <div class="igp-head"><span class="igp-avatar"><img src="/brand/sales-ai.svg" alt="" width="34" height="34" /></span><p>Veltrix AI</p></div>
+              <p class="igp-title">Integrations</p>
+              <div class="igp-grid">{cards}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>'''
+
 
 # ---------------- 4. MARKETING AI ----------------
 MK_FLOW = [
